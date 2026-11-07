@@ -1,0 +1,1 @@
+Create a new experiment card in docs/experiments/ using the next free EXP number and the template in docs/templates/EXPERIMENT_CARD.md. Fill in only what the user gave in $ARGUMENTS; leave the rest as TODO and list the questions the user must answer before the experiment can run. Do not run anything.

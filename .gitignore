@@ -218,3 +218,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- Project: large / generated files (stay on the GPU disk, not in git) ---
+data/raw/
+data/activations/
+hf_cache/
+*.safetensors
+*.pt
+*.npy
+*.npz
+wandb/

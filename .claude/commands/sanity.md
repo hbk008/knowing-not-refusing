@@ -1,0 +1,1 @@
+For the experiment card named in $ARGUMENTS: run every baseline and control listed in its "Baselines and controls" section that has not yet been run, save outputs under results/<EXP-id>/sanity/, then invoke the skeptic subagent on the result. Report a short table of check -> outcome -> file.

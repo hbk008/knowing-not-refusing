@@ -1,0 +1,1 @@
+Write docs/handoffs/<today's date>.md using docs/templates/HANDOFF.md. Numbers only from result files, with paths. Include "What you should understand from this session". Keep it under ~60 lines. Then print the file path only.

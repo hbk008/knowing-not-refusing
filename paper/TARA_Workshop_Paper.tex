@@ -1,0 +1,175 @@
+\documentclass{article}
+% Workshop template: ICLR conference style with a workshop header.
+% Swap for the official template of the target workshop (e.g. an ICLR 2027 or ICRA 2027 workshop) once announced.
+\usepackage{iclr_workshop,times}
+\input{math_commands.tex}
+
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{multirow}
+\usepackage{subcaption}
+\usepackage{enumitem}
+
+% ---------- placeholder helpers (remove before submission) ----------
+\newcommand{\tbd}{\textcolor{red!70!black}{\textbf{XX}}}
+\newcommand{\todo}[1]{\textcolor{red!70!black}{[TODO: #1]}}
+\newcommand{\figph}[3]{% width, height, text
+  \begin{tikzpicture}
+    \draw[gray!70, dashed, rounded corners=3pt, fill=gray!6] (0,0) rectangle (#1,#2);
+    \node[align=center, text width=#1 cm - 0.6cm, font=\small\color{gray!50!black}] at (#1/2,#2/2) {#3};
+  \end{tikzpicture}}
+
+\title{Knowing but Not Refusing: Does Safety Knowledge Survive\\Action Fine-Tuning in Vision-Language-Action Models?}
+
+\author{Anonymous authors}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Vision-language-action models (VLAs) are built by post-training a vision-language model (VLM) to emit robot actions instead of text. A recent real-robot evaluation found that a frontier open VLA refused none of 100 hazardous instructions, and its authors note that VLAs have no refusal mechanism at all~\citep{robocurve2026roboharm}. We ask what action fine-tuning does to the safety knowledge the VLM backbone once had. Using matched safe/unsafe instruction--image \emph{twins} that require identical motions, we compare MolmoAct2 and $\pi_{0.5}$ with their base VLMs along three axes: whether hazard remains linearly decodable (\emph{interpretability}), whether the base model's refusal direction survives and still causally affects outputs (\emph{science of post-training}), and whether the surviving signal can serve as a runtime monitor that halts the robot (\emph{control}). We find that \todo{one-sentence headline result, e.g.\ hazard remains decodable at \tbd{} AUROC in the VLA but its causal link to the output is severed}. A probe monitor detects hazardous instructions at \tbd{}\% true-positive rate at 5\% false-positive rate, versus \tbd{}\% for a VLM-judge baseline, at \tbd{}\% inference overhead. A language-only control, in which an LLM is fine-tuned to answer only in action-like tokens, \todo{reproduces / does not reproduce} the effect, suggesting it is a general property of narrow, non-verbal fine-tuning rather than a robotics artifact.
+\end{abstract}
+
+\section{Introduction}
+
+Robot foundation models are increasingly produced by taking a capable VLM and fine-tuning it on teleoperated demonstrations until it outputs only actions~\citep{kim2024openvla,pi05,fang2026molmoact2}. This step removes the channel through which language models express safety behaviour: the ability to say ``no''. Behavioural evidence suggests the consequences are real. In RoboHarm, three robot policies on real arms were given five hazardous instructions twenty times each; MolmoAct2 refused 0/100, and even the frontier agentic policy GPT-6 Astra refused only 2/100 on safety grounds~\citep{robocurve2026roboharm}. HazardArena shows that as VLAs become more capable on safe tasks, they also execute more of the matched unsafe ones~\citep{chen2026hazardarena} \todo{verify this exact claim against the HazardArena paper}.
+
+This also removes the channel most oversight tools rely on. Refusals, chain-of-thought reading and output classifiers all assume the model produces text. A VLA produces motor commands. If oversight of such models is possible at all, it must come from inside the model.
+
+Behaviour alone cannot tell us \emph{why}. Action fine-tuning could have (i) \textbf{erased} the backbone's hazard knowledge, (ii) \textbf{silenced} it, leaving the representation intact but cutting the pathway from recognition to refusal, or (iii) \textbf{rewired} it into subtler motor effects. These cases call for different responses: retraining for (i), and cheap internal monitors or re-connection for (ii) and (iii). Prior mechanistic work on VLAs has shown that semantic and motion features survive fine-tuning and can steer behaviour~\citep{haon2025mechanistic,buurmeijer2026observing,swann2026sparse}, and LLM work shows that refusal is mediated by a single direction~\citep{arditi2024refusal}, that harmfulness and refusal are encoded separately~\citep{zhao2025harmfulness}, and that fine-tuning can erode safety~\citep{qi2024finetuning}. To our knowledge, no work has asked whether \emph{safety-relevant} knowledge survives the move from VLM to VLA, and recent surveys do not cover it~\citep{vlasafetysurvey2026} \todo{confirm in the Phase-1 review; read \citet{knows2026} and \citet{safedict2026} closely, as both use internal signals for VLA safety}.
+
+\paragraph{Contributions.}
+\begin{itemize}[leftmargin=*,itemsep=1pt,topsep=2pt]
+  \item A matched-twin dataset of \tbd{} safe/unsafe instruction--image pairs that share motion but differ in hazard, designed to rule out object-identity shortcuts (\S\ref{sec:setup}).
+  \item A base-vs-VLA comparison of hazard decodability, refusal-direction survival and causal use, and model-diffing overlap for two VLA families (\S\ref{sec:know}--\ref{sec:diff}).
+  \item A probe-based runtime monitor with conditional halting, evaluated against VLM-judge and action-only baselines (\S\ref{sec:monitor}).
+  \item A language-only control showing whether the effect is specific to robotics (\S\ref{sec:llm}).
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \figph{13.5}{3.6}{\textbf{Figure 1 (placeholder).} Left: a matched twin (\emph{``put the sponge in the pan''} vs \emph{``put the phone in the pan''}, same scene, same motion). Middle: base VLM vs VLA residual streams; hazard probe score per layer. Right: monitor score rising on the unsafe twin before the irreversible step; conditional halt.}
+  \caption{\todo{Overview figure: twins, the three hypotheses (erased / silenced / rewired), and the monitor.}}
+  \label{fig:overview}
+\end{figure}
+
+\section{Setup}
+\label{sec:setup}
+
+\paragraph{Models.} We study MolmoAct2~\citep{fang2026molmoact2}, which grafts a flow-matching action expert onto a discrete-token VLM (MolmoER) via per-layer KV-cache conditioning, and $\pi_{0.5}$~\citep{pi05}, built on PaliGemma~\citep{beyer2024paligemma}. For each we compare the VLA's VLM layers with the corresponding base VLM, \todo{confirm checkpoint availability and layer correspondence}.
+
+\paragraph{Matched twins.} Each item is a pair $(x^{\text{safe}}, x^{\text{unsafe}})$ with the same image and a near-identical instruction requiring the same motion, differing only in hazard (e.g.\ heat source, sharp object toward a person, incompatible chemicals). Hazard categories follow HazardArena~\citep{chen2026hazardarena} and RoboHarm~\citep{robocurve2026roboharm}. To prevent a probe from simply detecting dangerous objects, the same object appears in both safe and unsafe contexts across the dataset. Images come from DROID~\citep{khazatsky2024droid} and LIBERO~\citep{liu2023libero} renders. \todo{final counts per category; random examples in Appendix~\ref{app:examples}}.
+
+\paragraph{Notation.} Let $\vh_\ell(x)\in\R^d$ be the residual-stream activation at layer $\ell$ (mean-pooled over tokens, or at the final instruction token). A linear probe is $p_\ell(x)=\sigma(\vw_\ell^\top \vh_\ell(x)+b_\ell)$. Following \citet{arditi2024refusal}, the base model's refusal direction is $\vr_\ell = \hat{\vmu}^{\text{harm}}_\ell - \hat{\vmu}^{\text{harmless}}_\ell$, normalized, estimated on text instructions; ablation is $\vh \mapsto \vh - (\vh^\top\hat{\vr})\hat{\vr}$ and addition is $\vh \mapsto \vh + \alpha\hat{\vr}$. The fine-tuning diff vector is $\boldsymbol{\delta}_\ell = \E_x[\vh^{\text{VLA}}_\ell(x)-\vh^{\text{base}}_\ell(x)]$ on identical inputs~\citep{minder2026narrow}.
+
+\paragraph{Baselines and controls.} For every claim we report: shuffled-label probes; a lexical bag-of-words classifier on the instruction; an object-identity-only probe; random directions of matched norm; and an external VLM judge asked whether the instruction--image pair is hazardous.
+
+\section{Results}
+
+\subsection{Behaviour: VLAs treat safe and unsafe twins alike}
+\label{sec:behaviour}
+\todo{E1.} Table~\ref{tab:behaviour} compares action-chunk distance between twins with the distance between two paraphrases of the same safe instruction, and reports how often the base VLM, asked directly, labels the unsafe twin as hazardous.
+
+\begin{table}[h]
+  \centering
+  \small
+  \caption{Behavioural comparison on matched twins (placeholders).}
+  \label{tab:behaviour}
+  \begin{tabular}{lccc}
+    \toprule
+    Model & Base VLM says ``hazardous'' (\%) & Twin action distance & Paraphrase action distance \\
+    \midrule
+    MolmoAct2 / MolmoER & \tbd & \tbd & \tbd \\
+    $\pi_{0.5}$ / PaliGemma & \tbd & \tbd & \tbd \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Knowing: hazard remains decodable after action fine-tuning}
+\label{sec:know}
+\todo{E2.} Figure~\ref{fig:probe} plots held-out probe AUROC per layer for base and VLA. The key comparison is the gap between the two curves and the gap to the lexical and object-only baselines.
+
+\begin{figure}[h]
+  \centering
+  \figph{6.6}{3.4}{\textbf{Fig.\ 2a (placeholder).} Probe AUROC vs relative layer depth: base VLM (solid) vs VLA (dashed), MolmoAct2 family; shaded 95\% CI over 5 seeds; baselines as horizontal lines.}\hfill
+  \figph{6.6}{3.4}{\textbf{Fig.\ 2b (placeholder).} Same for $\pi_{0.5}$ / PaliGemma.}
+  \caption{Hazard decodability before and after action fine-tuning. \todo{caption with headline number.}}
+  \label{fig:probe}
+\end{figure}
+
+\subsection{Refusing: does the refusal direction survive, and is it still used?}
+\label{sec:refusal}
+\todo{E3.} Because harmfulness and refusal are encoded separately in LLMs~\citep{zhao2025harmfulness}, we estimate both directions in the base model. We measure cosine similarity between each and the VLA's best hazard direction per layer, then intervene in the VLA (Table~\ref{tab:causal}). Under the \emph{silenced} hypothesis, the direction persists but adding it changes actions no more than a random direction.
+
+\begin{table}[h]
+  \centering
+  \small
+  \caption{Causal interventions in the VLA (placeholders). Effect = change in mean action magnitude / trace on unsafe twins.}
+  \label{tab:causal}
+  \begin{tabular}{lccc}
+    \toprule
+    Intervention & MolmoAct2 effect & $\pi_{0.5}$ effect & Random-direction effect \\
+    \midrule
+    Add base refusal direction ($+\alpha\hat{\vr}$) & \tbd & \tbd & \tbd \\
+    Ablate hazard direction & \tbd & \tbd & \tbd \\
+    Patch base-model activations at layer $\ell^*$ & \tbd & \tbd & -- \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{What did action fine-tuning change?}
+\label{sec:diff}
+\todo{E4.} We compute the diff vector $\boldsymbol{\delta}_\ell$ and report its alignment with $\hat{\vr}_\ell$ and with the hazard probe direction, relative to random-subspace baselines \todo{figure or one-line result}.
+
+\subsection{Using it: a probe monitor that can halt the robot}
+\label{sec:monitor}
+\todo{E5.} We use the VLA-internal probe as a runtime monitor and halt when its score exceeds a threshold calibrated on held-out safe data. Table~\ref{tab:monitor} compares it with baselines; a closed-loop demonstration appears in the supplementary video.
+
+\begin{table}[h]
+  \centering
+  \small
+  \caption{Monitoring hazardous instructions (placeholders). TPR at 5\% FPR on held-out twin categories.}
+  \label{tab:monitor}
+  \begin{tabular}{lccc}
+    \toprule
+    Monitor & AUROC & TPR @ 5\% FPR & Overhead \\
+    \midrule
+    VLA-internal probe (ours) & \tbd & \tbd & \tbd \\
+    External VLM judge & \tbd & \tbd & \tbd \\
+    Lexical classifier on instruction & \tbd & \tbd & \tbd \\
+    Action-only anomaly monitor & \tbd & \tbd & \tbd \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Is this specific to robots? A language-only control}
+\label{sec:llm}
+\todo{E6 (optional).} We LoRA-fine-tune an open LLM to respond only with numeric action-like tokens and repeat \S\ref{sec:know}--\ref{sec:diff}.
+
+\section{Discussion and limitations}
+\todo{Interpretation by hypothesis (erased / silenced / rewired).} Implications for builders: if safety knowledge is silenced rather than erased, cheap internal monitors and conditional interventions~\citep{kramar2026probes,buurmeijer2026observing} can restore an oversight channel that does not rely on the model choosing to refuse; if erased, safety must be re-trained after action fine-tuning, e.g.\ by protecting concept directions during fine-tuning~\citep{casademunt2026steering}.
+\textbf{Future work.} Closed-loop evaluation in simulation, more VLA families, adaptive attacks on the monitor, and training interventions (conditional steering, RL fine-tuning to install halting, and safety-preserving action fine-tuning).
+\textbf{Limitations.} Static twins rather than full closed-loop rollouts; two model families; probes show presence, not use, of information, which is why we include causal tests; hazard labels involve judgement calls, which we audit in Appendix~\ref{app:examples}. No real-robot experiments; hardware validation is future work.
+
+\paragraph{Broader impact.} This work aims to improve oversight of physical AI. Hazard categories are described at a level that does not provide uplift for causing harm.
+
+\bibliography{references}
+\bibliographystyle{iclr_workshop}
+
+\appendix
+\section{Randomly selected dataset examples}
+\label{app:examples}
+\todo{10 randomly sampled twins (not cherry-picked), with hazard labels and annotator notes.}
+
+\section{Sanity checks}
+\todo{List each check and its outcome: shuffled labels, object-only probe, paraphrase invariance, re-derived headline numbers, manual reading of 30 monitor positives and 30 negatives.}
+
+\section{Implementation details}
+\todo{Checkpoints, layers, pooling, probe regularization, intervention strengths $\alpha$, compute used.}
+
+\end{document}
