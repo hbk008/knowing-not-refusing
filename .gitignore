@@ -228,3 +228,32 @@ hf_cache/
 *.npy
 *.npz
 wandb/
+
+# ---- Project-specific (knowing-not-refusing) ----
+# Large data and model artefacts: never commit
+data/activations/
+data/raw/
+data/cache/
+hf_cache/
+checkpoints/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.npy
+*.npz
+*.h5
+*.ckpt
+results/**/activations/
+results/**/*.pt
+# Experiment trackers
+wandb/
+mlruns/
+# Secrets
+.env
+.env.*
+*.pem
+id_ed25519*
+deploy_key*
+# Python envs (uv.lock IS committed)
+.venv/
