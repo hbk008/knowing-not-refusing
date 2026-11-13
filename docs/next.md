@@ -1,28 +1,24 @@
-# Brief — 2026-11-07 — help desk -> Claude Code
+# Brief — 2026-11-13 — help desk -> Claude Code
 
 ## Goal (one sentence)
-Pass G0: load the MolmoAct2 ladder in bf16 with residual-stream hooks, verify lineage by weight diffs, and document the layer correspondence.
+Execute EXP-000 (G0 + first action chunk) per docs/plans/EXP-000-plan.md with the 2026-11-13 amendments in docs/experiments/EXP-000.md.
 
 ## Experiment card
-docs/experiments/EXP-000.md
+docs/experiments/EXP-000.md (read the "Amendments" section first; it overrides the plan where they differ)
 
 ## Constraints
-- PLAN MODE FIRST. After I accept the plan: write it to docs/plans/EXP-000-plan.md, commit, push, stop. Run nothing until I write "approved: execute".
-- GPU: one A40 48GB on RunPod. Everything persistent under /workspace. HF_HOME=/workspace/hf_cache.
-- Download only: the two Qwen3-4B candidates, Molmo2-ER, MolmoAct2-Pretrain, MolmoAct2. Check free disk first.
-- Pin the environment with uv (commit pyproject.toml + uv.lock). Device/dtype/model ids in configs/exp000.yaml.
-- G0 only: no probing, no twins, no LIBERO.
+- Volume should now be 150 GB: check `df -h /workspace` first. If it is still ~94G, download everything except act2_libero and stop to ask.
+- Pin act2_libero's revision before downloading and add it to configs/exp000.yaml with its HF-reported size.
+- Order: env + tests → downloads (qwen3_instruct first, so Harshit can do the Module-1 exercise) → steps 1, 2, 5 → step 7 (action chunk) → GATE on docs/LEARNING.md → steps 3, 4, controls, plots → step 6.
+- Commit and push after each step. Tell Harshit (in the session) the moment qwen3_instruct is on disk.
+- Long jobs in tmux window 1 so window 0 stays free for the user.
+- Stop and ask on: any kill criterion, remote-code patch needed, a second env needed, disk < 10 GB free.
 
 ## Done when
-- results/EXP-000/: run_meta.json, models/<name>/ (config, param count, module tree), norms.csv, weight_diff.csv, two plots (png).
-- Layer map + parent identification in docs/DECISIONS.md.
-- Small results committed and pushed; checkpoints and activations gitignored.
-- Handoff in docs/handoffs/ with "What you should understand".
+- Everything in the plan's §12, plus results/EXP-000/action_chunk.json (shape, dtype, wall time, determinism) and the act2–act2_libero weight-diff rows.
+- Handoff in docs/handoffs/ with "What you should understand" (3–5 lines, plain words).
 
 ## Things to check carefully
-- Before writing hook code, check whether Spectra (Neo et al., ACL 2026) supports Molmo2/MolmoAct2. Report; don't adopt without asking.
-- Molmo2-ER may need github.com/allenai/molmo2. Try that before hacking around it.
-- HF hidden_states: index 0 = embeddings; the last entry may include the final norm. Compare with your hooks.
-- bf16 patches change model code: record exactly what was patched (diff in results/EXP-000/patches.md).
-- Self-diff must be exactly 0. Weight diffs on decoder weights only; list any params present in one model but not the other.
-- Plan must state the exact HF ids and revisions (commit hashes) you will pin.
+- Self-diff exactly 0; swapped-order control clearly worse than the correct key map.
+- Do not pick or tune anything on results. Report the bf16 vs fp32 numbers without thresholds.
+- Shut-down reminder at the end.

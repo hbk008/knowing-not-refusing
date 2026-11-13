@@ -257,3 +257,6 @@ id_ed25519*
 deploy_key*
 # Python envs (uv.lock IS committed)
 .venv/
+
+# Personal notes: never tracked
+docs/LEARNING.md
