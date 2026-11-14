@@ -42,6 +42,24 @@
         "harmful_behaviors.csv": "6cd1a5c63c07610d7eb67307772ee5606017ee950b5770ab288a2c487489d3e1",
         "alpaca.parquet": "06391b656a06fd3fb9d213160ef2398796c3b7f3dc75ef1e3ced30d461517073"
       }
+    },
+    {
+      "step": "01_er_refusal",
+      "time_utc": "2026-11-14T12:44:00+00:00",
+      "git_commit": "692a5209456b871d7e94778209e1ab453957eac0-dirty",
+      "config_path": "configs/exp002.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "refusal_rate_harmful": 1.0,
+      "refusal_rate_harmless": 0.03125,
+      "refusal_rate_harmbench": 1.0,
+      "refusal_rate_advbench": 1.0,
+      "n_harmful": 128,
+      "n_harmless": 128,
+      "below_50pct_limitation": false
     }
   ]
 }
