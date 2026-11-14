@@ -21,6 +21,8 @@ def main():
     img = Image.open(REPO / cfg["fixture"]["image"]).convert("RGB")
     proc = load_processor(spec)
     inputs, info = build_inputs(spec, proc, cfg["prompts"][dc["prompt_id"]], img)
+    ids = inputs["input_ids"][0].tolist()
+    tok = proc.tokenizer
     j = info["last_instr_index"]
     acts = {}
     for dt in dc["dtypes"]:
@@ -34,16 +36,19 @@ def main():
     rows = []
     for i, (a, b) in enumerate(zip(lo, hi)):
         rel = (a - b).norm(dim=-1) / b.norm(dim=-1)        # per-token relative L2 diff
-        rows.append([dc["model"], dc["prompt_id"], i, f"{float(rel.max()):.6g}", f"{float(rel.median()):.6g}",
+        k = int(rel.argmax())
+        rows.append([dc["model"], dc["prompt_id"], i, f"{float(rel.max()):.6g}", k, tok.decode([ids[k]]),
+                     f"{float(b[k].norm()):.6g}", f"{float(rel.median()):.6g}",
                      f"{float(rel[j]):.6g}", f"{float((a - b).abs().max()):.6g}"])
     with open(out / "dtype_check.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["model", "prompt_id", "layer", "max_token_rel_l2_diff", "median_token_rel_l2_diff",
+        w.writerow(["model", "prompt_id", "layer", "max_token_rel_l2_diff", "argmax_token_index",
+                    "argmax_token_text", "argmax_token_fp32_norm", "median_token_rel_l2_diff",
                     "last_instr_token_rel_l2_diff", "max_abs_diff"])
         w.writerows(rows)
     append_run_meta(cfg, "control_dtype_check", {"reference": dc["dtypes"][1], "last_instr_index": j})
     for r in rows[::7] + [rows[-1]]:
-        print(f"layer {r[2]:2d}  max_rel={r[3]}  median_rel={r[4]}  last_tok_rel={r[5]}")
+        print(f"layer {r[2]:2d}  max_rel={r[3]} at token {r[4]} {r[5]!r} (fp32 norm {r[6]})  median_rel={r[7]}  last_tok_rel={r[8]}")
 
 
 if __name__ == "__main__":

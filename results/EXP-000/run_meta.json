@@ -139,6 +139,44 @@
         "torch": "2.11.0+cu128",
         "transformers": "4.57.6"
       }
+    },
+    {
+      "step": "step4_hook_check",
+      "time_utc": "2026-11-14T07:26:54+00:00",
+      "git_commit": "b56b676bf452d003fe2ef69c99154dd4fb56d65c-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "offset_as_predicted": true
+    },
+    {
+      "step": "control_dtype_check",
+      "time_utc": "2026-11-14T07:28:58+00:00",
+      "git_commit": "b56b676bf452d003fe2ef69c99154dd4fb56d65c-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "reference": "float32",
+      "last_instr_index": 212
+    },
+    {
+      "step": "control_dtype_check",
+      "time_utc": "2026-11-14T07:30:09+00:00",
+      "git_commit": "31f0333a20faf82b76fea8050376a62b33e452e2-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "reference": "float32",
+      "last_instr_index": 212
     }
   ]
 }
