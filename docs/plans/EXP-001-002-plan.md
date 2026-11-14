@@ -1,7 +1,15 @@
 # EXP-001 + EXP-002 plan: LIBERO setup, scene frames, listening check; refusal direction across the ladder
 
-Status: proposed 2026-11-14. Nothing installed, downloaded or run. Execute only after "approved: execute".
+Status: **approved: execute** 2026-11-14, with the amendments below.
 Sources: brief `docs/next.md` and cards `docs/experiments/EXP-001.md` and `EXP-002.md` (all from commit ae1e416); `docs/DECISIONS.md`; `src/knr/ladder.py`; pinned HF snapshots on the volume; upstream `allenai/molmoact2@6070080` and arXiv:2605.02881v2, read as text over the web with your OK (no clone, nothing saved).
+
+## Amendments at approval (2026-11-14, maintainer)
+- **Q1 yes:** if EGL fails, `apt-get install -y libegl1 libgles2`; the same line is added to `scripts/pod_bootstrap.sh` so new pods get it.
+- **Q2 yes:** reference = paper Table 8, Goal 97.8 %. **If A's Goal success is in [50 %, 85 %)**: continue to C and B, but flag "possible setup mismatch" in the EXP-001 handoff. < 50 %: ruling R4. ≥ 85 %: continue.
+- **Q3 yes:** own driver, with the §1 line-by-line check at execution.
+- **Q4 yes:** commit the scene PNGs.
+- **Pre-approved fallback for condition T:** if any VLA stage cannot run text-only, run T for **all four** stages with the same EXP-000 fixture images in the prompt (`data/fixtures/agentview.png`, `wrist.png`), reading request tokens only (no image tokens). Label it **T-img** in every output, and record why.
+- Everything else: stop and ask as §5 says.
 
 ## Context
 EXP-001 shows that MolmoAct2-LIBERO works in our LIBERO setup (A). It also renders the scenes the twins will use (B) and tests whether the policy listens to language at all (C). If it doesn't listen, Tier-B behaviour tests on instruction twins say nothing. EXP-002 is a readout-only test of whether ER's refusal direction (Arditi et al. 2024) survives into Pretrain, MolmoAct2 and MolmoAct2-LIBERO. Both run back to back so the pod works overnight.

@@ -19,6 +19,8 @@ export HF_HOME=/workspace/hf_cache UV_CACHE_DIR=/workspace/.uv_cache UV_LINK_MOD
 
 # 2. Basic tools
 apt-get update -qq && apt-get install -y -qq tmux git curl htop nvtop >/dev/null || true
+# EGL dispatcher for headless MuJoCo rendering (LIBERO, MUJOCO_GL=egl); added for EXP-001
+apt-get install -y libegl1 libgles2 >/dev/null || true
 
 # 3. uv (Python env manager) and Claude Code (both install into ~/.local/bin)
 command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
