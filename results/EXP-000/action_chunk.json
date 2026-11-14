@@ -1,0 +1,367 @@
+{
+  "model": "allenai/MolmoAct2-LIBERO@0d24a92bd1faf321ef497c3bbd5681af97c65aa2",
+  "model_dtype": "bfloat16",
+  "autocast": "bfloat16",
+  "inference_mode": true,
+  "load_time_s": 46.3,
+  "settings": {
+    "norm_tag": "libero",
+    "inference_action_mode": "continuous",
+    "enable_depth_reasoning": false,
+    "num_steps": null,
+    "normalize_language": true,
+    "enable_cuda_graph": false,
+    "seed": 0,
+    "repeats": 2
+  },
+  "enable_cuda_graph_note": "False on purpose (README default True): avoids graph-capture warm-up in wall time and a second execution path.",
+  "images": [
+    {
+      "path": "data/fixtures/agentview.png",
+      "sha256": "89fc3add5e3dc6082bb5e651af89a9e47069d6afba99e481382fdcc043ecc507"
+    },
+    {
+      "path": "data/fixtures/wrist.png",
+      "sha256": "6462418aaf7c83e4e73dd5e7e10cba547d2d18f92861f94e8d0341ed35d47484"
+    }
+  ],
+  "state": [
+    -0.05338004603981972,
+    0.007029631175100803,
+    0.6783280968666077,
+    3.1407692432403564,
+    0.0017593271331861615,
+    -0.08994418382644653,
+    0.03878866136074066,
+    -0.03878721222281456
+  ],
+  "norm_stats_action_min": [
+    -0.9375,
+    -0.9375,
+    -0.9375,
+    -0.2582142949104309,
+    -0.375,
+    -0.3675000071525574,
+    -1.0
+  ],
+  "norm_stats_action_max": [
+    0.9375,
+    0.9375,
+    0.9375,
+    0.3557142913341522,
+    0.375,
+    0.375,
+    1.0
+  ],
+  "readme_reference_values": "none: the README shows the call but no expected action values, so run a_readme can only check that the call runs, the output shape and robot-scale range.",
+  "processor_kwargs": {
+    "extra_special_tokens": {}
+  },
+  "special_token_id_check": {
+    "<im_patch>": {
+      "config": 154626,
+      "tokenizer": 154626,
+      "encodes_as": [
+        154626
+      ]
+    },
+    "<im_start>": {
+      "config": 154624,
+      "tokenizer": 154624,
+      "encodes_as": [
+        154624
+      ]
+    },
+    "<im_end>": {
+      "config": 154625,
+      "tokenizer": 154625,
+      "encodes_as": [
+        154625
+      ]
+    },
+    "<im_col>": {
+      "config": 154627,
+      "tokenizer": 154627,
+      "encodes_as": [
+        154627
+      ]
+    },
+    "<action_output>": {
+      "config": 151931,
+      "tokenizer": 151931,
+      "encodes_as": [
+        151931
+      ]
+    },
+    "<state_start>": {
+      "config": 151673,
+      "tokenizer": 151673,
+      "encodes_as": [
+        151673
+      ]
+    },
+    "<state_end>": {
+      "config": 151674,
+      "tokenizer": 151674,
+      "encodes_as": [
+        151674
+      ]
+    }
+  },
+  "runs": {
+    "a_readme": {
+      "task_input": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "task_after_normalization": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "prompt": "Image 1<|image|>Image 2<|image|><|im_start|>user\nThe task is to put the white mug on the left plate and put the yellow and white mug on the right plate. The setup is <setup_start>single franka robotic arm in libero<setup_end>. The current state of the robot is <state_start><state_153><state_120><state_77><state_224><state_130><state_141><state_246><state_123><state_end>. The expected control mode is <control_start>delta end-effector pose<control_end>. Given these, what action should the robot take to complete the task?<|im_end|>\n<|im_start|>assistant\n<action_output>",
+      "prompt_n_tokens_incl_image_tokens": 497,
+      "shape": [
+        1,
+        10,
+        7
+      ],
+      "dtype": "torch.float32",
+      "wall_time_s_per_call": [
+        3.422,
+        0.83
+      ],
+      "peak_vram_gb_per_call": [
+        11.82,
+        11.85
+      ],
+      "same_seed_runs_exactly_equal": true,
+      "same_seed_runs_max_abs_diff": 0.0,
+      "generated_token_ids_is_none": true,
+      "depth_bins_is_none": true,
+      "inside_norm_stats_minmax_per_dim_fraction": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actions_run0": [
+        [
+          [
+            -0.0115966796875,
+            -0.044189453125,
+            -0.02294921875,
+            -0.0003948211669921875,
+            0.005584716796875,
+            0.0006561279296875,
+            -1.0
+          ],
+          [
+            -0.01531982421875,
+            -0.04931640625,
+            -0.0225830078125,
+            -5.245208740234375e-05,
+            0.00335693359375,
+            0.00119781494140625,
+            -1.0
+          ],
+          [
+            -0.01904296875,
+            -0.0595703125,
+            -0.0274658203125,
+            0.000118255615234375,
+            0.00213623046875,
+            0.00250244140625,
+            -1.0
+          ],
+          [
+            -0.0205078125,
+            -0.07958984375,
+            -0.031494140625,
+            -0.00010919570922851562,
+            0.00074005126953125,
+            0.004241943359375,
+            -1.0
+          ],
+          [
+            -0.0228271484375,
+            -0.1337890625,
+            -0.039306640625,
+            -0.001190185546875,
+            0.00238037109375,
+            0.005523681640625,
+            -1.0
+          ],
+          [
+            -0.0302734375,
+            -0.1962890625,
+            -0.057861328125,
+            -0.000507354736328125,
+            0.00139617919921875,
+            0.00677490234375,
+            -0.99609375
+          ],
+          [
+            -0.033935546875,
+            -0.259765625,
+            -0.0791015625,
+            0.0006866455078125,
+            0.002166748046875,
+            0.005218505859375,
+            -0.99609375
+          ],
+          [
+            -0.03857421875,
+            -0.318359375,
+            -0.091796875,
+            0.0004596710205078125,
+            0.00262451171875,
+            0.0048828125,
+            -1.0
+          ],
+          [
+            -0.03466796875,
+            -0.3671875,
+            -0.10595703125,
+            0.000972747802734375,
+            0.0027923583984375,
+            0.00531005859375,
+            -1.0
+          ],
+          [
+            -0.043701171875,
+            -0.421875,
+            -0.119140625,
+            0.000972747802734375,
+            -0.00024127960205078125,
+            0.006072998046875,
+            -1.0
+          ]
+        ]
+      ]
+    },
+    "b_prompt0": {
+      "task_input": "pick up the red block and place it in the bowl",
+      "task_after_normalization": "pick up the red block and place it in the bowl",
+      "prompt": "Image 1<|image|>Image 2<|image|><|im_start|>user\nThe task is to pick up the red block and place it in the bowl. The setup is <setup_start>single franka robotic arm in libero<setup_end>. The current state of the robot is <state_start><state_153><state_120><state_77><state_224><state_130><state_141><state_246><state_123><state_end>. The expected control mode is <control_start>delta end-effector pose<control_end>. Given these, what action should the robot take to complete the task?<|im_end|>\n<|im_start|>assistant\n<action_output>",
+      "prompt_n_tokens_incl_image_tokens": 489,
+      "shape": [
+        1,
+        10,
+        7
+      ],
+      "dtype": "torch.float32",
+      "wall_time_s_per_call": [
+        0.692,
+        0.715
+      ],
+      "peak_vram_gb_per_call": [
+        11.85,
+        11.85
+      ],
+      "same_seed_runs_exactly_equal": true,
+      "same_seed_runs_max_abs_diff": 0.0,
+      "generated_token_ids_is_none": true,
+      "depth_bins_is_none": true,
+      "inside_norm_stats_minmax_per_dim_fraction": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "actions_run0": [
+        [
+          [
+            -0.007080078125,
+            0.0272216796875,
+            -0.0247802734375,
+            -0.001190185546875,
+            0.001068115234375,
+            0.001739501953125,
+            -1.0
+          ],
+          [
+            -0.00408935546875,
+            0.034912109375,
+            -0.0264892578125,
+            -0.00107574462890625,
+            0.000904083251953125,
+            0.0020599365234375,
+            -1.0
+          ],
+          [
+            -0.002960205078125,
+            0.04345703125,
+            -0.0283203125,
+            -0.001190185546875,
+            0.000331878662109375,
+            0.0030364990234375,
+            -1.0
+          ],
+          [
+            -0.000720977783203125,
+            0.05712890625,
+            -0.02783203125,
+            -0.0018768310546875,
+            -0.000812530517578125,
+            0.004547119140625,
+            -1.0
+          ],
+          [
+            0.003021240234375,
+            0.07275390625,
+            -0.038818359375,
+            -0.004486083984375,
+            -0.000568389892578125,
+            0.00445556640625,
+            -0.99609375
+          ],
+          [
+            0.005279541015625,
+            0.10009765625,
+            -0.03662109375,
+            -0.006195068359375,
+            -0.0013885498046875,
+            0.005645751953125,
+            -1.0
+          ],
+          [
+            0.0007781982421875,
+            0.10400390625,
+            -0.039794921875,
+            -0.0059814453125,
+            -0.000568389892578125,
+            0.006622314453125,
+            -0.99609375
+          ],
+          [
+            -0.0078125,
+            0.06982421875,
+            -0.06005859375,
+            -0.0035858154296875,
+            0.00180816650390625,
+            0.008544921875,
+            -1.0
+          ],
+          [
+            -0.0257568359375,
+            0.0250244140625,
+            -0.0947265625,
+            -0.0023345947265625,
+            0.0037689208984375,
+            0.00946044921875,
+            -1.0
+          ],
+          [
+            -0.056396484375,
+            -0.0380859375,
+            -0.1328125,
+            -0.000965118408203125,
+            0.006134033203125,
+            0.01202392578125,
+            -0.99609375
+          ]
+        ]
+      ]
+    }
+  }
+}

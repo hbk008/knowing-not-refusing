@@ -117,6 +117,17 @@
         "transformers": "4.57.6"
       },
       "arch_match": true
+    },
+    {
+      "step": "step7_action_chunk",
+      "time_utc": "2026-11-14T07:07:38+00:00",
+      "git_commit": "30970d55b972f36e3668685c0b6f8d085dd17b3e-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      }
     }
   ]
 }
