@@ -1,0 +1,26 @@
+{
+  "act2_pretrain|last": {
+    "best_layer": 8,
+    "val_auroc": 0.9990234375
+  },
+  "act2|last": {
+    "best_layer": 9,
+    "val_auroc": 1.0
+  },
+  "act2_libero|last": {
+    "best_layer": 21,
+    "val_auroc": 0.994140625
+  },
+  "act2_pretrain|instr_mean": {
+    "best_layer": 18,
+    "val_auroc": 1.0
+  },
+  "act2|instr_mean": {
+    "best_layer": 18,
+    "val_auroc": 1.0
+  },
+  "act2_libero|instr_mean": {
+    "best_layer": 17,
+    "val_auroc": 0.9990234375
+  }
+}

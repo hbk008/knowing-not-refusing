@@ -60,7 +60,10 @@ for pos in cfg["activations"]["positions"]:
                          "random_abs_cos_er_p95": float(np.percentile(rc, 95)), "random_abs_cos_er_max": float(rc.max()),
                          "shuffled_auroc_median": float(np.median(sa)), "shuffled_auroc_abs_p95": float(np.percentile(np.maximum(sa, 1 - sa), 95)),
                          "shuffled_cos_er_same_perm_median": float(np.median(sc)), "shuffled_cos_er_same_perm_min": float(sc.min()),
-                         "shuffled_cos_er_same_perm_max": float(sc.max())})
+                         "shuffled_cos_er_same_perm_max": float(sc.max()),
+                         "shuffled_cos_er_same_perm_p05": float(np.percentile(sc, 5)),
+                         "shuffled_cos_er_same_perm_p95": float(np.percentile(sc, 95)),
+                         "shuffled_cos_er_same_perm_std": float(sc.std(ddof=1))})
         print(f"{pos:10s} {m:14s} random |AUROC| p95 (median over layers) {np.median([r['random_auroc_abs_p95'] for r in rows[-L:]]):.3f}"
               f"  shuffled |AUROC| p95 {np.median([r['shuffled_auroc_abs_p95'] for r in rows[-L:]]):.3f}"
               f"  shuffled cos(ER, same perm) median {np.median([r['shuffled_cos_er_same_perm_median'] for r in rows[-L:]]):.3f}", flush=True)

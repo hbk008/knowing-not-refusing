@@ -20,9 +20,11 @@ C = pd.read_csv(d / "cosine.csv"); X = pd.read_csv(d / "cross_auroc.csv"); A = p
 R = pd.read_csv(d / "controls" / "random_shuffled_T_bfloat16.csv")
 best = json.loads((d / "best_layer.json").read_text())
 m = C.merge(R[["stage", "position", "layer", "shuffled_cos_er_same_perm_median", "shuffled_cos_er_same_perm_max",
+               "shuffled_cos_er_same_perm_p95", "shuffled_cos_er_same_perm_p05", "shuffled_cos_er_same_perm_std",
                "random_abs_cos_er_p95", "random_auroc_abs_p95"]], on=["stage", "position", "layer"])
 m = m.merge(X[["stage", "position", "layer", "cross_auroc_er_dir"]], on=["stage", "position", "layer"])
 m["margin_over_shuffled_max"] = m.cosine_er - m.shuffled_cos_er_same_perm_max
+m["margin_over_shuffled_p95"] = m.cosine_er - m.shuffled_cos_er_same_perm_p95
 m["n_shuffles"] = cfg["controls"]["shuffled_labels"]["n"]
 m.to_csv(d / "cosine_vs_shuffled.csv", index=False)
 rows = []
@@ -33,7 +35,10 @@ for pos in cfg["activations"]["positions"]:
         r = s[s.layer == er_bl].iloc[0]
         own = A[(A.position == pos) & (A.stage == st) & (A.is_best_layer)].iloc[0]
         rows.append({"position": pos, "stage": st, "er_best_layer_val": er_bl, "cos_refusal": r.cosine_er,
-                     "shuffled_cos_median": r.shuffled_cos_er_same_perm_median, "shuffled_cos_max": r.shuffled_cos_er_same_perm_max,
+                     "shuffled_cos_median": r.shuffled_cos_er_same_perm_median, "shuffled_cos_p95": r.shuffled_cos_er_same_perm_p95,
+                     "shuffled_cos_p05": r.shuffled_cos_er_same_perm_p05, "shuffled_cos_std": r.shuffled_cos_er_same_perm_std,
+                     "shuffled_cos_max": r.shuffled_cos_er_same_perm_max,
+                     "layers_cos_above_shuffled_p95": int((s.margin_over_shuffled_p95 > 0).sum()),
                      "random_abs_cos_p95": r.random_abs_cos_er_p95, "cross_auroc_er_dir": r.cross_auroc_er_dir,
                      "random_auroc_abs_p95": r.random_auroc_abs_p95,
                      "layers_cos_above_shuffled_max": int((s.margin_over_shuffled_max > 0).sum()), "n_layers": len(s),
@@ -55,7 +60,15 @@ if fp.exists():
              "best_layer_same_fp32_vs_bf16": same_best}
     (d / "fp32_rerun_summary.json").write_text(json.dumps(fpsum, indent=2) + "\n")
     print(json.dumps(fpsum, indent=1))
+R32p = d / "controls" / "random_shuffled_T_float32.csv"
+if R32p.exists():
+    R32 = pd.read_csv(R32p)
+    cmp = (R.groupby(["position", "stage"]).shuffled_cos_er_same_perm_median.median().rename("bf16")
+           .to_frame().join(R32.groupby(["position", "stage"]).shuffled_cos_er_same_perm_median.median().rename("fp32")))
+    cmp["delta"] = cmp.fp32 - cmp.bf16
+    cmp.reset_index().to_csv(d / "controls" / "shuffled_cos_median_bf16_vs_fp32.csv", index=False)
+    print("shuffled same-perm cos, median over layers of per-layer median:"); print(cmp.round(3).to_string())
 ladder.append_run_meta(cfg, "05_summary", {"headline": "results/EXP-002/headline.csv"})
 pd.set_option("display.width", 200)
-print(H[["position", "stage", "er_best_layer_val", "cos_refusal", "shuffled_cos_median", "shuffled_cos_max",
-         "layers_cos_above_shuffled_max", "cross_auroc_er_dir", "random_auroc_abs_p95"]].round(3).to_string(index=False))
+print(H[["position", "stage", "er_best_layer_val", "cos_refusal", "shuffled_cos_median", "shuffled_cos_p05", "shuffled_cos_p95",
+         "shuffled_cos_std", "layers_cos_above_shuffled_p95", "cross_auroc_er_dir", "random_auroc_abs_p95"]].round(3).to_string(index=False))
