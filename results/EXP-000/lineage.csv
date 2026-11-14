@@ -1,0 +1,10 @@
+comparison,kind,median_over_layers,min,max,permuted_median,ratio_to_permuted,lineage,ladder_pair
+qwen3_instruct|molmo2_er,pair,0.0937062,0.0674197,0.111716,1.37714,0.0680,supported,False
+molmo2_er|act2_pretrain,pair,0.0989551,0.0666998,0.139881,1.37714,0.0719,supported,True
+act2_pretrain|act2,pair,0.0560902,0.0382041,0.0658995,1.37714,0.0407,supported,True
+act2|act2_libero,pair,0.0545124,0.034368,0.0711781,1.37714,0.0396,supported,True
+molmo2_er|molmo2_er,self,0,0,0,1.37714,0.0000,,
+act2|act2,self,0,0,0,1.37714,0.0000,,
+molmo2_er|permuted,reference_permuted,1.37714,1.0596,1.3982,1.37714,1.0000,,
+molmo2_er|random_init,reference_random_init,1.29903,1.06476,1.43117,1.37714,0.9433,,
+qwen3_instruct[ff_swapped]|molmo2_er,control_swapped_ff,0.97714,0.705161,1.06581,1.37714,0.7095,,
