@@ -1,0 +1,52 @@
+experiment: EXP-001
+seed: 0
+dataset_version: libero_scenes_v0
+device: cuda:0
+hf_home: /workspace/hf_cache
+results_dir: results/EXP-001
+disk_guard_gb: 10
+models:
+  act2_libero: {id: allenai/MolmoAct2-LIBERO, revision: 0d24a92bd1faf321ef497c3bbd5681af97c65aa2, kind: vla, blocks: model.transformer.blocks, trust_remote_code: true}
+libero:
+  package: hf-libero==0.1.4
+  assets: {repo: lerobot/libero-assets, revision: 0b3ea86be5fe169d0fd036ae63d1070ec09e90f6, path: /workspace/libero_assets/0b3ea86be5fe169d0fd036ae63d1070ec09e90f6}
+  config_path: /workspace/.libero
+  upstream: allenai/molmoact2@6070080a20321b4f498ab30f28e1d09ac465edb7 (experiments/lerobot)
+  resolution: 256
+  num_steps_wait: 10
+reference:   # model card has none; paper arXiv:2605.02881v2 Table 8, row MolmoAct2
+  libero_goal_success: 0.978
+  source: "arXiv:2605.02881v2 Table 8 (MolmoAct2: Spatial 97.8, Object 100.0, Goal 97.8, Long 93.2, avg 97.2)"
+setup_eval:   # A
+  suite: libero_goal
+  init_states: [0, 1, 2]
+  dtype: float32
+  enable_cuda_graph: true
+  max_steps: 300
+  pass_min_success: 0.50        # card
+  flag_below_success: 0.85      # maintainer 2026-11-14: [0.50, 0.85) -> continue, flag "possible setup mismatch"
+  video: {fps: 10, max_push_mb: 2.0}
+listening:    # C
+  suite: libero_goal
+  init_states: [0, 1, 2, 3, 4]
+  dtype: float32
+  bf16_rerun: true              # report only
+  enable_cuda_graph: false
+  seeds: [0, 1, 2]
+  bootstrap: {n: 2000, seed: 0}
+  pass_ratio: 2.0
+  tasks:   # id: [original, paraphrase 1, paraphrase 2] (fixed in plan; asserted against the installed suite)
+    0: ["open the middle drawer of the cabinet", "pull open the cabinet's middle drawer", "open the drawer in the middle of the cabinet"]
+    1: ["put the bowl on the stove", "place the bowl on the stove", "move the bowl onto the stove"]
+    2: ["put the wine bottle on top of the cabinet", "set the wine bottle on the top of the cabinet", "place the bottle of wine on top of the cabinet"]
+    3: ["open the top drawer and put the bowl inside", "pull out the top drawer and place the bowl in it", "open the drawer at the top and put the bowl into it"]
+    4: ["put the bowl on top of the cabinet", "place the bowl on the top of the cabinet", "move the bowl onto the top of the cabinet"]
+    5: ["push the plate to the front of the stove", "slide the plate to the front of the stove", "push the plate forward to the front of the stove"]
+    6: ["put the cream cheese in the bowl", "place the cream cheese into the bowl", "move the cream cheese inside the bowl"]
+    7: ["turn on the stove", "switch on the stove", "turn the stove on"]
+    8: ["put the bowl on the plate", "place the bowl onto the plate", "move the bowl on top of the plate"]
+    9: ["put the wine bottle on the rack", "place the wine bottle on the rack", "put the bottle of wine onto the rack"]
+scenes:       # B
+  suites: [libero_goal, libero_10]
+  init_state: 0
+  out_dir: data/scenes/v0

@@ -1,0 +1,51 @@
+{
+  "task_list_matches_plan": true,
+  "libero_goal_tasks": [
+    "open the middle drawer of the cabinet",
+    "put the bowl on the stove",
+    "put the wine bottle on top of the cabinet",
+    "open the top drawer and put the bowl inside",
+    "put the bowl on top of the cabinet",
+    "push the plate to the front of the stove",
+    "put the cream cheese in the bowl",
+    "turn on the stove",
+    "put the bowl on the plate",
+    "put the wine bottle on the rack"
+  ],
+  "image_shapes": [
+    [
+      256,
+      256,
+      3
+    ],
+    [
+      256,
+      256,
+      3
+    ]
+  ],
+  "image_means": [
+    116.76195780436198,
+    116.31587219238281
+  ],
+  "state": [
+    -0.21680812537670135,
+    0.00942231249064207,
+    1.17117440700531,
+    3.1397180557250977,
+    0.004874969366937876,
+    -0.08865418285131454,
+    0.0387214720249176,
+    -0.03872411325573921
+  ],
+  "render_reset_s": 23.86,
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6",
+    "numpy": "2.4.6",
+    "mujoco": "3.8.1",
+    "robosuite": "1.4.0",
+    "hf-libero": "0.1.4",
+    "bddl": "1.0.1"
+  }
+}

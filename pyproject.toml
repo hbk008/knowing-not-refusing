@@ -11,10 +11,18 @@ dependencies = [
   "pillow>=10", "numpy>=1.26,<3", "einops>=0.7",
   "sentencepiece>=0.2", "protobuf>=4.25", "requests",
   "pyyaml", "pandas", "matplotlib", "ipython",
+  "scikit-learn", "pyarrow",
 ]
 
 [dependency-groups]
 dev = ["pytest"]
+# LIBERO simulator (EXP-001); same package and range as allenai/molmoact2@6070080 lerobot[libero]
+libero = ["hf-libero>=0.1.3,<0.2", "imageio[ffmpeg]"]
+
+[tool.uv]
+# keep the simulator installed on plain `uv sync` / `uv run`
+default-groups = ["dev", "libero"]
+constraint-dependencies = ["numpy==2.4.6"]
 
 [build-system]
 requires = ["hatchling"]

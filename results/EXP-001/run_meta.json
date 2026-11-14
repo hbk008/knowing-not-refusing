@@ -1,0 +1,36 @@
+{
+  "experiment": "EXP-001",
+  "config_path": "configs/exp001.yaml",
+  "seed": 0,
+  "dataset_version": "libero_scenes_v0",
+  "model_revisions": {
+    "act2_libero": "allenai/MolmoAct2-LIBERO@0d24a92bd1faf321ef497c3bbd5681af97c65aa2"
+  },
+  "steps": [
+    {
+      "step": "00_env_check",
+      "time_utc": "2026-11-14T12:18:10+00:00",
+      "git_commit": "ccb0292dc1a288a52463e3534c312d5cc3453b5b-dirty",
+      "config_path": "configs/exp001.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "versions_libero": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6",
+        "numpy": "2.4.6",
+        "mujoco": "3.8.1",
+        "robosuite": "1.4.0",
+        "hf-libero": "0.1.4",
+        "bddl": "1.0.1"
+      },
+      "libero_assets": {
+        "repo": "lerobot/libero-assets",
+        "revision": "0b3ea86be5fe169d0fd036ae63d1070ec09e90f6",
+        "path": "/workspace/libero_assets/0b3ea86be5fe169d0fd036ae63d1070ec09e90f6"
+      }
+    }
+  ]
+}

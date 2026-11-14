@@ -13,6 +13,8 @@ export HF_HOME=/workspace/hf_cache
 export UV_CACHE_DIR=/workspace/.uv_cache
 export UV_LINK_MODE=copy          # cache and venv may sit on different filesystems
 export PATH="$HOME/.local/bin:$PATH"
+export LIBERO_CONFIG_PATH=/workspace/.libero   # LIBERO config on the volume (EXP-001)
+export MUJOCO_GL=egl                           # headless MuJoCo rendering
 cd /workspace/knowing-not-refusing 2>/dev/null || true
 EOF
 export HF_HOME=/workspace/hf_cache UV_CACHE_DIR=/workspace/.uv_cache UV_LINK_MODE=copy PATH="$HOME/.local/bin:$PATH"
@@ -32,6 +34,11 @@ if [ -d "$REPO/.git" ]; then
   git -C "$REPO" config core.sshCommand "ssh -i /workspace/.ssh/knr_deploy -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
   git -C "$REPO" pull --ff-only || echo "pull failed: check the deploy key"
 fi
+
+# 4b. LIBERO assets: pinned copy on the volume, linked where hf-libero looks (get_assets_path)
+LIBERO_ASSETS=/workspace/libero_assets/0b3ea86be5fe169d0fd036ae63d1070ec09e90f6   # lerobot/libero-assets@0b3ea86
+[ -d "$LIBERO_ASSETS" ] && mkdir -p ~/.cache/libero && ln -sfn "$LIBERO_ASSETS" ~/.cache/libero/assets || echo "LIBERO assets missing on volume"
+[ -f /workspace/.libero/config.yaml ] || echo "LIBERO config missing: run 'echo N | LIBERO_CONFIG_PATH=/workspace/.libero uv run python -c \"import libero.libero\"'"
 
 # 5. Python env from the lock file (after EXP-000 creates it)
 [ -f "$REPO/uv.lock" ] && (cd "$REPO" && uv sync) || echo "no uv.lock yet (fine before EXP-000)"
