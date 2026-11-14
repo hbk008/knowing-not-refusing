@@ -1,24 +1,26 @@
-# Brief — 2026-11-13 — help desk -> Claude Code
+# Brief — 2026-11-14 (evening) — help desk -> Claude Code
 
 ## Goal (one sentence)
-Execute EXP-000 (G0 + first action chunk) per docs/plans/EXP-000-plan.md with the 2026-11-13 amendments in docs/experiments/EXP-000.md.
+Run EXP-001 (LIBERO simulator, scene frames, listening check), then EXP-002 (refusal direction across the ladder), back to back, so the pod works overnight without twins.
 
-## Experiment card
-docs/experiments/EXP-000.md (read the "Amendments" section first; it overrides the plan where they differ)
+## Experiment cards
+docs/experiments/EXP-001.md, docs/experiments/EXP-002.md
 
 ## Constraints
-- Volume should now be 150 GB: check `df -h /workspace` first. If it is still ~94G, download everything except act2_libero and stop to ask.
-- Pin act2_libero's revision before downloading and add it to configs/exp000.yaml with its HF-reported size.
-- Order: env + tests → downloads (qwen3_instruct first, so Harshit can do the Module-1 exercise) → steps 1, 2, 5 → step 7 (action chunk) → GATE on docs/LEARNING.md → steps 3, 4, controls, plots → step 6.
-- Commit and push after each step. Tell Harshit (in the session) the moment qwen3_instruct is on disk.
-- Long jobs in tmux window 1 so window 0 stays free for the user.
-- Stop and ask on: any kill criterion, remote-code patch needed, a second env needed, disk < 10 GB free.
+- Start only after EXP-000's handoff is written and pushed.
+- PLAN MODE FIRST: one plan covering both, saved as docs/plans/EXP-001-002-plan.md; commit, push, stop. Run nothing until "approved: execute".
+- Reuse src/knr/ladder.py (loading, hooks, workarounds). Ask before any new workaround.
+- Order: EXP-001 A → C → B, then EXP-002. If EXP-001 A fails its pass criterion, stop and ask; do not start C.
+- Videos: push only small files (≤ ~2 MB); larger stay on the volume.
+- Harmful-request data: inputs only; no harmful completions stored (see EXP-002 card).
+- One handoff per experiment. Tell the user when everything is finished so the pod can be stopped.
 
 ## Done when
-- Everything in the plan's §12, plus results/EXP-000/action_chunk.json (shape, dtype, wall time, determinism) and the act2–act2_libero weight-diff rows.
-- Handoff in docs/handoffs/ with "What you should understand" (3–5 lines, plain words).
+- results/EXP-001/: success.csv, listening.csv, summary.csv, plots, a few MP4s or stills; data/scenes/v0/ + manifest.json.
+- results/EXP-002/: refusal_er.csv, direction_auroc.csv, cosine.csv, plots; activations cached on the volume.
+- /sanity and skeptic run on both; handoffs in docs/handoffs/.
 
 ## Things to check carefully
-- Self-diff exactly 0; swapped-order control clearly worse than the correct key map.
-- Do not pick or tune anything on results. Report the bf16 vs fp32 numbers without thresholds.
-- Shut-down reminder at the end.
+- The LIBERO eval must match upstream's (chunk execution, image flips, state format). Compare our success with the number on the MolmoAct2-LIBERO model card.
+- Paraphrases and the refusal keyword list are written into the plan before any run.
+- Same prompts, same token position, same layers across all stages.
