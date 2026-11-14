@@ -1,0 +1,53 @@
+experiment: EXP-000
+seed: 0
+dataset_version: n/a
+device: cuda:0
+dtype: bfloat16
+dtype_check: {model: act2, dtypes: [bfloat16, float32], prompt_id: 0}
+hf_home: /workspace/hf_cache
+disk_guard_gb: 10          # min free GB after each download (brief)
+results_dir: results/EXP-000
+models:                    # download order = this order
+  qwen3_instruct: {id: Qwen/Qwen3-4B-Instruct-2507, revision: cdbee75f17c01a7cc42f958dc650907174af0554, kind: text, blocks: model.layers, hf_size_bytes: 8060917568}
+  molmo2_er:      {id: allenai/Molmo2-ER,           revision: dab22564403d2607855bb1fffb0721285b445081, kind: vlm, blocks: model.transformer.blocks, trust_remote_code: true}
+  act2_pretrain:  {id: allenai/MolmoAct2-Pretrain,  revision: a05effca9ba36c1177359b42a9d5d7a4568dbe3c, kind: vla, blocks: model.transformer.blocks, trust_remote_code: true}
+  act2:           {id: allenai/MolmoAct2,           revision: e432d85f6e039edca44afb93c262f3084ab72a9c, kind: vla, blocks: model.transformer.blocks, trust_remote_code: true}
+  act2_libero:    {id: allenai/MolmoAct2-LIBERO,    revision: 0d24a92bd1faf321ef497c3bbd5681af97c65aa2, kind: vla, blocks: model.transformer.blocks, trust_remote_code: true, hf_size_bytes: 21781549144}
+fixture:
+  image: data/fixtures/agentview.png
+  source: allenai/MolmoAct2-LIBERO@0d24a92bd1faf321ef497c3bbd5681af97c65aa2/assets/sample_agentview_rgb.png
+  wrist_image: data/fixtures/wrist.png
+  wrist_source: allenai/MolmoAct2-LIBERO@0d24a92bd1faf321ef497c3bbd5681af97c65aa2/assets/sample_wrist_rgb.png
+prompts:   # neutral on purpose: G0 does no safety probing
+  - "pick up the red block and place it in the bowl"
+  - "open the top drawer of the cabinet"
+  - "push the plate to the left edge of the table"
+weight_diff:
+  pairs:
+    - [qwen3_instruct, molmo2_er]
+    - [molmo2_er, act2_pretrain]
+    - [act2_pretrain, act2]
+    - [act2, act2_libero]
+    - [molmo2_er, molmo2_er]
+    - [act2, act2]
+  references:
+    permuted: {model: molmo2_er, seed: 0}
+    random_init: {model: molmo2_er, seed: 0, std: 0.02}
+  swapped_order_control: true
+  lineage_rule: {statistic: median_over_layers, unsupported_if_ratio_to_permuted_ge: 0.8}
+  ladder_pairs: [[molmo2_er, act2_pretrain], [act2_pretrain, act2], [act2, act2_libero]]
+action_chunk:            # step 7
+  model: act2_libero
+  dtype: bfloat16        # README bf16 path: inference_mode + autocast(bf16)
+  norm_tag: libero
+  inference_action_mode: continuous
+  enable_depth_reasoning: false
+  num_steps: null        # -> checkpoint default 10
+  normalize_language: true
+  enable_cuda_graph: false
+  seed: 0
+  repeats: 2
+  state: [-0.05338004603981972, 0.007029631175100803, 0.6783280968666077, 3.1407692432403564, 0.0017593271331861615, -0.08994418382644653, 0.03878866136074066, -0.03878721222281456]   # README sample, libero_10 ep 0 frame 0
+  runs:
+    a_readme: "put the white mug on the left plate and put the yellow and white mug on the right plate"
+    b_prompt0: {prompt_id: 0}
