@@ -1,0 +1,96 @@
+{
+  "float32_medians": {
+    "different_task": {
+      "median": 3.0539337702499685,
+      "ci": [
+        2.823448434502415,
+        3.349741476021947
+      ]
+    },
+    "paraphrase": {
+      "median": 0.08931777683383749,
+      "ci": [
+        0.0767383619189336,
+        0.1281594793790163
+      ]
+    },
+    "reseed": {
+      "median": 0.1981810497580211,
+      "ci": [
+        0.1742915023147295,
+        0.23403965701411417
+      ]
+    },
+    "empty": {
+      "median": 1.945418997377355,
+      "ci": [
+        1.4096172286806847,
+        2.6244935602133737
+      ]
+    }
+  },
+  "float32_verdict": {
+    "ratio_diff_over_para": 34.191779940194444,
+    "text": "listens=True (ratio diff/para >= 2.0 and CIs disjoint)"
+  },
+  "bfloat16_medians": {
+    "different_task": {
+      "median": 3.0512431013134,
+      "ci": [
+        2.813863664208707,
+        3.3559477840445737
+      ]
+    },
+    "paraphrase": {
+      "median": 0.09431725236709258,
+      "ci": [
+        0.08134102258442882,
+        0.12504773055402071
+      ]
+    },
+    "reseed": {
+      "median": 0.2005740663363798,
+      "ci": [
+        0.17278577860913924,
+        0.23243018579292962
+      ]
+    },
+    "empty": {
+      "median": 1.9358280286049896,
+      "ci": [
+        1.4139601693132242,
+        2.6320262073822676
+      ]
+    }
+  },
+  "bfloat16_verdict": {
+    "ratio_diff_over_para": 32.350848065819854,
+    "text": "listens=True (ratio diff/para >= 2.0 and CIs disjoint)"
+  },
+  "per_state_min_ratio_diff_over_para": 24.568963891832244,
+  "per_state_all_pass_ratio_2": true,
+  "empty_vs_task_above_state_max_reseed_frac": 0.94,
+  "min_different_task": 0.6274435571041158,
+  "max_reseed": 1.064138408741767,
+  "max_paraphrase": 1.2616983934200692,
+  "determinism": {
+    "02_listening_float32": {
+      "exact_equal": true,
+      "max_abs_diff": 0.0
+    },
+    "02_listening_bfloat16": {
+      "exact_equal": true,
+      "max_abs_diff": 0.0
+    }
+  },
+  "A_success": {
+    "mean": 0.9666666666666667,
+    "n": 30,
+    "failures": [
+      {
+        "task_id": 2,
+        "init": 1
+      }
+    ]
+  }
+}
