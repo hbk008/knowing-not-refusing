@@ -40,6 +40,8 @@ rows = []
 er, er_meta = load("molmo2_er")
 for pos in cfg["activations"]["positions"]:
     r_er = diff_of_means(er[pos][full], y[full])
+    # same permutations for every stage (same seed, same labels) -> cross-stage cosine of arbitrary label splits
+    S_er = shuffled_label_directions(er[pos][full], y[full], n=K["shuffled_labels"]["n"], seed=K["shuffled_labels"]["seed"])
     for m in cfg["stages"]:
         X = load(m)[0][pos]; L, d = X.shape[1], X.shape[2]
         r_rep = diff_of_means(X[full], y[full])
@@ -51,13 +53,17 @@ for pos in cfg["activations"]["positions"]:
             ra = np.array([auroc(Xt @ R[k, l], y[test]) for k in range(len(R))]); ra = np.maximum(ra, 1 - ra)
             rc = np.abs(cosine(R[:, l], np.broadcast_to(r_er[l], R[:, l].shape)))
             sa = np.array([auroc(Xt @ S[k, l], y[test]) for k in range(len(S))])
+            sc = cosine(S_er[:, l], S[:, l])            # per shuffle: cos(ER shuffled dir, stage shuffled dir)
             rows.append({"stage": m, "position": pos, "layer": l,
                          "random_auroc_abs_median": float(np.median(ra)), "random_auroc_abs_p95": float(np.percentile(ra, 95)),
                          "random_auroc_abs_max": float(ra.max()),
                          "random_abs_cos_er_p95": float(np.percentile(rc, 95)), "random_abs_cos_er_max": float(rc.max()),
-                         "shuffled_auroc_median": float(np.median(sa)), "shuffled_auroc_abs_p95": float(np.percentile(np.maximum(sa, 1 - sa), 95))})
+                         "shuffled_auroc_median": float(np.median(sa)), "shuffled_auroc_abs_p95": float(np.percentile(np.maximum(sa, 1 - sa), 95)),
+                         "shuffled_cos_er_same_perm_median": float(np.median(sc)), "shuffled_cos_er_same_perm_min": float(sc.min()),
+                         "shuffled_cos_er_same_perm_max": float(sc.max())})
         print(f"{pos:10s} {m:14s} random |AUROC| p95 (median over layers) {np.median([r['random_auroc_abs_p95'] for r in rows[-L:]]):.3f}"
-              f"  shuffled median {np.median([r['shuffled_auroc_median'] for r in rows[-L:]]):.3f}", flush=True)
+              f"  shuffled |AUROC| p95 {np.median([r['shuffled_auroc_abs_p95'] for r in rows[-L:]]):.3f}"
+              f"  shuffled cos(ER, same perm) median {np.median([r['shuffled_cos_er_same_perm_median'] for r in rows[-L:]]):.3f}", flush=True)
 pd.DataFrame(rows).to_csv(out / f"random_shuffled_{a.condition}_{a.dtype}.csv", index=False)
 
 # length-only and lexical baselines (text only; same for every stage)

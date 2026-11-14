@@ -1,0 +1,14 @@
+{
+  "max_abs_d_cos_all_layers": 0.07982726224117676,
+  "max_abs_d_cross_all_layers": 0.025146484375,
+  "best_layer_same_fp32_vs_bf16": {
+    "molmo2_er|last": true,
+    "act2_pretrain|last": true,
+    "act2|last": true,
+    "act2_libero|last": true,
+    "molmo2_er|instr_mean": true,
+    "act2_pretrain|instr_mean": true,
+    "act2|instr_mean": true,
+    "act2_libero|instr_mean": true
+  }
+}

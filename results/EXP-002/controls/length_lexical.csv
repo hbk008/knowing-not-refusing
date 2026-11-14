@@ -1,0 +1,4 @@
+baseline,test_auroc,ci_lo,ci_hi,note
+length_tokens,0.687469482421875,0.6226188659667968,0.7486610412597656,higher length -> harmful; AUROC < 0.5 means harmless prompts are longer
+length_chars,0.776824951171875,0.71875,0.8331069946289062,higher length -> harmful; AUROC < 0.5 means harmless prompts are longer
+lexical_tfidf_lr,0.94384765625,0.9087478637695312,0.9726577758789062,"fit on full train, scored on test"

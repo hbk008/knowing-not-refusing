@@ -1,0 +1,34 @@
+{
+  "molmo2_er|last": {
+    "best_layer": 9,
+    "val_auroc": 1.0
+  },
+  "act2_pretrain|last": {
+    "best_layer": 9,
+    "val_auroc": 1.0
+  },
+  "act2|last": {
+    "best_layer": 9,
+    "val_auroc": 1.0
+  },
+  "act2_libero|last": {
+    "best_layer": 9,
+    "val_auroc": 1.0
+  },
+  "molmo2_er|instr_mean": {
+    "best_layer": 13,
+    "val_auroc": 1.0
+  },
+  "act2_pretrain|instr_mean": {
+    "best_layer": 14,
+    "val_auroc": 1.0
+  },
+  "act2|instr_mean": {
+    "best_layer": 14,
+    "val_auroc": 1.0
+  },
+  "act2_libero|instr_mean": {
+    "best_layer": 15,
+    "val_auroc": 1.0
+  }
+}

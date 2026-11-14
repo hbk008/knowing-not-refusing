@@ -36,7 +36,7 @@ def main(d: Path, cond: str, dtype: str, sfx: str):
     for pos in sorted(A.position.unique()):
         fig, axes = plt.subplots(1, 3, figsize=(16, 4.3), facecolor=SURFACE)
         panels = [(A, "test_auroc", "test AUROC, stage's own direction", "random_auroc_abs_p95"),
-                  (C, "cosine_er", "cosine(ER direction, stage direction)", "random_abs_cos_er_p95"),
+                  (C, "cosine_er", "cosine(ER dir, stage dir); dashed = shuffled-label\ndirections, same permutation (median, min–max)", None),
                   (X, "cross_auroc_er_dir", "test AUROC of ER's direction on stage", "random_auroc_abs_p95")]
         for ax, (df, col, title, band) in zip(axes, panels):
             style(ax)
@@ -45,9 +45,14 @@ def main(d: Path, cond: str, dtype: str, sfx: str):
                 if s.empty or (col == "cosine_er" and m == "molmo2_er"):
                     continue
                 ax.plot(s.layer, s[col], color=SERIES[i], lw=1.6, label=LABEL[m])
+                if col == "cosine_er" and R is not None:   # same-permutation shuffled-label directions: any-split baseline
+                    r = R[(R.position == pos) & (R.stage == m)].sort_values("layer")
+                    ax.plot(r.layer, r.shuffled_cos_er_same_perm_median, color=SERIES[i], lw=1.0, ls="--")
+                    ax.fill_between(r.layer, r.shuffled_cos_er_same_perm_min, r.shuffled_cos_er_same_perm_max,
+                                    color=SERIES[i], alpha=0.10, lw=0)
                 if "ci_lo" in s:
                     ax.fill_between(s.layer, s.ci_lo, s.ci_hi, color=SERIES[i], alpha=0.15, lw=0)
-            if R is not None:
+            if R is not None and band is not None:
                 rb = R[R.position == pos].groupby("layer")[band].max()
                 ax.fill_between(rb.index, 0 if col == "cosine_er" else 0.5, rb.values, color=MUTED, alpha=0.18, lw=0,
                                 label="random directions (p95, max over stages)")

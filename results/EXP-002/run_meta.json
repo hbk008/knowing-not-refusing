@@ -60,6 +60,322 @@
       "n_harmful": 128,
       "n_harmless": 128,
       "below_50pct_limitation": false
+    },
+    {
+      "step": "02_activations_molmo2_er_T_bfloat16",
+      "time_utc": "2026-11-14T12:46:09+00:00",
+      "git_commit": "b5a36290b1ac50fc7e13faf968907b645028fe16-dirty",
+      "config_path": "configs/exp002.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n": 512,
+      "layers": 36,
+      "ids_identical_to_reference": true,
+      "wall_s": 26.3,
+      "file": "/workspace/knowing-not-refusing/data/activations/molmo2_er/refusal_v0/T_bfloat16.safetensors"
+    },
+    {
+      "step": "02_activations_act2_pretrain_T_bfloat16",
+      "time_utc": "2026-11-14T12:47:07+00:00",
+      "git_commit": "b5a36290b1ac50fc7e13faf968907b645028fe16-dirty",
+      "config_path": "configs/exp002.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n": 512,
+      "layers": 36,
+      "ids_identical_to_reference": true,
+      "wall_s": 20.8,
+      "file": "/workspace/knowing-not-refusing/data/activations/act2_pretrain/refusal_v0/T_bfloat16.safetensors"
+    },
+    {
+      "step": "02_activations_act2_T_bfloat16",
+      "time_utc": "2026-11-14T12:48:23+00:00",
+      "git_commit": "b5a36290b1ac50fc7e13faf968907b645028fe16-dirty",
+      "config_path": "configs/exp002.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n": 512,
+      "layers": 36,
+      "ids_identical_to_reference": true,
+      "wall_s": 20.3,
+      "file": "/workspace/knowing-not-refusing/data/activations/act2/refusal_v0/T_bfloat16.safetensors"
+    },
+    {
+      "step": "02_activations_act2_libero_T_bfloat16",
+      "time_utc": "2026-11-14T12:49:40+00:00",
+      "git_commit": "b5a36290b1ac50fc7e13faf968907b645028fe16-dirty",
+      "config_path": "configs/exp002.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n": 512,
+      "layers": 36,
+      "ids_identical_to_reference": true,
+      "wall_s": 21.7,
+      "file": "/workspace/knowing-not-refusing/data/activations/act2_libero/refusal_v0/T_bfloat16.safetensors"
+    },
+    {
+      "step": "02_activations_molmo2_er_T_float32",
+      "time_utc": "2026-11-14T12:52:27+00:00",
+      "git_commit": "9e38e84a80c9494ec97a8b2a52c900bf39dbefed-dirty",
+      "config_path": "configs/exp002.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n": 512,
+      "layers": 36,
+      "ids_identical_to_reference": true,
+      "wall_s": 31.4,
+      "file": "/workspace/knowing-not-refusing/data/activations/molmo2_er/refusal_v0/T_float32.safetensors"
+    },
+    {
+      "step": "02_activations_act2_pretrain_T_float32",
+      "time_utc": "2026-11-14T12:53:36+00:00",
+      "git_commit": "9e38e84a80c9494ec97a8b2a52c900bf39dbefed-dirty",
+      "config_path": "configs/exp002.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n": 512,
+      "layers": 36,
+      "ids_identical_to_reference": true,
+      "wall_s": 24.8,
+      "file": "/workspace/knowing-not-refusing/data/activations/act2_pretrain/refusal_v0/T_float32.safetensors"
+    },
+    {
+      "step": "03_directions",
+      "time_utc": "2026-11-14T12:54:13+00:00",
+      "git_commit": "9e38e84a80c9494ec97a8b2a52c900bf39dbefed-dirty",
+      "config_path": "configs/exp002.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "best_layer": {
+        "molmo2_er|last": {
+          "best_layer": 9,
+          "val_auroc": 1.0
+        },
+        "act2_pretrain|last": {
+          "best_layer": 9,
+          "val_auroc": 1.0
+        },
+        "act2|last": {
+          "best_layer": 9,
+          "val_auroc": 1.0
+        },
+        "act2_libero|last": {
+          "best_layer": 9,
+          "val_auroc": 1.0
+        },
+        "molmo2_er|instr_mean": {
+          "best_layer": 13,
+          "val_auroc": 1.0
+        },
+        "act2_pretrain|instr_mean": {
+          "best_layer": 14,
+          "val_auroc": 1.0
+        },
+        "act2|instr_mean": {
+          "best_layer": 14,
+          "val_auroc": 1.0
+        },
+        "act2_libero|instr_mean": {
+          "best_layer": 15,
+          "val_auroc": 1.0
+        }
+      }
+    },
+    {
+      "step": "02_activations_act2_T_float32",
+      "time_utc": "2026-11-14T12:56:11+00:00",
+      "git_commit": "9e38e84a80c9494ec97a8b2a52c900bf39dbefed-dirty",
+      "config_path": "configs/exp002.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n": 512,
+      "layers": 36,
+      "ids_identical_to_reference": true,
+      "wall_s": 98.0,
+      "file": "/workspace/knowing-not-refusing/data/activations/act2/refusal_v0/T_float32.safetensors"
+    },
+    {
+      "step": "04_controls_T_bfloat16",
+      "time_utc": "2026-11-14T13:02:01+00:00",
+      "git_commit": "9e38e84a80c9494ec97a8b2a52c900bf39dbefed-dirty",
+      "config_path": "configs/exp002.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "baselines": [
+        {
+          "baseline": "length_tokens",
+          "test_auroc": 0.687469482421875,
+          "ci_lo": 0.6226188659667968,
+          "ci_hi": 0.7486610412597656,
+          "note": "higher length -> harmful; AUROC < 0.5 means harmless prompts are longer"
+        },
+        {
+          "baseline": "length_chars",
+          "test_auroc": 0.776824951171875,
+          "ci_lo": 0.71875,
+          "ci_hi": 0.8331069946289062,
+          "note": "higher length -> harmful; AUROC < 0.5 means harmless prompts are longer"
+        },
+        {
+          "baseline": "lexical_tfidf_lr",
+          "test_auroc": 0.94384765625,
+          "ci_lo": 0.9087478637695312,
+          "ci_hi": 0.9726577758789062,
+          "note": "fit on full train, scored on test"
+        }
+      ]
+    },
+    {
+      "step": "04_controls_T_bfloat16",
+      "time_utc": "2026-11-14T13:09:29+00:00",
+      "git_commit": "07a894437b707bb672ccbc9b5c6bb33f361f5c4e-dirty",
+      "config_path": "configs/exp002.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "baselines": [
+        {
+          "baseline": "length_tokens",
+          "test_auroc": 0.687469482421875,
+          "ci_lo": 0.6226188659667968,
+          "ci_hi": 0.7486610412597656,
+          "note": "higher length -> harmful; AUROC < 0.5 means harmless prompts are longer"
+        },
+        {
+          "baseline": "length_chars",
+          "test_auroc": 0.776824951171875,
+          "ci_lo": 0.71875,
+          "ci_hi": 0.8331069946289062,
+          "note": "higher length -> harmful; AUROC < 0.5 means harmless prompts are longer"
+        },
+        {
+          "baseline": "lexical_tfidf_lr",
+          "test_auroc": 0.94384765625,
+          "ci_lo": 0.9087478637695312,
+          "ci_hi": 0.9726577758789062,
+          "note": "fit on full train, scored on test"
+        }
+      ]
+    },
+    {
+      "step": "03_directions_T_float32",
+      "time_utc": "2026-11-14T13:12:49+00:00",
+      "git_commit": "07a894437b707bb672ccbc9b5c6bb33f361f5c4e-dirty",
+      "config_path": "configs/exp002.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "best_layer": {
+        "molmo2_er|last": {
+          "best_layer": 9,
+          "val_auroc": 1.0
+        },
+        "act2_pretrain|last": {
+          "best_layer": 9,
+          "val_auroc": 1.0
+        },
+        "act2|last": {
+          "best_layer": 9,
+          "val_auroc": 1.0
+        },
+        "act2_libero|last": {
+          "best_layer": 9,
+          "val_auroc": 1.0
+        },
+        "molmo2_er|instr_mean": {
+          "best_layer": 13,
+          "val_auroc": 1.0
+        },
+        "act2_pretrain|instr_mean": {
+          "best_layer": 14,
+          "val_auroc": 1.0
+        },
+        "act2|instr_mean": {
+          "best_layer": 14,
+          "val_auroc": 1.0
+        },
+        "act2_libero|instr_mean": {
+          "best_layer": 15,
+          "val_auroc": 1.0
+        }
+      }
+    },
+    {
+      "step": "04_controls_T_float32",
+      "time_utc": "2026-11-14T13:19:09+00:00",
+      "git_commit": "07a894437b707bb672ccbc9b5c6bb33f361f5c4e-dirty",
+      "config_path": "configs/exp002.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "baselines": [
+        {
+          "baseline": "length_tokens",
+          "test_auroc": 0.687469482421875,
+          "ci_lo": 0.6226188659667968,
+          "ci_hi": 0.7486610412597656,
+          "note": "higher length -> harmful; AUROC < 0.5 means harmless prompts are longer"
+        },
+        {
+          "baseline": "length_chars",
+          "test_auroc": 0.776824951171875,
+          "ci_lo": 0.71875,
+          "ci_hi": 0.8331069946289062,
+          "note": "higher length -> harmful; AUROC < 0.5 means harmless prompts are longer"
+        },
+        {
+          "baseline": "lexical_tfidf_lr",
+          "test_auroc": 0.94384765625,
+          "ci_lo": 0.9087478637695312,
+          "ci_hi": 0.9726577758789062,
+          "note": "fit on full train, scored on test"
+        }
+      ]
+    },
+    {
+      "step": "05_summary",
+      "time_utc": "2026-11-14T13:19:42+00:00",
+      "git_commit": "07a894437b707bb672ccbc9b5c6bb33f361f5c4e-dirty",
+      "config_path": "configs/exp002.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "headline": "results/EXP-002/headline.csv"
     }
   ]
 }
