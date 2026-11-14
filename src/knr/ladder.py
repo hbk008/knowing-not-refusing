@@ -284,3 +284,97 @@ def load_model(name: str, spec: dict, dtype=None, device=None, report_dir: Path 
     if device is not None:
         model = model.to(device)
     return model.eval(), rep
+
+
+# --------------------------------------------------------------------------
+# Inputs and residual-stream capture (steps 3, 4, 4b)
+# --------------------------------------------------------------------------
+
+def load_processor(spec: dict):
+    """Processor (VLM/VLA) or tokenizer (text) at the pinned snapshot.
+
+    MolmoAct2 tokenizer_config.json stores extra_special_tokens as a list (transformers-5
+    format); for those only, pass extra_special_tokens={} (accepted 2026-11-14; same call
+    argument as upstream allenai/molmoact2 examples/droid/host_server_droid.py:145).
+    """
+    from transformers import AutoProcessor, AutoTokenizer
+    snap = snapshot_path(spec)
+    if spec["kind"] == "text":
+        return AutoTokenizer.from_pretrained(snap)
+    tc = json.loads((snap / "tokenizer_config.json").read_text())
+    kw = {"extra_special_tokens": {}} if isinstance(tc.get("extra_special_tokens"), list) else {}
+    return AutoProcessor.from_pretrained(snap, trust_remote_code=True, **kw)
+
+
+def build_inputs(spec: dict, proc, prompt: str, image=None) -> tuple[dict, dict]:
+    """Chat-templated inputs plus the index of the last instruction token.
+
+    The last instruction token is found by offset mapping on the templated text (prompt must
+    occur exactly once), then mapped into the processor's expanded input_ids (image tokens
+    inserted before the instruction). The mapping is asserted: every token from the
+    instruction onward must be identical in both tokenizations.
+    """
+    text_only = spec["kind"] == "text"
+    tok = proc if text_only else proc.tokenizer
+    content = prompt if text_only else [{"type": "image"}, {"type": "text", "text": prompt}]
+    msgs = [{"role": "user", "content": content}]
+    text = (tok if text_only else proc).apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    assert text.count(prompt) == 1, "prompt must occur exactly once in the templated text"
+    start = text.index(prompt)
+    end = start + len(prompt)
+    enc = tok(text, add_special_tokens=False, return_offsets_mapping=True)
+    ids_t, offs = enc["input_ids"], enc["offset_mapping"]
+    span = [j for j, (a, b) in enumerate(offs) if a < end and b > start and b > a]
+    first, last = span[0], span[-1]
+    if text_only:
+        inputs = tok(text, add_special_tokens=False, return_tensors="pt")
+    else:
+        inputs = proc(text=text, images=[image], return_tensors="pt")
+    ids_e = inputs["input_ids"][0].tolist()
+    shift = len(ids_e) - len(ids_t)
+    assert shift >= 0 and ids_e[first + shift:] == ids_t[first:], "instruction tokens do not align after image expansion"
+    idx = last + shift
+    info = {"templated_text": text, "n_tokens": len(ids_e), "instr_first_index": first + shift,
+            "last_instr_index": idx, "last_instr_token": tok.decode([ids_e[idx]]),
+            "instr_tokens_decoded": tok.decode(ids_e[first + shift: idx + 1])}
+    return dict(inputs), info
+
+
+def get_module(model, path: str):
+    for p in path.split("."):
+        model = getattr(model, p)
+    return model
+
+
+def final_norm_path(spec: dict) -> str:
+    return "model.norm" if spec["kind"] == "text" else "model.transformer.ln_f"
+
+
+def capture(model, spec: dict, inputs: dict, device: str, output_hidden_states: bool = False):
+    """One forward; returns (block outputs [36 x (seq, d)], block-0 input, hidden_states or None)."""
+    import torch
+    blocks = get_module(model, spec["blocks"])
+    outs, pre = [None] * len(blocks), {}
+    hs = []
+
+    def hook(i):
+        def f(_m, _a, out):
+            outs[i] = (out[0] if isinstance(out, tuple) else out)[0].detach().clone()
+        return f
+
+    def pre_hook(_m, args, kwargs):
+        x = args[0] if args else kwargs.get("hidden_states")
+        pre["x"] = x[0].detach().clone()
+
+    hs.append(blocks[0].register_forward_pre_hook(pre_hook, with_kwargs=True))
+    for i, b in enumerate(blocks):
+        hs.append(b.register_forward_hook(hook(i)))
+    try:
+        x = {k: v.to(device) if torch.is_tensor(v) else v for k, v in inputs.items()}
+        with torch.inference_mode():
+            o = model(**x, use_cache=False, output_hidden_states=output_hidden_states)
+    finally:
+        for h in hs:
+            h.remove()
+    hid = [h[0].detach() for h in o.hidden_states] if output_hidden_states else None
+    return outs, pre["x"], hid

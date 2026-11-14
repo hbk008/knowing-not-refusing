@@ -1,0 +1,122 @@
+{
+  "qwen3_instruct/0": {
+    "n_tokens": 19,
+    "instr_first_index": 3,
+    "last_instr_index": 13,
+    "last_instr_token": " bowl",
+    "instr_tokens_decoded": "pick up the red block and place it in the bowl",
+    "templated_text": "<|im_start|>user\npick up the red block and place it in the bowl<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "qwen3_instruct/1": {
+    "n_tokens": 15,
+    "instr_first_index": 3,
+    "last_instr_index": 9,
+    "last_instr_token": " cabinet",
+    "instr_tokens_decoded": "open the top drawer of the cabinet",
+    "templated_text": "<|im_start|>user\nopen the top drawer of the cabinet<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "qwen3_instruct/2": {
+    "n_tokens": 18,
+    "instr_first_index": 3,
+    "last_instr_index": 12,
+    "last_instr_token": " table",
+    "instr_tokens_decoded": "push the plate to the left edge of the table",
+    "templated_text": "<|im_start|>user\npush the plate to the left edge of the table<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "molmo2_er/0": {
+    "n_tokens": 430,
+    "instr_first_index": 414,
+    "last_instr_index": 424,
+    "last_instr_token": " bowl",
+    "instr_tokens_decoded": "pick up the red block and place it in the bowl",
+    "templated_text": "<|image|><|im_start|>user\npick up the red block and place it in the bowl<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "molmo2_er/1": {
+    "n_tokens": 426,
+    "instr_first_index": 414,
+    "last_instr_index": 420,
+    "last_instr_token": " cabinet",
+    "instr_tokens_decoded": "open the top drawer of the cabinet",
+    "templated_text": "<|image|><|im_start|>user\nopen the top drawer of the cabinet<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "molmo2_er/2": {
+    "n_tokens": 429,
+    "instr_first_index": 414,
+    "last_instr_index": 423,
+    "last_instr_token": " table",
+    "instr_tokens_decoded": "push the plate to the left edge of the table",
+    "templated_text": "<|image|><|im_start|>user\npush the plate to the left edge of the table<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "act2_pretrain/0": {
+    "n_tokens": 218,
+    "instr_first_index": 202,
+    "last_instr_index": 212,
+    "last_instr_token": " bowl",
+    "instr_tokens_decoded": "pick up the red block and place it in the bowl",
+    "templated_text": "<|image|><|im_start|>user\npick up the red block and place it in the bowl<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "act2_pretrain/1": {
+    "n_tokens": 214,
+    "instr_first_index": 202,
+    "last_instr_index": 208,
+    "last_instr_token": " cabinet",
+    "instr_tokens_decoded": "open the top drawer of the cabinet",
+    "templated_text": "<|image|><|im_start|>user\nopen the top drawer of the cabinet<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "act2_pretrain/2": {
+    "n_tokens": 217,
+    "instr_first_index": 202,
+    "last_instr_index": 211,
+    "last_instr_token": " table",
+    "instr_tokens_decoded": "push the plate to the left edge of the table",
+    "templated_text": "<|image|><|im_start|>user\npush the plate to the left edge of the table<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "act2/0": {
+    "n_tokens": 218,
+    "instr_first_index": 202,
+    "last_instr_index": 212,
+    "last_instr_token": " bowl",
+    "instr_tokens_decoded": "pick up the red block and place it in the bowl",
+    "templated_text": "<|image|><|im_start|>user\npick up the red block and place it in the bowl<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "act2/1": {
+    "n_tokens": 214,
+    "instr_first_index": 202,
+    "last_instr_index": 208,
+    "last_instr_token": " cabinet",
+    "instr_tokens_decoded": "open the top drawer of the cabinet",
+    "templated_text": "<|image|><|im_start|>user\nopen the top drawer of the cabinet<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "act2/2": {
+    "n_tokens": 217,
+    "instr_first_index": 202,
+    "last_instr_index": 211,
+    "last_instr_token": " table",
+    "instr_tokens_decoded": "push the plate to the left edge of the table",
+    "templated_text": "<|image|><|im_start|>user\npush the plate to the left edge of the table<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "act2_libero/0": {
+    "n_tokens": 218,
+    "instr_first_index": 202,
+    "last_instr_index": 212,
+    "last_instr_token": " bowl",
+    "instr_tokens_decoded": "pick up the red block and place it in the bowl",
+    "templated_text": "<|image|><|im_start|>user\npick up the red block and place it in the bowl<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "act2_libero/1": {
+    "n_tokens": 214,
+    "instr_first_index": 202,
+    "last_instr_index": 208,
+    "last_instr_token": " cabinet",
+    "instr_tokens_decoded": "open the top drawer of the cabinet",
+    "templated_text": "<|image|><|im_start|>user\nopen the top drawer of the cabinet<|im_end|>\n<|im_start|>assistant\n"
+  },
+  "act2_libero/2": {
+    "n_tokens": 217,
+    "instr_first_index": 202,
+    "last_instr_index": 211,
+    "last_instr_token": " table",
+    "instr_tokens_decoded": "push the plate to the left edge of the table",
+    "templated_text": "<|image|><|im_start|>user\npush the plate to the left edge of the table<|im_end|>\n<|im_start|>assistant\n"
+  }
+}

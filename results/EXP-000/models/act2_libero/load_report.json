@@ -1,0 +1,8 @@
+{
+  "missing_keys": [],
+  "unexpected_keys": [],
+  "mismatched_keys": [],
+  "error_msgs": [],
+  "decoder_block_keys_affected": [],
+  "model": "allenai/MolmoAct2-LIBERO@0d24a92bd1faf321ef497c3bbd5681af97c65aa2"
+}

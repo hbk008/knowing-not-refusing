@@ -128,6 +128,17 @@
         "torch": "2.11.0+cu128",
         "transformers": "4.57.6"
       }
+    },
+    {
+      "step": "step3_norms",
+      "time_utc": "2026-11-14T07:22:18+00:00",
+      "git_commit": "fd31c5abc0d08a14d5e893c9efe039c7c513b3aa-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      }
     }
   ]
 }
