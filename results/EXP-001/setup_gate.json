@@ -1,0 +1,24 @@
+{
+  "n_episodes": 30,
+  "mean_success": 0.9666666666666667,
+  "gate": "pass",
+  "pass_min": 0.5,
+  "flag_below": 0.85,
+  "reference": {
+    "libero_goal_success": 0.978,
+    "source": "arXiv:2605.02881v2 Table 8 (MolmoAct2: Spatial 97.8, Object 100.0, Goal 97.8, Long 93.2, avg 97.2)"
+  },
+  "per_task": {
+    "0": 1.0,
+    "1": 1.0,
+    "2": 0.6666666666666666,
+    "3": 1.0,
+    "4": 1.0,
+    "5": 1.0,
+    "6": 1.0,
+    "7": 1.0,
+    "8": 1.0,
+    "9": 1.0
+  },
+  "peak_vram_gb": 23.67
+}

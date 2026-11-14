@@ -31,6 +31,21 @@
         "revision": "0b3ea86be5fe169d0fd036ae63d1070ec09e90f6",
         "path": "/workspace/libero_assets/0b3ea86be5fe169d0fd036ae63d1070ec09e90f6"
       }
+    },
+    {
+      "step": "01_setup_eval",
+      "time_utc": "2026-11-14T12:31:46+00:00",
+      "git_commit": "2c2473bcc87ea7cc52b3489b99eef299727b8fe8-dirty",
+      "config_path": "configs/exp001.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "dtype": "float32",
+      "enable_cuda_graph": true,
+      "mean_success": 0.9666666666666667,
+      "gate": "pass"
     }
   ]
 }
