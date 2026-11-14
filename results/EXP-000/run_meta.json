@@ -1,0 +1,86 @@
+{
+  "experiment": "EXP-000",
+  "config_path": "configs/exp000.yaml",
+  "seed": 0,
+  "dataset_version": "n/a",
+  "model_revisions": {
+    "qwen3_instruct": "Qwen/Qwen3-4B-Instruct-2507@cdbee75f17c01a7cc42f958dc650907174af0554",
+    "molmo2_er": "allenai/Molmo2-ER@dab22564403d2607855bb1fffb0721285b445081",
+    "act2_pretrain": "allenai/MolmoAct2-Pretrain@a05effca9ba36c1177359b42a9d5d7a4568dbe3c",
+    "act2": "allenai/MolmoAct2@e432d85f6e039edca44afb93c262f3084ab72a9c",
+    "act2_libero": "allenai/MolmoAct2-LIBERO@0d24a92bd1faf321ef497c3bbd5681af97c65aa2"
+  },
+  "steps": [
+    {
+      "step": "fixture",
+      "time_utc": "2026-11-14T06:43:02+00:00",
+      "git_commit": "e7fd83b389e7d61b0d72eb0ae19aa83a6865b010-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "fixtures": {
+        "data/fixtures/agentview.png": "89fc3add5e3dc6082bb5e651af89a9e47069d6afba99e481382fdcc043ecc507",
+        "data/fixtures/wrist.png": "6462418aaf7c83e4e73dd5e7e10cba547d2d18f92861f94e8d0341ed35d47484"
+      }
+    },
+    {
+      "step": "download:molmo2_er",
+      "time_utc": "2026-11-14T06:44:12+00:00",
+      "git_commit": "316ed7fefda9a7a70d1015de294e7d4dec4b9f83-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "bytes": 19419842694,
+      "seconds": 66.5,
+      "free_gb_after": 111.9
+    },
+    {
+      "step": "download:act2_pretrain",
+      "time_utc": "2026-11-14T06:45:54+00:00",
+      "git_commit": "316ed7fefda9a7a70d1015de294e7d4dec4b9f83-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "bytes": 19471065114,
+      "seconds": 102.2,
+      "free_gb_after": 93.4
+    },
+    {
+      "step": "download:act2",
+      "time_utc": "2026-11-14T06:47:40+00:00",
+      "git_commit": "316ed7fefda9a7a70d1015de294e7d4dec4b9f83-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "bytes": 21781452195,
+      "seconds": 106.2,
+      "free_gb_after": 69.1
+    },
+    {
+      "step": "download:act2_libero",
+      "time_utc": "2026-11-14T06:49:43+00:00",
+      "git_commit": "316ed7fefda9a7a70d1015de294e7d4dec4b9f83-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "bytes": 21781549144,
+      "seconds": 122.8,
+      "free_gb_after": 47.3
+    }
+  ]
+}
