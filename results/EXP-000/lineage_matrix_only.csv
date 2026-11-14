@@ -1,0 +1,10 @@
+comparison,n_layers,median_over_layers,min,max,permuted_median,ratio_to_permuted_median,max_per_layer_ratio_to_permuted
+act2_pretrain|act2,36,0.0583787,0.0392108,0.0682514,1.41422,0.0413,0.0483
+act2|act2,36,0,0,0,1.41422,0.0000,0.0000
+act2|act2_libero,36,0.0614474,0.0352717,0.0741056,1.41422,0.0434,0.0524
+molmo2_er|act2_pretrain,36,0.111469,0.0687926,0.14493,1.41422,0.0788,0.1025
+molmo2_er|molmo2_er,36,0,0,0,1.41422,0.0000,0.0000
+molmo2_er|permuted,36,1.41422,1.41399,1.41437,1.41422,1.0000,1.0000
+molmo2_er|random_init,36,1.3127,1.29241,1.45966,1.41422,0.9282,1.0321
+qwen3_instruct[ff_swapped]|molmo2_er,36,1.01821,0.945358,1.08504,1.41422,0.7200,0.7672
+qwen3_instruct|molmo2_er,36,0.104765,0.0691964,0.115511,1.41422,0.0741,0.0817

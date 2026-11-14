@@ -1,0 +1,11 @@
+i,j,k,median_d_ij,median_d_jk,median_d_ik,order_consistent_median,layers_violating_of_36
+qwen3_instruct,molmo2_er,act2_pretrain,0.10476,0.11147,0.15785,yes,0
+qwen3_instruct,molmo2_er,act2,0.10476,0.13953,0.18084,yes,0
+qwen3_instruct,molmo2_er,act2_libero,0.10476,0.15392,0.19147,yes,0
+qwen3_instruct,act2_pretrain,act2,0.15785,0.058379,0.18084,yes,0
+qwen3_instruct,act2_pretrain,act2_libero,0.15785,0.086299,0.19147,yes,0
+qwen3_instruct,act2,act2_libero,0.18084,0.061447,0.19147,yes,0
+molmo2_er,act2_pretrain,act2,0.11147,0.058379,0.13953,yes,0
+molmo2_er,act2_pretrain,act2_libero,0.11147,0.086299,0.15392,yes,0
+molmo2_er,act2,act2_libero,0.13953,0.061447,0.15392,yes,0
+act2_pretrain,act2,act2_libero,0.058379,0.061447,0.086299,yes,0

@@ -36,7 +36,7 @@ def weight_plot(d: Path):
     blk = wd[(wd.tensor == "block") & (wd.layer != "ln_f")].copy()
     blk["layer"] = blk.layer.astype(int)
     perm_med = float(lin.loc["molmo2_er|permuted", "permuted_median"])
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), facecolor=SURFACE)
+    fig, axes = plt.subplots(1, 3, figsize=(16, 4.2), facecolor=SURFACE)
     # A: adjacent pairs only
     ax = axes[0]
     style(ax)
@@ -70,8 +70,26 @@ def weight_plot(d: Path):
     ax.set_title("B. Same pairs (colors as A) vs references and threshold", fontsize=9, color=INK, loc="left")
     ax.set_xlabel("decoder layer (0-indexed)", fontsize=8, color=MUTED)
     ax.set_ylim(0, 1.55)
-    fig.text(0.01, 0.01, "Source: results/EXP-000/weight_diff.csv (decoder-block weights, float64). "
-             "Self-diffs (ER, act2) are exactly 0 and not drawn.", fontsize=6.5, color=MUTED)
+    # C: matrix-only (RMSNorm gains excluded), same pairs and permuted reference
+    mo_path = d / "weight_diff_matrix_only.csv"
+    if mo_path.exists():
+        mo = pd.read_csv(mo_path)
+        ax = axes[2]
+        style(ax)
+        for c, p in zip(SERIES, PAIRS):
+            s = mo[mo.comparison == p].sort_values("layer")
+            ax.plot(s.layer, s.rel_change, color=c, lw=1.6)
+        s = mo[mo.comparison == "molmo2_er|permuted"].sort_values("layer")
+        ax.plot(s.layer, s.rel_change, color=MUTED, lw=1.4)
+        ax.annotate("permuted ER (reference)", (6, float(s[s.layer == 6].rel_change.iloc[0])), xytext=(0, 6),
+                    textcoords="offset points", fontsize=7, color=MUTED)
+        ax.set_title("C. Weight matrices only (norm gains excluded)", fontsize=9, color=INK, loc="left")
+        ax.set_xlabel("decoder layer (0-indexed)", fontsize=8, color=MUTED)
+        ax.set_ylim(0, 1.55)
+    fig.text(0.01, 0.01, "Source: results/EXP-000/weight_diff.csv (decoder-block weights, float64); panel C: "
+             "weight_diff_matrix_only.csv. Self-diffs (ER, act2) are exactly 0 and not drawn. "
+             "The reference dip at layers 33-35 in B comes from large RMSNorm gains (absent in C).",
+             fontsize=6.5, color=MUTED)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
     fig.savefig(d / "weight_diff.png", dpi=150, facecolor=SURFACE)
     plt.close(fig)

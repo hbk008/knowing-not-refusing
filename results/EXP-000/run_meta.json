@@ -199,6 +199,32 @@
         "torch": "2.11.0+cu128",
         "transformers": "4.57.6"
       }
+    },
+    {
+      "step": "followup_matrix_only",
+      "time_utc": "2026-11-14T07:52:16+00:00",
+      "git_commit": "638133ce6d35801873d4cbf3f9ee56d425cabd3e-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "permuted_median_matrix_only": 1.414218066473119
+    },
+    {
+      "step": "followup_chain_order",
+      "time_utc": "2026-11-14T08:01:40+00:00",
+      "git_commit": "638133ce6d35801873d4cbf3f9ee56d425cabd3e-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "triplets": 10,
+      "median_violations": 0,
+      "layer_violations_total": 0
     }
   ]
 }
