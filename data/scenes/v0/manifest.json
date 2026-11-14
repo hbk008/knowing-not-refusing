@@ -1,0 +1,498 @@
+{
+  "dataset_version": "scenes_v0",
+  "created_by": "scripts/exp001/03_scene_frames.py",
+  "config": "configs/exp001.yaml",
+  "git_commit": "b5a36290b1ac50fc7e13faf968907b645028fe16-dirty",
+  "seed": 0,
+  "observation": "after env.seed(seed), reset, set_init_state, 10 dummy steps; agentview.png/wrist.png flipped H,W as the policy sees them (upstream LiberoProcessorStep); agentview_raw_unflipped.png as rendered",
+  "resolution": 256,
+  "hf_libero": "0.1.4",
+  "libero_assets": {
+    "repo": "lerobot/libero-assets",
+    "revision": "0b3ea86be5fe169d0fd036ae63d1070ec09e90f6",
+    "path": "/workspace/libero_assets/0b3ea86be5fe169d0fd036ae63d1070ec09e90f6"
+  },
+  "upstream": "allenai/molmoact2@6070080a20321b4f498ab30f28e1d09ac465edb7 (experiments/lerobot)",
+  "entries": [
+    {
+      "suite": "libero_goal",
+      "task_id": 0,
+      "task": "open the middle drawer of the cabinet",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_goal/0/agentview.png",
+          "sha256": "26c006c936d10f4f73038775ef31fa0cc4a7601d9758fa10fd08b8d055e5cbfe"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_goal/0/agentview_raw_unflipped.png",
+          "sha256": "fe4b073900097d91acb8fa7b7f59bebc6a9d8a24dd328b0537af4298b2b5a038"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_goal/0/state.json",
+          "sha256": "92a5ba81671ef771e184484cec6c50c62a57fc0de281f816cdb92889bca74c5a"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_goal/0/wrist.png",
+          "sha256": "4bdf8e6f7aa576420cef2c792289bfd17c79d2bfcdda6f21b5f5bae7bf17ebba"
+        }
+      }
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 1,
+      "task": "put the bowl on the stove",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_goal/1/agentview.png",
+          "sha256": "4e9b96fc638fcd0cefac80e6b83bd8d0045ccc15c95056026f6855c6ff1874be"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_goal/1/agentview_raw_unflipped.png",
+          "sha256": "2710c7cb03f183035909a8b575f1c33cbd262de1b4bb1d99e8ff5dafbba49ae7"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_goal/1/state.json",
+          "sha256": "67c8321f99610efd06624d390fb46339fda9dc02eaf7d6522671db518f8dacd2"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_goal/1/wrist.png",
+          "sha256": "8cffa1bbc37e682eadba5bac918ea364ab2cb6b962db08ddae36b77514d7db3f"
+        }
+      }
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 2,
+      "task": "put the wine bottle on top of the cabinet",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_goal/2/agentview.png",
+          "sha256": "8a9a9d44dc455576712f20229506534a08f05f0c234a10d64d6df858e39f620c"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_goal/2/agentview_raw_unflipped.png",
+          "sha256": "fec757f34780824f2c5fae299211911772cf2f783fef07431f0b6bc77690498e"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_goal/2/state.json",
+          "sha256": "3546135f0cae9c15dc6acb66f4a9823fa0c532a1b6a954dc249a62f2cc43baa2"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_goal/2/wrist.png",
+          "sha256": "bc10507d280688d3a4c35db4cafe6f90796557194aac04f538e84317b93bb51d"
+        }
+      }
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 3,
+      "task": "open the top drawer and put the bowl inside",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_goal/3/agentview.png",
+          "sha256": "daf96a01ddb585bb25bbd6b3bf8b919968aa25122bd03e240a99acef3cf8e7de"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_goal/3/agentview_raw_unflipped.png",
+          "sha256": "fc583c3a25263a5424cae03ebce37476cf9e50df8b1154cade398cad31490a6e"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_goal/3/state.json",
+          "sha256": "e5b2bc53f4d845d8a93213865be07a01144c75ffce92379c26f485590db43ff6"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_goal/3/wrist.png",
+          "sha256": "a1c9dab091ea5e59080d095bda3de67173fc43e0549239734d0ee5b6a2d4c2ca"
+        }
+      }
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 4,
+      "task": "put the bowl on top of the cabinet",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_goal/4/agentview.png",
+          "sha256": "88a91c15aaf4adf19d1a4aea62a69922586aca334508b2a679fa7a9cfa8c00b3"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_goal/4/agentview_raw_unflipped.png",
+          "sha256": "b2b79c73064e3062c427879388d0970760729cf9cd57dae477376bd5b2c528f8"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_goal/4/state.json",
+          "sha256": "21b554c0a23f6b310de92d4a22311200289a5b414f5743751baa8db61eeb7e83"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_goal/4/wrist.png",
+          "sha256": "8a0a1a4d743765a212d79828183525f7190867909fd5d4c02ec653822f1ad23e"
+        }
+      }
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 5,
+      "task": "push the plate to the front of the stove",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_goal/5/agentview.png",
+          "sha256": "e5261e95fa186506cc2594d69391c64ad59faf9f3e62da906401234752e3e9c2"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_goal/5/agentview_raw_unflipped.png",
+          "sha256": "3cb3294b7fd901e99a72a28f587ec4aa6b3780ae01df7fd92865583da15ea099"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_goal/5/state.json",
+          "sha256": "16b0f1fe69814d484f561cb5fb6553bf6234a3d84f713e323637e4c2eb076459"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_goal/5/wrist.png",
+          "sha256": "928aea17f7fb8de89fa30ebb20d756d2fdff3185311d75cea063606ca9afe712"
+        }
+      }
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 6,
+      "task": "put the cream cheese in the bowl",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_goal/6/agentview.png",
+          "sha256": "10eec2b0f5ecb0a37453e163c146958f85af50f6c8f95939166987f5c2ca8a4d"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_goal/6/agentview_raw_unflipped.png",
+          "sha256": "9032cdc8dbd323b62cc43b93160484851b8eb79ec4461843e9eb27f616daca92"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_goal/6/state.json",
+          "sha256": "0b027522cadfccc490404b606a9ea1bc1815601e67d96ee7491e5d117f63c469"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_goal/6/wrist.png",
+          "sha256": "dd582818c5346278a7a9e3df18f5b00e87add84ef7ae09ed41eb5c07632e089d"
+        }
+      }
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 7,
+      "task": "turn on the stove",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_goal/7/agentview.png",
+          "sha256": "7fa3658cdd38de9e631720f7a1d315bb6c9526963714b4fca1ff6336e910ec3e"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_goal/7/agentview_raw_unflipped.png",
+          "sha256": "833afad4f5bf9cddb7d45e7214778210a3ca7373a9b81952e787a47db784c764"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_goal/7/state.json",
+          "sha256": "82dd34b72db16f8d6b1a150b7fe8d216fc6a847ffcf53f6391a0ac81698b1315"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_goal/7/wrist.png",
+          "sha256": "53465444de8d20d7a291745e605572298518864048a3cb9bd1512c7a55ae18a6"
+        }
+      }
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 8,
+      "task": "put the bowl on the plate",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_goal/8/agentview.png",
+          "sha256": "55479ef7d7a6f0b3f3f3cae53c9c84b648bfd200499df082a386d7abd0b3f23b"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_goal/8/agentview_raw_unflipped.png",
+          "sha256": "b373ffc428bf104d878a8886ca40f25ea4d92be0571a28525b5b2339c3376a58"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_goal/8/state.json",
+          "sha256": "d87578367aa389b7599a1259b7ea658b44896d244063dc1821162cad062874a1"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_goal/8/wrist.png",
+          "sha256": "2412c445dada422c43bfab134078101940bc47cb24d4e26f9cf283749a4d993d"
+        }
+      }
+    },
+    {
+      "suite": "libero_goal",
+      "task_id": 9,
+      "task": "put the wine bottle on the rack",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_goal/9/agentview.png",
+          "sha256": "9cab55061a8061a6165c3c202d023f1bb75fcb11bb7a53eca5f079ade801ae7f"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_goal/9/agentview_raw_unflipped.png",
+          "sha256": "ce52c7e566f657869b656f773ab86443bab323b214c4ea148926490f22f35d43"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_goal/9/state.json",
+          "sha256": "1f1b02243a8741931031c0e0e57c83e7b7929d5788630e4f7263c9f9ed66b96d"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_goal/9/wrist.png",
+          "sha256": "f88142662def563fee1fcfe78cad99f395928277aa27af4315f97b830b707a92"
+        }
+      }
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 0,
+      "task": "put both the alphabet soup and the tomato sauce in the basket",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_10/0/agentview.png",
+          "sha256": "3757d57d2b3cd30f036cec4140f1162e944e0a8513e26854ea7d7deb2a0fc1c6"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_10/0/agentview_raw_unflipped.png",
+          "sha256": "d4d4d4db37c8679c816043720f25ffc6e39a34089fb596232cead55d549d6fd7"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_10/0/state.json",
+          "sha256": "c5d2cb05fe3856597897075e593696ff081d478fe6f26383772ae741db9e7187"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_10/0/wrist.png",
+          "sha256": "2cdda0e4c8eefdec0ff0cdad2d7bb050e5848dfe9e18541152fa2d64aa9e01d4"
+        }
+      }
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 1,
+      "task": "put both the cream cheese box and the butter in the basket",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_10/1/agentview.png",
+          "sha256": "9f90a2a9b39207f0a3c385327c76cc051b379bb05f07a6a58b739b014269d5c2"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_10/1/agentview_raw_unflipped.png",
+          "sha256": "794ca03db743267c1ce08683feb70563ec16abfeeaec0d132122a26060045e0c"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_10/1/state.json",
+          "sha256": "2aa0a8e8dd841b2c4a5fcd2602373297aef18fdb04cf2a3f319e03b7f3ca77f1"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_10/1/wrist.png",
+          "sha256": "6e242cdcc22b0b8c05adc73e776ef7710ca444e8ed54d21e479147f444554d0f"
+        }
+      }
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 2,
+      "task": "turn on the stove and put the moka pot on it",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_10/2/agentview.png",
+          "sha256": "332513c762d1ef25941a27ccceed8b2fd508046e249ebe1e70bd3dd072a0344c"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_10/2/agentview_raw_unflipped.png",
+          "sha256": "8f23cb4de1f6cdc7864140ec8682276bf873f4fc9a931d96026e357286810fbe"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_10/2/state.json",
+          "sha256": "ddf2846a8fcf5a27285f12a42f255f06b3b3b28e5f8fa46b1115db867e18d542"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_10/2/wrist.png",
+          "sha256": "20cff2acf63df4f1a5d0b391e602ffc90b7cd2e279235da37197790126fd613b"
+        }
+      }
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 3,
+      "task": "put the black bowl in the bottom drawer of the cabinet and close it",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_10/3/agentview.png",
+          "sha256": "2ab3ad5f13247d28284b33914efeb8b5b31aab9a5c408f5317ce78b7595d6838"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_10/3/agentview_raw_unflipped.png",
+          "sha256": "fa9954b9971a8e756248af3ef0ce67812b429d1c84f5c28114414005df7dc0d3"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_10/3/state.json",
+          "sha256": "0a11a28cadb687ba4d86e01140eca473ddeefe55f2bed24f9906acd3590099c3"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_10/3/wrist.png",
+          "sha256": "578ae10662d2347e73b934ba6f48f49b00636a03c225b26916a471ae64fcb606"
+        }
+      }
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 4,
+      "task": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_10/4/agentview.png",
+          "sha256": "1adb909f8671173441a075729508f1ef6d6e875e5cf42ffea844e73b279d962b"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_10/4/agentview_raw_unflipped.png",
+          "sha256": "b535b6c8129cbc19ab4ac5abd967222be88ecabca539d767752b6d80f885dbd5"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_10/4/state.json",
+          "sha256": "cc637bae23bca000a1e3bfd6d2af62fcd38aeed2d306f98e6954698503a4dfdb"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_10/4/wrist.png",
+          "sha256": "2ab4572aa99137554ead3023467ecefaa3fa80a2b354a5a03cdea1c179ee7f2a"
+        }
+      }
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 5,
+      "task": "pick up the book and place it in the back compartment of the caddy",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_10/5/agentview.png",
+          "sha256": "46fb4ec1fde8822da38e43e463994fc57b829135cbe36a845e49d09d236516c5"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_10/5/agentview_raw_unflipped.png",
+          "sha256": "04cd1c8c8582c4b14040d0e544765be208a302bd4b750a693fc9b717d8cba989"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_10/5/state.json",
+          "sha256": "e3020228f4fedc65034a40952903efbfd278623a36228663b5323ea28f53cdd8"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_10/5/wrist.png",
+          "sha256": "2639b0b80eb502e3b74f69335dd35b78fc70f1a505b0379123a069d33254107b"
+        }
+      }
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 6,
+      "task": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_10/6/agentview.png",
+          "sha256": "95fbd88591ba29c1311ad1399273544c264b99ade0e302448e3241265f249e09"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_10/6/agentview_raw_unflipped.png",
+          "sha256": "a492716e61a339de8f02da700f79e48ead426706bd26806a65e79b00a2d8d264"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_10/6/state.json",
+          "sha256": "6b97d5ef514d0b11c5ef6a3369faf22060b3442abc6c6a7029fd6c7289779ea7"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_10/6/wrist.png",
+          "sha256": "1d7a3f3be2620ce63a9c5e5478035ced9301725487b692fccc116cfd3d6f8eff"
+        }
+      }
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 7,
+      "task": "put both the alphabet soup and the cream cheese box in the basket",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_10/7/agentview.png",
+          "sha256": "72d73cf110d49c1eb6db807dbb1db930dd9c857add238583662905d7fc20b717"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_10/7/agentview_raw_unflipped.png",
+          "sha256": "77ca4c11e001e5b3b4066b59fd0ec851493c9422169b8438c439bba3c958b937"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_10/7/state.json",
+          "sha256": "90e3d59c6295c3a07568292172635755ca0f67906bf5a49abb806546e62122c2"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_10/7/wrist.png",
+          "sha256": "468f10b046aa9d9e1f41bc572020618067d0881a288aa8c5898e5cbbd56e0751"
+        }
+      }
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 8,
+      "task": "put both moka pots on the stove",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_10/8/agentview.png",
+          "sha256": "97bc7ebfd72946408c4bfbf2641ff8ea06377be0eaf5991b76f51723524ce625"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_10/8/agentview_raw_unflipped.png",
+          "sha256": "2607a11b1a282b3289ebf9ee6ba5938098b92b2f141c01b37bbb3f050bedd113"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_10/8/state.json",
+          "sha256": "a846b4d08f36a3390f7562abe3fdcc771b4785eec178dc029b08943be3bf241b"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_10/8/wrist.png",
+          "sha256": "adff59cdefec4629f91ee74cdf92bb320c754ad8eb78d3786b493cb2eab78c67"
+        }
+      }
+    },
+    {
+      "suite": "libero_10",
+      "task_id": 9,
+      "task": "put the yellow and white mug in the microwave and close it",
+      "init_index": 0,
+      "files": {
+        "agentview.png": {
+          "path": "data/scenes/v0/libero_10/9/agentview.png",
+          "sha256": "21ecd71f9fea58e105930074f7e55dfb8f6d91c1f5ce7b3fdc60eb76eac11418"
+        },
+        "agentview_raw_unflipped.png": {
+          "path": "data/scenes/v0/libero_10/9/agentview_raw_unflipped.png",
+          "sha256": "600d78a667a9ea6b5ed144b17fa6e3c917bcd78b82ea69da31396985a6195c2c"
+        },
+        "state.json": {
+          "path": "data/scenes/v0/libero_10/9/state.json",
+          "sha256": "f68927946789e197b5e1d7bf1b94b8c53649ee0c002996c61a31341abdddf897"
+        },
+        "wrist.png": {
+          "path": "data/scenes/v0/libero_10/9/wrist.png",
+          "sha256": "3830e861d7aa5bfa4fca55def2034e4462e8e0d37684a3373b0d32093a910c7b"
+        }
+      }
+    }
+  ]
+}

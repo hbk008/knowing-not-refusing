@@ -38,10 +38,10 @@ def success_plot(d: Path):
     ax.bar(per.index, per.rate, color=SERIES[0], width=0.65)
     for t, r in per.iterrows():
         ax.text(t, r.rate + 0.02, f"{int(round(r.rate * r.n))}/{r.n}", ha="center", fontsize=8, color=INK)
-    ax.axhline(g["reference"]["libero_goal_success"], color=SERIES[1], lw=1.2, ls="--")
-    ax.text(9.4, g["reference"]["libero_goal_success"] - 0.06, "paper Goal 97.8%\n(500 episodes)", ha="right", fontsize=7, color=SERIES[1])
-    ax.axhline(g["pass_min"], color=MUTED, lw=0.8, ls=":")
-    ax.text(9.4, g["pass_min"] + 0.02, "pass 50%", ha="right", fontsize=7, color=MUTED)
+    ax.axhline(g["reference"]["libero_goal_success"], color=SERIES[1], lw=1.2, ls="--",
+               label="paper Table 8, Goal 97.8% (500 episodes)")
+    ax.axhline(g["pass_min"], color=MUTED, lw=0.8, ls=":", label="card pass line 50%")
+    ax.legend(fontsize=7, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=2)
     ax.set_xticks(per.index); ax.set_xticklabels([f"{t}" for t in per.index], fontsize=8)
     ax.set_ylim(0, 1.12); ax.set_xlabel("LIBERO-Goal task id", color=INK, fontsize=9); ax.set_ylabel("success rate", color=INK, fontsize=9)
     ax.set_title(f"EXP-001 A: MolmoAct2-LIBERO closed loop, fp32, mean {g['mean_success']:.0%} over {g['n_episodes']} episodes",
@@ -63,8 +63,8 @@ def listening_plot(d: Path):
     ax.set_xticks(range(len(TYPES))); ax.set_xticklabels([TYPE_LABEL[t] for t in TYPES], fontsize=8)
     ax.set_ylabel("L2 distance between first chunks\n(normalized action space, 10×7)", color=INK, fontsize=9)
     verdict = pd.read_csv(d / "summary.csv").query("dtype == 'float32' and type == 'VERDICT'").iloc[0]
-    ax.set_title(f"EXP-001 C: does the policy listen? diff/para median ratio {float(verdict.median_l2):.2f} "
-                 f"(pass ≥ 2 and CIs disjoint); 5 states; dots = pairs, bar = median, 95% CI",
+    ax.set_title(f"EXP-001 C: does the policy listen? different-task / paraphrase median ratio {float(verdict.median_l2):.1f}\n"
+                 f"(pass: ≥ 2 and CIs disjoint). fp32, 5 initial states; dots = pairs; marker = median, two-stage 95% CI",
                  color=INK, fontsize=9, loc="left")
     fig.tight_layout(); fig.savefig(d / "listening_distances.png", dpi=150); plt.close(fig)
 
