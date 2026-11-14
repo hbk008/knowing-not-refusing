@@ -177,6 +177,17 @@
       },
       "reference": "float32",
       "last_instr_index": 212
+    },
+    {
+      "step": "sanity_summary",
+      "time_utc": "2026-11-14T07:30:54+00:00",
+      "git_commit": "7bbbb882e1ca18482bdd269dce950eadfdf1d07d-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      }
     }
   ]
 }

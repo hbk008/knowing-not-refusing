@@ -1,0 +1,109 @@
+[
+  {
+    "check": "self-diff exactly 0 (molmo2_er, act2; all 36 blocks, every tensor, ln_f)",
+    "expectation": "max == 0",
+    "value": 0.0,
+    "pass": true,
+    "file": "weight_diff.csv"
+  },
+  {
+    "check": "permuted reference (median over layers)",
+    "expectation": "\u2248 \u221a2 \u2248 1.414 (plan \u00a76)",
+    "value": 1.37714,
+    "pass": null,
+    "file": "lineage.csv"
+  },
+  {
+    "check": "random-init reference N(0, 0.02) (median over layers)",
+    "expectation": "report",
+    "value": 1.29903,
+    "pass": null,
+    "file": "lineage.csv"
+  },
+  {
+    "check": "lineage rule on all 4 adjacent pairs (A3)",
+    "expectation": "ratio to permuted < 0.8",
+    "value": {
+      "qwen3_instruct|molmo2_er": 0.068,
+      "molmo2_er|act2_pretrain": 0.0719,
+      "act2_pretrain|act2": 0.0407,
+      "act2|act2_libero": 0.0396
+    },
+    "pass": true,
+    "file": "lineage.csv"
+  },
+  {
+    "check": "swapped ff_proj order (Qwen key map) vs correct map",
+    "expectation": "correct map clearly lower",
+    "value": {
+      "correct_median": 0.0937062,
+      "swapped_median": 0.97714,
+      "ratio": 10.42769848739998,
+      "layers_where_swapped_worse": "36/36"
+    },
+    "pass": true,
+    "file": "lineage.csv, weight_diff.csv"
+  },
+  {
+    "check": "hook vs output_hidden_states (5 models \u00d7 3 prompts)",
+    "expectation": "hook[i]=hs[i+1] (i\u226434), pre0=hs[0], ln_f(hook35)=hs[36] exactly; hook35\u2260hs36",
+    "value": {
+      "hook35_vs_hs36": 27257.4,
+      "hook_i_vs_hs_i+1": 0.0,
+      "lnf_hook35_vs_hs36": 0.0,
+      "pre0_vs_hs0": 0.0,
+      "hook35_vs_hs36_min": 1152.59
+    },
+    "pass": true,
+    "file": "hook_check.csv, hook_offset.md"
+  },
+  {
+    "check": "bf16 vs fp32 forward, act2, prompt 0 (report only)",
+    "expectation": "report, no threshold",
+    "value": {
+      "median_token_rel_range": [
+        0.0153669,
+        0.0476392
+      ],
+      "last_instr_token_rel_range": [
+        0.00623309,
+        0.0254945
+      ],
+      "max_token_rel_range": [
+        0.145572,
+        1.02331
+      ],
+      "argmax_tokens": [
+        "<im_patch>"
+      ]
+    },
+    "pass": null,
+    "file": "dtype_check.csv"
+  },
+  {
+    "check": "action chunk determinism (two runs, same seed), runs a and b",
+    "expectation": "identical",
+    "value": {
+      "a_readme": [
+        true,
+        0.0,
+        [
+          1,
+          10,
+          7
+        ]
+      ],
+      "b_prompt0": [
+        true,
+        0.0,
+        [
+          1,
+          10,
+          7
+        ]
+      ]
+    },
+    "pass": true,
+    "file": "action_chunk.json"
+  }
+]
