@@ -1,0 +1,11 @@
+{
+  "total": 4022468096,
+  "by_prefix": {
+    "model.embed_tokens": 388956160,
+    "model.layers": 3633509376,
+    "model.norm": 2560
+  },
+  "by_dtype": {
+    "BF16": 4022468096
+  }
+}

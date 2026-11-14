@@ -1,0 +1,52 @@
+{
+  "block_path": "model.transformer.blocks",
+  "n_blocks": 36,
+  "block_class": "MolmoAct2DecoderLayer",
+  "block0_params": {
+    "self_attn.att_proj.weight": [
+      6144,
+      2560
+    ],
+    "self_attn.k_norm.weight": [
+      128
+    ],
+    "self_attn.q_norm.weight": [
+      128
+    ],
+    "self_attn.attn_out.weight": [
+      2560,
+      4096
+    ],
+    "attn_norm.weight": [
+      2560
+    ],
+    "mlp.ff_proj.weight": [
+      19456,
+      2560
+    ],
+    "mlp.ff_out.weight": [
+      2560,
+      9728
+    ],
+    "ff_norm.weight": [
+      2560
+    ]
+  },
+  "hook_target": "model.transformer.blocks[i] forward output (out[0] if tuple else out)",
+  "final_norm": "model.transformer.ln_f",
+  "action_expert": {
+    "path": "model.action_expert",
+    "n_blocks": 36,
+    "block_class": "ActionExpertBlock",
+    "n_params": 577564448,
+    "children": [
+      "time_embed",
+      "action_embed",
+      "context_k_proj",
+      "context_v_proj",
+      "context_norm",
+      "blocks",
+      "final_layer"
+    ]
+  }
+}

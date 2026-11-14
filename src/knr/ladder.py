@@ -203,3 +203,84 @@ def rel_change(a: dict, b: dict) -> tuple[float, dict]:
         den += n
         per[k] = (d ** 0.5 / n ** 0.5 if n > 0 else float("nan"), n ** 0.5, d ** 0.5)
     return (num ** 0.5) / (den ** 0.5), per
+
+
+# --------------------------------------------------------------------------
+# transformers 4.57 shim: configs whose sub-config is None (act2_pretrain)
+# --------------------------------------------------------------------------
+# MolmoAct2-Pretrain's remote config sets action_expert_config = None (no action
+# expert) while listing it in `sub_configs`. transformers 4.57.6
+# PretrainedConfig.to_diff_dict then calls recursive_diff_dict(None, ...) and
+# crashes; this runs inside from_dict's logger.info(f"... {config}"), so the
+# config cannot even be loaded. The shim hides None-valued sub-configs from
+# `sub_configs` for the duration of to_diff_dict only, so they serialize as a
+# plain None value. It touches config printing/serialization only: no remote
+# code, no HF cache, no weights, no forward. Recorded in results/EXP-000/patches.md.
+_SHIM_INSTALLED = False
+
+
+def install_config_shim() -> None:
+    global _SHIM_INSTALLED
+    if _SHIM_INSTALLED:
+        return
+    from transformers import PretrainedConfig
+    orig = PretrainedConfig.to_diff_dict
+
+    def to_diff_dict(self):
+        subs = getattr(type(self), "sub_configs", None) or {}
+        none_subs = [k for k in subs if getattr(self, k, "absent") is None]
+        if not none_subs:
+            return orig(self)
+        cls = type(self)
+        had_own = "sub_configs" in cls.__dict__
+        saved = cls.__dict__.get("sub_configs")
+        cls.sub_configs = {k: v for k, v in subs.items() if k not in none_subs}
+        try:
+            return orig(self)
+        finally:
+            if had_own:
+                cls.sub_configs = saved
+            else:
+                del cls.sub_configs
+
+    to_diff_dict._knr_shim = True
+    PretrainedConfig.to_diff_dict = to_diff_dict
+    _SHIM_INSTALLED = True
+
+
+def load_model(name: str, spec: dict, dtype=None, device=None, report_dir: Path | None = None):
+    """Load a model at its pinned revision; write load_report.json (missing/unexpected keys).
+
+    Raises RuntimeError if any decoder-block key (transformer.blocks / model.layers) is
+    missing or unexpected: the maintainer asked to stop in that case.
+    """
+    import torch
+    from transformers import AutoModelForCausalLM, AutoModelForImageTextToText
+    install_config_shim()
+    from transformers import AutoConfig
+    snap = snapshot_path(spec)
+    trc = bool(spec.get("trust_remote_code"))
+    cls = AutoModelForCausalLM if spec["kind"] == "text" else AutoModelForImageTextToText
+    conf = AutoConfig.from_pretrained(snap, trust_remote_code=trc)
+    dt = dtype or torch.bfloat16
+    # transformers 4.57 `_get_dtype` sets .dtype on every sub-config when given a torch.dtype,
+    # which fails on a None sub-config (act2_pretrain.action_expert_config). The documented
+    # dict form sets only the keys named, so name every non-None sub-config: identical to
+    # dtype=dt for models without None sub-configs.
+    dtype_arg = {"": dt, **{k: dt for k in (getattr(conf, "sub_configs", None) or {})
+                            if getattr(conf, k, None) is not None}}
+    model, info = cls.from_pretrained(snap, config=conf, trust_remote_code=trc,
+                                      dtype=dtype_arg, output_loading_info=True)
+    rep = {k: sorted(map(str, v)) for k, v in info.items() if isinstance(v, (list, set, tuple))}
+    dec = [k for k in rep.get("missing_keys", []) + rep.get("unexpected_keys", [])
+           if "transformer.blocks." in k or "model.layers." in k]
+    rep["decoder_block_keys_affected"] = dec
+    rep["model"] = f'{spec["id"]}@{spec["revision"]}'
+    if report_dir is not None:
+        report_dir.mkdir(parents=True, exist_ok=True)
+        (report_dir / "load_report.json").write_text(json.dumps(rep, indent=2) + "\n")
+    if dec:
+        raise RuntimeError(f"{name}: decoder-block keys missing/unexpected ({len(dec)}); stop and ask")
+    if device is not None:
+        model = model.to(device)
+    return model.eval(), rep

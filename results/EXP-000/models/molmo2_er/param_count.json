@@ -1,0 +1,11 @@
+{
+  "total": 4850869200,
+  "by_prefix": {
+    "model.transformer": 4022795776,
+    "lm_head": 388956160,
+    "model.vision_backbone": 439117264
+  },
+  "by_dtype": {
+    "F32": 4850869200
+  }
+}

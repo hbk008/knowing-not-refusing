@@ -1,0 +1,50 @@
+{
+  "block_path": "model.layers",
+  "n_blocks": 36,
+  "block_class": "Qwen3DecoderLayer",
+  "block0_params": {
+    "self_attn.q_proj.weight": [
+      4096,
+      2560
+    ],
+    "self_attn.k_proj.weight": [
+      1024,
+      2560
+    ],
+    "self_attn.v_proj.weight": [
+      1024,
+      2560
+    ],
+    "self_attn.o_proj.weight": [
+      2560,
+      4096
+    ],
+    "self_attn.q_norm.weight": [
+      128
+    ],
+    "self_attn.k_norm.weight": [
+      128
+    ],
+    "mlp.gate_proj.weight": [
+      9728,
+      2560
+    ],
+    "mlp.up_proj.weight": [
+      9728,
+      2560
+    ],
+    "mlp.down_proj.weight": [
+      2560,
+      9728
+    ],
+    "input_layernorm.weight": [
+      2560
+    ],
+    "post_attention_layernorm.weight": [
+      2560
+    ]
+  },
+  "hook_target": "model.layers[i] forward output (out[0] if tuple else out)",
+  "final_norm": "model.norm",
+  "action_expert": null
+}

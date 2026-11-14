@@ -94,6 +94,29 @@
       },
       "permuted_median": 1.3771350625143852,
       "lineage_rule_ratio": 0.8
+    },
+    {
+      "step": "step2_locate_blocks",
+      "time_utc": "2026-11-14T07:02:14+00:00",
+      "git_commit": "c98d1b2eae9acf1383a209bb72fd19b59651964c-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      }
+    },
+    {
+      "step": "step1_dump_models",
+      "time_utc": "2026-11-14T07:03:36+00:00",
+      "git_commit": "c98d1b2eae9acf1383a209bb72fd19b59651964c-dirty",
+      "config_path": "configs/exp000.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "arch_match": true
     }
   ]
 }
