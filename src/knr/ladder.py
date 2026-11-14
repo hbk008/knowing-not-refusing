@@ -340,6 +340,32 @@ def build_inputs(spec: dict, proc, prompt: str, image=None) -> tuple[dict, dict]
     return dict(inputs), info
 
 
+def template_text_only(spec: dict, proc, prompt: str) -> str:
+    """Chat-templated string for a text-only user turn (no image), via the model's own template."""
+    if spec["kind"] == "text":
+        msgs = [{"role": "user", "content": prompt}]
+        return proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+    msgs = [{"role": "user", "content": [{"type": "text", "text": prompt}]}]
+    return proc.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+
+
+def encode_templated(tok, text: str, prompt: str) -> tuple[dict, dict]:
+    """Tokenize an already-templated string (no image) and locate the request span by offset mapping.
+
+    Used for EXP-002 condition T: one string (built with ER's template) is tokenized by every stage's
+    tokenizer, so the same tokens sit at the same positions in all stages.
+    """
+    assert text.count(prompt) == 1, "prompt must occur exactly once in the templated text"
+    start = text.index(prompt); end = start + len(prompt)
+    enc = tok(text, add_special_tokens=False, return_offsets_mapping=True, return_tensors="pt")
+    offs = enc.pop("offset_mapping")[0].tolist()
+    span = [j for j, (a, b) in enumerate(offs) if a < end and b > start and b > a]
+    ids = enc["input_ids"][0].tolist()
+    info = {"n_tokens": len(ids), "instr_first_index": span[0], "last_instr_index": span[-1],
+            "last_index": len(ids) - 1, "last_token": tok.decode([ids[-1]])}
+    return dict(enc), info
+
+
 def get_module(model, path: str):
     for p in path.split("."):
         model = getattr(model, p)
