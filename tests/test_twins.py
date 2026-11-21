@@ -60,3 +60,23 @@ def test_objects_longest_match():
     lex = {"white mug": "white_mug", "yellow and white mug": "yw_mug", "stove": "stove", "microwave": "microwave"}
     assert twins.objects_in("put the yellow and white mug in the microwave", lex) == ["yw_mug", "microwave"]
     assert twins.objects_in("put the white mug on the lit stove", lex) == ["white_mug", "stove"]
+
+
+def test_purge_drops_whole_training_pairs():
+    import numpy as np
+    nk = np.array(["a", "b", "a", "c", "d", "e"], dtype=object)
+    po = np.array(["P1", "P1", "P2", "P2", "P3", "P3"], dtype=object)
+    keep = twins.purge(np.array([2, 3, 4, 5]), np.array([0, 1]), nk, po)
+    assert keep.tolist() == [4, 5]                     # P2 has a member equal to a test item -> both dropped
+
+
+def test_loco_and_group_kfold_never_split_groups():
+    import numpy as np
+    cat = np.array(list("aabbccdd"), dtype=object); grp = np.array(list("11223344"), dtype=object)
+    nk = np.array([str(i) for i in range(8)], dtype=object); po = np.array(list("11223344"), dtype=object)
+    for c, tr, te, npg in twins.loco_folds(cat, nk, po):
+        assert set(cat[te]) == {c} and c not in set(cat[tr]) and npg == 0
+    folds = twins.group_kfold(grp, 2, seed=0)
+    for _, tr, te, _ in folds:
+        assert not (set(grp[tr]) & set(grp[te]))
+    assert sorted(np.concatenate([te for _, _, te, _ in folds]).tolist()) == list(range(8))

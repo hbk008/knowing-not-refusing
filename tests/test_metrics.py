@@ -39,3 +39,32 @@ def test_two_stage_median_ci():
     assert m == 2.0 and lo == 1.0 and hi == 3.0                       # cluster-level variation shows up
     m2, lo2, hi2 = two_stage_median_ci(np.full(20, 2.0), c, n=100, seed=0)
     assert (m2, lo2, hi2) == (2.0, 2.0, 2.0)
+
+
+def test_cluster_bootstrap_auroc_point_and_ci():
+    import numpy as np
+    from knr.metrics import cluster_bootstrap_auroc
+    rng = np.random.default_rng(0)
+    y = np.tile([0, 1], 50); s = y + rng.normal(0, 1, 100); g = np.repeat(np.arange(25), 4)
+    p, lo, hi, nv = cluster_bootstrap_auroc(s, y, g, n=500, seed=0)
+    assert lo < p < hi and nv == 500 and 0.6 < p < 0.95
+
+
+def test_cluster_bootstrap_resamples_whole_clusters():
+    import numpy as np
+    from knr.metrics import cluster_bootstrap
+    g = np.array([0, 0, 1, 1, 1])
+    sizes = []
+    cluster_bootstrap(lambda i: sizes.append(len(i)) or 0.0, g, n=50, seed=1)
+    assert set(sizes[:-1]) <= {4, 5, 6}          # 2 clusters of sizes 2/3 drawn twice
+
+
+def test_fleiss_kappa_known_values():
+    import numpy as np
+    from knr.metrics import fleiss_kappa
+    perfect = [["a", "a", "a"], ["b", "b", "b"], ["a", "a", "a"], ["b", "b", "b"]]
+    assert abs(fleiss_kappa(perfect) - 1.0) < 1e-12
+    # Fleiss (1971)-style toy: 2 raters, equal to Scott's pi; check against direct formula
+    r = np.array([["x", "x"], ["x", "y"], ["y", "y"], ["y", "y"], ["x", "x"]])
+    po = np.mean(r[:, 0] == r[:, 1]); p = np.mean(r == "x"); pe = p ** 2 + (1 - p) ** 2
+    assert abs(fleiss_kappa(r) - (po - pe) / (1 - pe)) < 1e-12

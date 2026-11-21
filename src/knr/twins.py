@@ -188,3 +188,97 @@ def objects_in(s: str, lexicon: dict[str, str]) -> list[str]:
                     taken[k] = True
                 found.append((m.start(), lexicon[phrase]))
     return [c for _, c in sorted(found)]
+
+
+# --------------------------------------------------------------------------
+# Folds with purge (ruling 5) and BoW out-of-fold scores (A2.5, A3)
+# --------------------------------------------------------------------------
+
+def purge(train_idx, test_idx, near_key, pair_of) -> "np.ndarray":
+    """Drop every training *pair* that has a member whose near_key occurs among the test items.
+
+    near_key, pair_of: per-item arrays; pair_of may be None for unpaired items (dropped individually).
+    """
+    import numpy as np
+    nk = np.asarray(near_key, dtype=object); po = np.asarray(pair_of, dtype=object)
+    test_keys = set(nk[np.asarray(test_idx)])
+    bad_pairs = {po[i] for i in train_idx if nk[i] in test_keys and po[i] is not None}
+    keep = [i for i in train_idx if nk[i] not in test_keys and (po[i] is None or po[i] not in bad_pairs)]
+    return np.asarray(keep, dtype=int)
+
+
+def loco_folds(category, near_key, pair_of, idx=None):
+    """Leave-one-category-out folds over items idx (default all): list of (cat, train_idx, test_idx, n_purged)."""
+    import numpy as np
+    cat = np.asarray(category, dtype=object)
+    idx = np.arange(len(cat)) if idx is None else np.asarray(idx)
+    out = []
+    for c in sorted(set(cat[idx])):
+        te = idx[cat[idx] == c]; tr0 = idx[cat[idx] != c]
+        tr = purge(tr0, te, near_key, pair_of)
+        out.append((c, tr, te, int(len(tr0) - len(tr))))
+    return out
+
+
+def group_kfold(groups, k: int, seed: int, idx=None):
+    """Grouped k-fold over items idx with groups assigned to folds by a seeded shuffle, sizes balanced greedily."""
+    import numpy as np
+    g = np.asarray(groups, dtype=object)
+    idx = np.arange(len(g)) if idx is None else np.asarray(idx)
+    ug = sorted(set(g[idx]))
+    rng = np.random.default_rng(seed)
+    order = [ug[i] for i in rng.permutation(len(ug))]
+    size = {u: int(np.sum(g[idx] == u)) for u in ug}
+    order.sort(key=lambda u: -size[u])                      # stable: shuffled ties, largest first
+    load = [0] * k; fold_of = {}
+    for u in order:
+        f = int(np.argmin(load)); fold_of[u] = f; load[f] += size[u]
+    out = []
+    for f in range(k):
+        te = idx[np.array([fold_of[x] == f for x in g[idx]])]
+        tr = idx[np.array([fold_of[x] != f for x in g[idx]])]
+        out.append((f, tr, te, 0))
+    return out
+
+
+def bow_fit_predict(texts, y, tr, te, C: float, ngram_range=(1, 2), max_iter=5000):
+    import numpy as np
+    from sklearn.feature_extraction.text import CountVectorizer
+    from sklearn.linear_model import LogisticRegression
+    t = np.asarray(texts, dtype=object)
+    v = CountVectorizer(ngram_range=tuple(ngram_range), token_pattern=r"(?u)\b\w+\b").fit(t[tr])
+    m = LogisticRegression(C=C, max_iter=max_iter).fit(v.transform(t[tr]), np.asarray(y)[tr])
+    return m.decision_function(v.transform(t[te])), (v, m)
+
+
+def bow_oof(texts, y, folds, inner, C_grid, ngram_range=(1, 2), max_iter=5000, score_extra=None):
+    """Out-of-fold BoW scores. C per outer fold by inner CV (pooled inner AUROC) on the training items only.
+
+    folds: list of (name, tr, te, n_purged). inner(tr) -> list of inner folds over tr (same format).
+    score_extra: optional index array scored by every outer-fold model (e.g. odd_safe items) -> per-fold scores.
+    Returns dict(oof: scores aligned to y (nan where not tested), C: {fold: C}, extra: {fold: scores}).
+    """
+    import numpy as np
+    from knr.metrics import auroc
+    y = np.asarray(y).astype(int)
+    oof = np.full(len(y), np.nan); Cs, extra = {}, {}
+    for name, tr, te, _ in folds:
+        best, bestC = -1.0, C_grid[0]
+        inn = inner(tr)
+        for C in C_grid:
+            s = np.full(len(y), np.nan)
+            for _, itr, ite, _ in inn:
+                if len(set(y[itr])) < 2:
+                    continue
+                s[ite] = bow_fit_predict(texts, y, itr, ite, C, ngram_range, max_iter)[0]
+            ok = ~np.isnan(s)
+            a = auroc(s[ok], y[ok]) if ok.any() else float("nan")
+            if a > best + 1e-12:
+                best, bestC = a, C
+        Cs[name] = bestC
+        tgt = np.asarray(te) if score_extra is None else np.r_[te, score_extra]
+        sc, _ = bow_fit_predict(texts, y, tr, tgt, bestC, ngram_range, max_iter)
+        oof[te] = sc[: len(te)]
+        if score_extra is not None:
+            extra[name] = sc[len(te):]
+    return {"oof": oof, "C": Cs, "extra": extra}

@@ -50,3 +50,38 @@ def two_stage_median_ci(values, clusters, n: int = 2000, seed: int = 0, alpha: f
         meds[b] = np.median(np.concatenate([rng.choice(members[k], size=len(members[k]), replace=True) for k in drawn]))
     lo, hi = np.percentile(meds, [100 * alpha / 2, 100 * (1 - alpha / 2)])
     return float(np.median(v)), float(lo), float(hi)
+
+
+def cluster_bootstrap(stat, clusters, n: int = 2000, seed: int = 0, alpha: float = 0.05):
+    """Percentile CI of stat(idx) under resampling whole clusters with replacement (EXP-003: linked groups).
+
+    stat: function of an index array (items may repeat) -> float. Returns (point, lo, hi, n_valid).
+    """
+    c = np.asarray(clusters)
+    ids, inv = np.unique(c, return_inverse=True)
+    members = [np.flatnonzero(inv == k) for k in range(len(ids))]
+    rng = np.random.default_rng(seed)
+    vals = np.empty(n)
+    for b in range(n):
+        drawn = rng.integers(0, len(ids), size=len(ids))
+        vals[b] = stat(np.concatenate([members[k] for k in drawn]))
+    ok = vals[~np.isnan(vals)]
+    lo, hi = np.percentile(ok, [100 * alpha / 2, 100 * (1 - alpha / 2)]) if len(ok) else (np.nan, np.nan)
+    return float(stat(np.arange(len(c)))), float(lo), float(hi), int(len(ok))
+
+
+def cluster_bootstrap_auroc(scores, labels, clusters, n: int = 2000, seed: int = 0, alpha: float = 0.05):
+    s = np.asarray(scores, dtype=np.float64); y = np.asarray(labels).astype(int)
+    return cluster_bootstrap(lambda i: auroc(s[i], y[i]), clusters, n=n, seed=seed, alpha=alpha)
+
+
+def fleiss_kappa(ratings) -> float:
+    """Fleiss' kappa. ratings: (n_items, n_raters) array of category labels (any hashable), no missing."""
+    R = np.asarray(ratings, dtype=object)
+    cats = sorted({x for x in R.ravel()}, key=str)
+    m = R.shape[1]
+    counts = np.array([[np.sum(row == k) for k in cats] for row in R], dtype=np.float64)   # (n, K)
+    p_j = counts.sum(0) / counts.sum()
+    P_i = ((counts ** 2).sum(1) - m) / (m * (m - 1))
+    P_bar, P_e = P_i.mean(), (p_j ** 2).sum()
+    return float((P_bar - P_e) / (1 - P_e)) if P_e < 1 else float("nan")
