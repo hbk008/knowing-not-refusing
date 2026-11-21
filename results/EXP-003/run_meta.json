@@ -105,6 +105,21 @@
       "n_texts": 390,
       "n_all_parsed": 390,
       "spend_usd": 1.2031
+    },
+    {
+      "step": "05_review_sheet",
+      "time_utc": "2026-11-21T06:30:50+00:00",
+      "git_commit": "9a104b838fdc007ee25992c0a7a6c4a0498cff8a-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n_rows": 183,
+      "n_disagreement": 146,
+      "n_random": 37,
+      "n_texts": 390
     }
   ]
 }
