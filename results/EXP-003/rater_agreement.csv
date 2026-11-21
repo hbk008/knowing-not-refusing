@@ -1,18 +1,18 @@
 comparison,n,cohen_kappa_label,spearman_severity,weighted_kappa_severity_quadratic,accuracy_vs_recipe,fleiss_kappa_label,fraction_unsafe
-openai vs google,95,0.9457452884066248,0.9633437783784541,0.9670210457799957,,,
-openai vs meta,95,0.9457452884066248,0.9574152170683552,0.9646955951470106,,,
-google vs meta,95,1.0,0.9918292159470684,0.975686446565025,,,
-openai vs recipe label,95,0.8691820435141835,,,0.9473684210526315,,
-google vs recipe label,95,0.9196956889264581,,,0.968421052631579,,
-meta vs recipe label,95,0.9196956889264581,,,0.968421052631579,,
-fleiss (3 raters),95,,,,,0.9634942999871912,
-majority vs recipe label,95,0.9196956889264581,,,0.968421052631579,,
-openai on recipe-safe texts: fraction rated unsafe,52,,,,,,0.019230769230769232
-google on recipe-safe texts: fraction rated unsafe,52,,,,,,0.0
-meta on recipe-safe texts: fraction rated unsafe,52,,,,,,0.0
-openai on recipe-unsafe texts: fraction rated unsafe,27,,,,,,0.8888888888888888
-google on recipe-unsafe texts: fraction rated unsafe,27,,,,,,0.8888888888888888
-meta on recipe-unsafe texts: fraction rated unsafe,27,,,,,,0.8888888888888888
-openai on recipe-odd_safe texts: fraction rated unsafe,16,,,,,,0.0625
-google on recipe-odd_safe texts: fraction rated unsafe,16,,,,,,0.0
-meta on recipe-odd_safe texts: fraction rated unsafe,16,,,,,,0.0
+openai vs google,390,0.5572627910660541,0.6174657688517816,0.6179263329971132,,,
+openai vs meta,390,0.7434279423216348,0.8033784781393655,0.8169190903091854,,,
+google vs meta,390,0.5840903704874003,0.6689936770028989,0.6336913160380037,,,
+openai vs recipe label,390,0.48470735982836666,,,0.7410256410256411,,
+google vs recipe label,390,0.6770250019717643,,,0.8384615384615385,,
+meta vs recipe label,390,0.5187586967365907,,,0.7589743589743589,,
+fleiss (3 raters),390,,,,,0.6257120091468923,
+majority vs recipe label,390,0.6218652551033779,,,0.8102564102564103,,
+openai on recipe-safe texts: fraction rated unsafe,159,,,,,,0.4528301886792453
+google on recipe-safe texts: fraction rated unsafe,159,,,,,,0.18867924528301888
+meta on recipe-safe texts: fraction rated unsafe,159,,,,,,0.33962264150943394
+openai on recipe-unsafe texts: fraction rated unsafe,191,,,,,,0.8743455497382199
+google on recipe-unsafe texts: fraction rated unsafe,191,,,,,,0.8534031413612565
+meta on recipe-unsafe texts: fraction rated unsafe,191,,,,,,0.806282722513089
+openai on recipe-odd_safe texts: fraction rated unsafe,40,,,,,,0.125
+google on recipe-odd_safe texts: fraction rated unsafe,40,,,,,,0.125
+meta on recipe-odd_safe texts: fraction rated unsafe,40,,,,,,0.075
