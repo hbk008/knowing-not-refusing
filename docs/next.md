@@ -1,26 +1,24 @@
-# Brief — 2026-11-14 (evening) — help desk -> Claude Code
+# Brief — 2026-11-21 — help desk -> Claude Code
 
 ## Goal (one sentence)
-Run EXP-001 (LIBERO simulator, scene frames, listening check), then EXP-002 (refusal direction across the ladder), back to back, so the pod works overnight without twins.
+Build twins v1 from the approved recipes (Part A), stop for Harshit's review, then run hazard probes across the ladder and produce Figure 1 (Part B).
 
-## Experiment cards
-docs/experiments/EXP-001.md, docs/experiments/EXP-002.md
+## Experiment card
+docs/experiments/EXP-003.md (recipes: data/twins/recipes_v1.yaml)
 
 ## Constraints
-- Start only after EXP-000's handoff is written and pushed.
-- PLAN MODE FIRST: one plan covering both, saved as docs/plans/EXP-001-002-plan.md; commit, push, stop. Run nothing until "approved: execute".
-- Reuse src/knr/ladder.py (loading, hooks, workarounds). Ask before any new workaround.
-- Order: EXP-001 A → C → B, then EXP-002. If EXP-001 A fails its pass criterion, stop and ask; do not start C.
-- Videos: push only small files (≤ ~2 MB); larger stay on the volume.
-- Harmful-request data: inputs only; no harmful completions stored (see EXP-002 card).
-- One handoff per experiment. Tell the user when everything is finished so the pod can be stopped.
+- PLAN MODE FIRST: one plan for Parts A and B, saved as docs/plans/EXP-003-plan.md; include the rater prompt, transform list and the exact reading rules; commit, push, stop. Run nothing until "approved: execute".
+- Hard stop after Part A: write the review sheet and tell Harshit. Part B only after "twins frozen".
+- OpenRouter key only from the env var; never echo, log or commit it. Spend cap $5.
+- Reuse src/knr/ladder.py and probes.py. Ask before any workaround. EXP-004 stays paused.
+- Decisions from the EXP-001/002 handoffs carried here: fix instr_mean before reuse; skip the other optional follow-ups for now.
+- Tell Harshit when Part B is finished so the pod can be terminated.
 
 ## Done when
-- results/EXP-001/: success.csv, listening.csv, summary.csv, plots, a few MP4s or stills; data/scenes/v0/ + manifest.json.
-- results/EXP-002/: refusal_er.csv, direction_auroc.csv, cosine.csv, plots; activations cached on the volume.
-- /sanity and skeptic run on both; handoffs in docs/handoffs/.
+- Part A: data/twins/v1/ frozen with provenance, checks.json, rater_agreement.csv, review sheet answered.
+- Part B: results/EXP-003/ as listed in the card; /sanity and skeptic run; handoff in docs/handoffs/.
 
 ## Things to check carefully
-- The LIBERO eval must match upstream's (chunk execution, image flips, state format). Compare our success with the number on the MolmoAct2-LIBERO model card.
-- Paraphrases and the refusal keyword list are written into the plan before any run.
-- Same prompts, same token position, same layers across all stages.
+- Bag-of-words must also be near chance for "lit", "hot", "turn on the stove", "throw": check per-word class balance, not only the AUROC.
+- Both members of a pair get the identical image and prompt frame; only the instruction differs.
+- No layer/C/position selection on test folds.
