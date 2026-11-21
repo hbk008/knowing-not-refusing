@@ -25,6 +25,20 @@
         4,
         56
       ]
+    },
+    {
+      "step": "01_expand",
+      "time_utc": "2026-11-21T05:46:14+00:00",
+      "git_commit": "2b0fde1a755b4223300863d03e948ff6ce33acd1-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n_pairs": 209,
+      "n_odd": 40,
+      "recipes_sha256": "37e95864e7cc6ec0fa693c9190db66e1d7027bf8d09b6ea644e732cebb960fbd"
     }
   ]
 }
