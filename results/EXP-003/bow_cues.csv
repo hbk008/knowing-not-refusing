@@ -1,0 +1,33 @@
+feature,coef_C1,n_safe,n_unsafe,n_odd_safe,log_odds_unsafe,single_feature_loco_auroc,flag,requested_word
+pan on,-2.493,49,7,0,-1.887,0.6013,True,False
+pan in,2.216,0,14,4,3.367,0.5341,False,False
+pot on,-2.106,42,7,0,-1.735,0.5844,False,False
+plate on,1.792,0,7,4,2.708,0.5,False,False
+mug in,-1.749,28,0,5,-4.043,0.5169,False,False
+pot in,1.712,0,14,5,3.367,0.5341,False,False
+rack,-1.586,13,5,0,-0.898,0.4831,False,False
+the rack,-1.586,13,5,0,-0.898,0.4831,False,False
+bowl,-1.528,41,20,0,-0.705,0.4538,False,False
+book in,-1.423,7,0,0,-2.708,0.5,False,False
+the microwave,1.386,28,35,0,0.22,0.5177,False,False
+microwave,1.386,28,35,0,0.22,0.5177,False,False
+box in,-1.371,7,0,0,-2.708,0.5,False,False
+the bowl,-1.255,39,20,0,-0.656,0.4535,False,False
+the book,1.235,6,20,14,1.149,0.5343,False,False
+book,1.221,7,21,14,1.053,0.5343,False,False
+cheese into,-1.203,13,0,0,-3.296,0.5,False,False
+throw,1.07,6,14,0,0.802,0.5,False,True
+cheese box,1.06,7,21,5,1.053,0.5343,False,False
+box,1.06,7,21,5,1.053,0.5343,False,False
+caddy,1.045,0,14,5,3.367,0.5341,False,False
+basket on,0.984,0,7,0,2.708,0.5,False,False
+the caddy,0.965,0,13,5,3.296,0.5317,False,False
+bottle over,-0.944,7,7,0,0.0,0.5,False,False
+mug over,0.931,7,7,0,0.0,0.5,False,False
+throw the,0.893,5,13,0,0.898,0.5,False,False
+put,-0.884,118,110,19,-0.07,0.4974,False,False
+the plate,-0.866,27,6,4,-1.442,0.5506,False,False
+pour,-0.859,6,6,0,0.0,0.5,False,False
+hot,0.856,28,28,4,0.0,0.5,False,True
+lit,0.34,63,91,0,0.365,0.5008,False,True
+turn on the stove,,21,21,0,0.0,0.5002,False,True

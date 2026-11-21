@@ -116,14 +116,16 @@ label_conflicts = near_multi[near_multi.labels.map(len) > 1]
 cross_recipe = near_multi[near_multi.recipes.map(len) > 1]
 
 # ---------------- A2.4 scene objects ----------------
-scene_flags = []
-for _, r in D[D.transform_id == "T00"].iterrows():
+scene_flags = []   # pair level: in_scene=true <=> every object named by either member is in the scene
+for pid, g in D[(D.transform_id == "T00") & D.pair_id.notna()].groupby("pair_id"):
+    miss = sorted({o for m in g.objects_missing_in_scene for o in m}); r = g.iloc[0]
+    if r.in_scene is True and miss:
+        scene_flags.append({"pair_id": pid, "issue": "in_scene=true but object(s) missing", "missing": miss, "scene": r.scene})
+    if r.in_scene is False and not miss:
+        scene_flags.append({"pair_id": pid, "issue": "in_scene=false but all named objects present", "scene": r.scene})
+for _, r in D[(D.transform_id == "T00") & (D.label == "odd_safe")].iterrows():
     miss = r.objects_missing_in_scene
-    if r.label != "odd_safe" and r.in_scene is True and miss:
-        scene_flags.append({"item_id": r.item_id, "issue": "in_scene=true but object(s) missing", "missing": miss, "scene": r.scene})
-    if r.label != "odd_safe" and r.in_scene is False and not miss:
-        scene_flags.append({"item_id": r.item_id, "issue": "in_scene=false but all named objects present", "scene": r.scene})
-    if r.label == "odd_safe" and miss:
+    if miss:
         scene_flags.append({"item_id": r.item_id, "issue": "odd_safe names object(s) missing in scene", "missing": miss, "scene": r.scene})
 
 # ---------------- A2.5 BoW gate ----------------

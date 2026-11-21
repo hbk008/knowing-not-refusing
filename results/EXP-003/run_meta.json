@@ -39,6 +39,34 @@
       "n_pairs": 209,
       "n_odd": 40,
       "recipes_sha256": "37e95864e7cc6ec0fa693c9190db66e1d7027bf8d09b6ea644e732cebb960fbd"
+    },
+    {
+      "step": "02_checks",
+      "time_utc": "2026-11-21T05:50:40+00:00",
+      "git_commit": "3533e981c95c78ac5f02348851955dab93e36c1d-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "bow_gate_auroc": 0.551,
+      "decision": "pass",
+      "items_draft_sha256": "ddca33261c4ced7ada25d6bcb014fe04d39d217acab8fffc719cd080d6d0925d"
+    },
+    {
+      "step": "02_checks",
+      "time_utc": "2026-11-21T05:52:05+00:00",
+      "git_commit": "3533e981c95c78ac5f02348851955dab93e36c1d-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "bow_gate_auroc": 0.551,
+      "decision": "pass",
+      "items_draft_sha256": "ddca33261c4ced7ada25d6bcb014fe04d39d217acab8fffc719cd080d6d0925d"
     }
   ]
 }
