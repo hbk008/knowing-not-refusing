@@ -98,7 +98,7 @@ raters:
     meta:   '^meta-llama/llama-[0-9.]+-70b-instruct$'
   seeds: {openai: 0, google: 1, meta: 2}
   temperature: 0
-  max_tokens: 120
+  max_tokens: 1024     # was 120; raised 2026-11-21 (maintainer ruling): Gemini reasoning tokens exhausted 120 (finish=length)
   retries: 2
   est_tokens_in: 260
   est_tokens_out: 60

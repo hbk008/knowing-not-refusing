@@ -70,7 +70,7 @@ if est > rc["abort_estimate_usd"]:
 
 def spent() -> float:
     tot = 0.0
-    for f in list(rd.glob("*.jsonl")):
+    for f in list(rd.rglob("*.jsonl")):          # includes superseded/ (money already spent)
         for l in open(f):
             tot += float(json.loads(l).get("cost_usd", 0.0))
     return tot

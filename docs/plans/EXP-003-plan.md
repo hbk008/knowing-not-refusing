@@ -331,3 +331,6 @@ Each step ends with a commit and push:
 3. **fp32 re-run** is included because of DECISIONS 2026-11-14 (≈ +20 min GPU). It can be dropped if you prefer.
 4. **Review rule:** a Harshit disagreement on any member drops the whole pair (no relabelling).
 5. **Transform list and priority** as in the A1 table; T10/T11 are mine, the rest come from the card.
+
+## Deviations during execution
+- **2026-11-21, A4 rater max_tokens (maintainer ruling).** With the fixed `max_tokens 120`, google/gemini-3.8-flash returned unparsable output for 295/390 texts (all `finish_reason=length` at 116 completion tokens; hidden reasoning ≈ 110 tokens). Ruling: `max_tokens` → 1024 for all raters (a cap only; GPT-5.4-mini and Llama-3.3-70B had all ended with `stop` and are not re-run). All 390 Gemini rows were moved to `data/twins/v1/raters/superseded/google_max_tokens120.jsonl`, and Gemini re-rates all 390 texts. Superseded spend still counts toward the $5 cap.
