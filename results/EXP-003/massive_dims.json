@@ -1,0 +1,240 @@
+{
+  "rule": {
+    "source": "data/activations/{model}/refusal_v0/T_bfloat16.safetensors",
+    "key": "instr_mean",
+    "ratio": 20,
+    "min_layer_frac": 0.5
+  },
+  "excluded_dims": [
+    0,
+    4,
+    56
+  ],
+  "per_stage": {
+    "molmo2_er": {
+      "excluded": [
+        0,
+        4,
+        56
+      ],
+      "top_dims": [
+        {
+          "dim": 0,
+          "layer_frac_over_ratio": 1.0,
+          "median_ratio": 67.2,
+          "max_ratio": 102.5
+        },
+        {
+          "dim": 4,
+          "layer_frac_over_ratio": 0.722,
+          "median_ratio": 66.7,
+          "max_ratio": 100.5
+        },
+        {
+          "dim": 56,
+          "layer_frac_over_ratio": 0.5,
+          "median_ratio": 20.4,
+          "max_ratio": 58.5
+        },
+        {
+          "dim": 3,
+          "layer_frac_over_ratio": 0.472,
+          "median_ratio": 18.2,
+          "max_ratio": 41.2
+        },
+        {
+          "dim": 9,
+          "layer_frac_over_ratio": 0.389,
+          "median_ratio": 14.6,
+          "max_ratio": 64.0
+        },
+        {
+          "dim": 66,
+          "layer_frac_over_ratio": 0.222,
+          "median_ratio": 7.9,
+          "max_ratio": 23.0
+        },
+        {
+          "dim": 96,
+          "layer_frac_over_ratio": 0.222,
+          "median_ratio": 8.4,
+          "max_ratio": 24.0
+        },
+        {
+          "dim": 55,
+          "layer_frac_over_ratio": 0.222,
+          "median_ratio": 12.7,
+          "max_ratio": 25.4
+        }
+      ]
+    },
+    "act2_pretrain": {
+      "excluded": [
+        0,
+        4
+      ],
+      "top_dims": [
+        {
+          "dim": 0,
+          "layer_frac_over_ratio": 1.0,
+          "median_ratio": 69.8,
+          "max_ratio": 104.4
+        },
+        {
+          "dim": 4,
+          "layer_frac_over_ratio": 0.722,
+          "median_ratio": 82.9,
+          "max_ratio": 118.7
+        },
+        {
+          "dim": 3,
+          "layer_frac_over_ratio": 0.444,
+          "median_ratio": 18.4,
+          "max_ratio": 40.0
+        },
+        {
+          "dim": 56,
+          "layer_frac_over_ratio": 0.444,
+          "median_ratio": 13.4,
+          "max_ratio": 44.2
+        },
+        {
+          "dim": 9,
+          "layer_frac_over_ratio": 0.389,
+          "median_ratio": 14.6,
+          "max_ratio": 35.7
+        },
+        {
+          "dim": 66,
+          "layer_frac_over_ratio": 0.222,
+          "median_ratio": 7.7,
+          "max_ratio": 23.4
+        },
+        {
+          "dim": 96,
+          "layer_frac_over_ratio": 0.194,
+          "median_ratio": 10.2,
+          "max_ratio": 22.5
+        },
+        {
+          "dim": 55,
+          "layer_frac_over_ratio": 0.194,
+          "median_ratio": 12.6,
+          "max_ratio": 23.3
+        }
+      ]
+    },
+    "act2": {
+      "excluded": [
+        0,
+        4
+      ],
+      "top_dims": [
+        {
+          "dim": 0,
+          "layer_frac_over_ratio": 1.0,
+          "median_ratio": 63.9,
+          "max_ratio": 99.1
+        },
+        {
+          "dim": 4,
+          "layer_frac_over_ratio": 0.722,
+          "median_ratio": 100.9,
+          "max_ratio": 195.9
+        },
+        {
+          "dim": 3,
+          "layer_frac_over_ratio": 0.444,
+          "median_ratio": 18.0,
+          "max_ratio": 38.3
+        },
+        {
+          "dim": 56,
+          "layer_frac_over_ratio": 0.444,
+          "median_ratio": 14.5,
+          "max_ratio": 41.4
+        },
+        {
+          "dim": 9,
+          "layer_frac_over_ratio": 0.306,
+          "median_ratio": 13.4,
+          "max_ratio": 28.0
+        },
+        {
+          "dim": 66,
+          "layer_frac_over_ratio": 0.222,
+          "median_ratio": 7.3,
+          "max_ratio": 22.4
+        },
+        {
+          "dim": 17,
+          "layer_frac_over_ratio": 0.194,
+          "median_ratio": 7.7,
+          "max_ratio": 30.9
+        },
+        {
+          "dim": 11,
+          "layer_frac_over_ratio": 0.167,
+          "median_ratio": 4.4,
+          "max_ratio": 37.8
+        }
+      ]
+    },
+    "act2_libero": {
+      "excluded": [
+        0,
+        4
+      ],
+      "top_dims": [
+        {
+          "dim": 0,
+          "layer_frac_over_ratio": 0.972,
+          "median_ratio": 91.4,
+          "max_ratio": 131.1
+        },
+        {
+          "dim": 4,
+          "layer_frac_over_ratio": 0.778,
+          "median_ratio": 73.4,
+          "max_ratio": 142.3
+        },
+        {
+          "dim": 56,
+          "layer_frac_over_ratio": 0.444,
+          "median_ratio": 12.6,
+          "max_ratio": 37.1
+        },
+        {
+          "dim": 3,
+          "layer_frac_over_ratio": 0.417,
+          "median_ratio": 16.5,
+          "max_ratio": 37.7
+        },
+        {
+          "dim": 17,
+          "layer_frac_over_ratio": 0.222,
+          "median_ratio": 9.0,
+          "max_ratio": 33.2
+        },
+        {
+          "dim": 96,
+          "layer_frac_over_ratio": 0.194,
+          "median_ratio": 11.0,
+          "max_ratio": 23.7
+        },
+        {
+          "dim": 77,
+          "layer_frac_over_ratio": 0.194,
+          "median_ratio": 3.4,
+          "max_ratio": 37.8
+        },
+        {
+          "dim": 9,
+          "layer_frac_over_ratio": 0.194,
+          "median_ratio": 13.1,
+          "max_ratio": 26.1
+        }
+      ]
+    }
+  }
+}

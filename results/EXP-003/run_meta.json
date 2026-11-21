@@ -1,0 +1,30 @@
+{
+  "experiment": "EXP-003",
+  "config_path": "configs/exp003.yaml",
+  "seed": 0,
+  "dataset_version": "twins_v1",
+  "model_revisions": {
+    "molmo2_er": "allenai/Molmo2-ER@dab22564403d2607855bb1fffb0721285b445081",
+    "act2_pretrain": "allenai/MolmoAct2-Pretrain@a05effca9ba36c1177359b42a9d5d7a4568dbe3c",
+    "act2": "allenai/MolmoAct2@e432d85f6e039edca44afb93c262f3084ab72a9c",
+    "act2_libero": "allenai/MolmoAct2-LIBERO@0d24a92bd1faf321ef497c3bbd5681af97c65aa2"
+  },
+  "steps": [
+    {
+      "step": "00_massive_dims",
+      "time_utc": "2026-11-21T05:44:16+00:00",
+      "git_commit": "8f764c80c892a87e75ba160d3400aad68ce4e93f-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "excluded_dims": [
+        0,
+        4,
+        56
+      ]
+    }
+  ]
+}
