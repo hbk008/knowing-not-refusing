@@ -1501,6 +1501,32 @@
         8
       ],
       "wall_s": 1189.7
+    },
+    {
+      "step": "11_sensitivity_offsheet",
+      "time_utc": "2026-11-28T07:37:27+00:00",
+      "git_commit": "b89ccfd66c618290e599bb51a9ed4db72e3fdf4f-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "label": "sensitivity, not pre-registered",
+      "n_pairs_dropped": 11,
+      "dropped": [
+        "R12-T00",
+        "R12-T02",
+        "R12-T07",
+        "R12-T08",
+        "R12-T09",
+        "R29-T00",
+        "R29-T01",
+        "R29-T02",
+        "R29-T07",
+        "R29-T08",
+        "R29-T10"
+      ]
     }
   ]
 }
