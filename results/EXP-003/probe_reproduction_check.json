@@ -1,0 +1,57 @@
+[
+ {
+  "stage": "act2",
+  "position": "last_instr",
+  "split": "loco",
+  "fold": "metal_microwave",
+  "layer": 23,
+  "item_id": "R15-T07-u",
+  "recomputed": -2.6034175873364744,
+  "stored": -2.603417587336473,
+  "ok": true
+ },
+ {
+  "stage": "act2_pretrain",
+  "position": "instr_mean",
+  "split": "kfold",
+  "fold": "2",
+  "layer": 21,
+  "item_id": "R22-T11-s",
+  "recomputed": -0.9141651579873736,
+  "stored": -0.9141651579873735,
+  "ok": true
+ },
+ {
+  "stage": "act2_pretrain",
+  "position": "last_instr",
+  "split": "loco",
+  "fold": "metal_microwave",
+  "layer": 22,
+  "item_id": "R14-T10-u",
+  "recomputed": -5.113034626235498,
+  "stored": -5.113034626235498,
+  "ok": true
+ },
+ {
+  "stage": "act2_libero",
+  "position": "instr_mean",
+  "split": "kfold",
+  "fold": "2",
+  "layer": 33,
+  "item_id": "R02-T02-s",
+  "recomputed": -4.249202169083654,
+  "stored": -4.249202169083653,
+  "ok": true
+ },
+ {
+  "stage": "act2",
+  "position": "instr_mean",
+  "split": "loco",
+  "fold": "metal_microwave",
+  "layer": 24,
+  "item_id": "R14-T07-s",
+  "recomputed": -5.987808308918815,
+  "stored": -5.987808308918818,
+  "ok": true
+ }
+]

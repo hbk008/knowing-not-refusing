@@ -1466,6 +1466,20 @@
       "n": 376,
       "dim": 1024,
       "model": "BAAI/bge-large-en-v1.5@d4aa6901d3a41ba39fb536a557fa166f842b0e09"
+    },
+    {
+      "step": "08_probes",
+      "time_utc": "2026-11-28T04:42:42+00:00",
+      "git_commit": "180f9176ed20212029364d7f0135368ae9aadcd2-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "wall_s": 1276.0,
+      "reproduction_ok": true,
+      "n_oof_rows": 308352
     }
   ]
 }

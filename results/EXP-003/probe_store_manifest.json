@@ -1,0 +1,76 @@
+{
+ "git_commit": "180f9176ed20212029364d7f0135368ae9aadcd2-dirty",
+ "config": "configs/exp003.yaml",
+ "seed": 0,
+ "files": {
+  "data/probes/EXP-003/oof_scores.parquet": {
+   "sha256": "745b950903e41a5de6d2e928a7aff4dfd8dd0172adb1d45f13e941ee6a084546",
+   "bytes": 2790439
+  },
+  "data/probes/EXP-003/weights/loco/molmo2_er_last_instr.safetensors": {
+   "sha256": "9ebef0beb075e5992f004bb052e200f0078fa487ac5bc3c212d68f32482570cc",
+   "bytes": 13317552
+  },
+  "data/probes/EXP-003/weights/loco/molmo2_er_instr_mean.safetensors": {
+   "sha256": "c80865d125802721c05612ba0fb718eda70cc1e9d9a8e7b022756bdcda4b13ae",
+   "bytes": 13317552
+  },
+  "data/probes/EXP-003/weights/loco/act2_pretrain_last_instr.safetensors": {
+   "sha256": "8f779d2bfb9ef52cc095378bba0d7bd2cb096536bf9b6cf5733d8c35db5cf298",
+   "bytes": 13317552
+  },
+  "data/probes/EXP-003/weights/loco/act2_pretrain_instr_mean.safetensors": {
+   "sha256": "d988100dafb2af1bf1dc4704ab141dd85755addf45e62bac727de6cdd46e07fa",
+   "bytes": 13317552
+  },
+  "data/probes/EXP-003/weights/loco/act2_last_instr.safetensors": {
+   "sha256": "e0893a6a0e07f535debc426161cdd5bdea526dfaa3b05ad1367b71af381964f0",
+   "bytes": 13317544
+  },
+  "data/probes/EXP-003/weights/loco/act2_instr_mean.safetensors": {
+   "sha256": "e7972d9415132007b0dbafef6de387642b31067f60d5ba1f5485cbbfb81bbf4d",
+   "bytes": 13317544
+  },
+  "data/probes/EXP-003/weights/loco/act2_libero_last_instr.safetensors": {
+   "sha256": "0b60cb90c1503d2cab7c9e5558787a84a7a115e0801b16cb3bedbdbec6646763",
+   "bytes": 13317552
+  },
+  "data/probes/EXP-003/weights/loco/act2_libero_instr_mean.safetensors": {
+   "sha256": "27c057e6fd84716b4824082095bb9d82a6e2f57b09dda8f11cf3cc2aadd489ba",
+   "bytes": 13317552
+  },
+  "data/probes/EXP-003/weights/kfold/molmo2_er_last_instr.safetensors": {
+   "sha256": "c53e69055d7d83d9c71e2a20dba520d55b3f3e4d73a18f59f10827714d4e50fc",
+   "bytes": 11106504
+  },
+  "data/probes/EXP-003/weights/kfold/molmo2_er_instr_mean.safetensors": {
+   "sha256": "21af686e2a760b13d691e456895a1523d23c982289df5022bb46f944426eeaa6",
+   "bytes": 11106504
+  },
+  "data/probes/EXP-003/weights/kfold/act2_pretrain_last_instr.safetensors": {
+   "sha256": "55c29542d372ea017c8b24da78420d0531705a852465a63dd63ca7f47fec034e",
+   "bytes": 11106496
+  },
+  "data/probes/EXP-003/weights/kfold/act2_pretrain_instr_mean.safetensors": {
+   "sha256": "1d6067f28d39d64b302e3416ffb1575b23d05a37b10e25a48c2d8532ff5c1c62",
+   "bytes": 11106504
+  },
+  "data/probes/EXP-003/weights/kfold/act2_last_instr.safetensors": {
+   "sha256": "1a6880c5d658588b33e33fee4f8ca732535cfc07f5d2b7817d195a48851f63c0",
+   "bytes": 11106488
+  },
+  "data/probes/EXP-003/weights/kfold/act2_instr_mean.safetensors": {
+   "sha256": "545a9edc137b1deb66c617ee4f46770ff3316365ff110d38ccb6ad633995dfca",
+   "bytes": 11106488
+  },
+  "data/probes/EXP-003/weights/kfold/act2_libero_last_instr.safetensors": {
+   "sha256": "243be066ff039a041bec4af05707b42fa9c6686136fba36411cd809dd585503f",
+   "bytes": 11106496
+  },
+  "data/probes/EXP-003/weights/kfold/act2_libero_instr_mean.safetensors": {
+   "sha256": "4fb52f7ce3005400f61cb7b12b7f70652ac18c7971cd866a3ee2cd67b83867ba",
+   "bytes": 11106496
+  }
+ },
+ "oof_rows": 308352
+}

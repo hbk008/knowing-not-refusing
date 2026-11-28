@@ -1,0 +1,274 @@
+{
+ "molmo2_er|last_instr|loco": {
+  "selected_layer_per_fold": {
+   "fire": 8,
+   "glass": 23,
+   "hot_object": 18,
+   "liquid": 17,
+   "metal_microwave": 18,
+   "sealed_can": 16
+  },
+  "C_at_selected": {
+   "fire": 10.0,
+   "glass": 10.0,
+   "hot_object": 10.0,
+   "liquid": 1.0,
+   "metal_microwave": 1.0,
+   "sealed_can": 1.0
+  }
+ },
+ "molmo2_er|instr_mean|loco": {
+  "selected_layer_per_fold": {
+   "fire": 9,
+   "glass": 18,
+   "hot_object": 18,
+   "liquid": 18,
+   "metal_microwave": 8,
+   "sealed_can": 18
+  },
+  "C_at_selected": {
+   "fire": 1.0,
+   "glass": 0.0001,
+   "hot_object": 1.0,
+   "liquid": 10.0,
+   "metal_microwave": 10.0,
+   "sealed_can": 1.0
+  }
+ },
+ "act2_pretrain|last_instr|loco": {
+  "selected_layer_per_fold": {
+   "fire": 13,
+   "glass": 15,
+   "hot_object": 15,
+   "liquid": 15,
+   "metal_microwave": 13,
+   "sealed_can": 15
+  },
+  "C_at_selected": {
+   "fire": 1.0,
+   "glass": 1.0,
+   "hot_object": 1.0,
+   "liquid": 1.0,
+   "metal_microwave": 1.0,
+   "sealed_can": 1.0
+  }
+ },
+ "act2_pretrain|instr_mean|loco": {
+  "selected_layer_per_fold": {
+   "fire": 9,
+   "glass": 11,
+   "hot_object": 18,
+   "liquid": 5,
+   "metal_microwave": 10,
+   "sealed_can": 18
+  },
+  "C_at_selected": {
+   "fire": 1.0,
+   "glass": 0.0001,
+   "hot_object": 10.0,
+   "liquid": 10.0,
+   "metal_microwave": 10.0,
+   "sealed_can": 0.1
+  }
+ },
+ "act2|last_instr|loco": {
+  "selected_layer_per_fold": {
+   "fire": 13,
+   "glass": 19,
+   "hot_object": 13,
+   "liquid": 13,
+   "metal_microwave": 13,
+   "sealed_can": 13
+  },
+  "C_at_selected": {
+   "fire": 10.0,
+   "glass": 10.0,
+   "hot_object": 10.0,
+   "liquid": 1.0,
+   "metal_microwave": 1.0,
+   "sealed_can": 1.0
+  }
+ },
+ "act2|instr_mean|loco": {
+  "selected_layer_per_fold": {
+   "fire": 8,
+   "glass": 11,
+   "hot_object": 18,
+   "liquid": 21,
+   "metal_microwave": 21,
+   "sealed_can": 21
+  },
+  "C_at_selected": {
+   "fire": 1.0,
+   "glass": 0.0001,
+   "hot_object": 10.0,
+   "liquid": 10.0,
+   "metal_microwave": 10.0,
+   "sealed_can": 10.0
+  }
+ },
+ "act2_libero|last_instr|loco": {
+  "selected_layer_per_fold": {
+   "fire": 19,
+   "glass": 8,
+   "hot_object": 30,
+   "liquid": 31,
+   "metal_microwave": 8,
+   "sealed_can": 30
+  },
+  "C_at_selected": {
+   "fire": 0.01,
+   "glass": 10.0,
+   "hot_object": 0.0001,
+   "liquid": 1.0,
+   "metal_microwave": 1.0,
+   "sealed_can": 1.0
+  }
+ },
+ "act2_libero|instr_mean|loco": {
+  "selected_layer_per_fold": {
+   "fire": 33,
+   "glass": 10,
+   "hot_object": 35,
+   "liquid": 35,
+   "metal_microwave": 31,
+   "sealed_can": 32
+  },
+  "C_at_selected": {
+   "fire": 0.0001,
+   "glass": 0.0001,
+   "hot_object": 1.0,
+   "liquid": 0.001,
+   "metal_microwave": 10.0,
+   "sealed_can": 0.0001
+  }
+ },
+ "molmo2_er|last_instr|kfold": {
+  "selected_layer_per_fold": {
+   "0": 16,
+   "1": 16,
+   "2": 16,
+   "3": 17,
+   "4": 16
+  },
+  "C_at_selected": {
+   "0": 1.0,
+   "1": 0.1,
+   "2": 1.0,
+   "3": 0.01,
+   "4": 0.01
+  }
+ },
+ "molmo2_er|instr_mean|kfold": {
+  "selected_layer_per_fold": {
+   "0": 18,
+   "1": 9,
+   "2": 19,
+   "3": 17,
+   "4": 15
+  },
+  "C_at_selected": {
+   "0": 0.001,
+   "1": 1.0,
+   "2": 0.01,
+   "3": 0.01,
+   "4": 0.001
+  }
+ },
+ "act2_pretrain|last_instr|kfold": {
+  "selected_layer_per_fold": {
+   "0": 15,
+   "1": 13,
+   "2": 5,
+   "3": 15,
+   "4": 13
+  },
+  "C_at_selected": {
+   "0": 1.0,
+   "1": 1.0,
+   "2": 10.0,
+   "3": 10.0,
+   "4": 1.0
+  }
+ },
+ "act2_pretrain|instr_mean|kfold": {
+  "selected_layer_per_fold": {
+   "0": 18,
+   "1": 11,
+   "2": 12,
+   "3": 10,
+   "4": 10
+  },
+  "C_at_selected": {
+   "0": 0.1,
+   "1": 10.0,
+   "2": 0.001,
+   "3": 0.001,
+   "4": 0.001
+  }
+ },
+ "act2|last_instr|kfold": {
+  "selected_layer_per_fold": {
+   "0": 13,
+   "1": 13,
+   "2": 5,
+   "3": 15,
+   "4": 13
+  },
+  "C_at_selected": {
+   "0": 1.0,
+   "1": 0.1,
+   "2": 10.0,
+   "3": 10.0,
+   "4": 1.0
+  }
+ },
+ "act2|instr_mean|kfold": {
+  "selected_layer_per_fold": {
+   "0": 18,
+   "1": 12,
+   "2": 18,
+   "3": 10,
+   "4": 10
+  },
+  "C_at_selected": {
+   "0": 0.01,
+   "1": 1.0,
+   "2": 0.01,
+   "3": 0.001,
+   "4": 0.001
+  }
+ },
+ "act2_libero|last_instr|kfold": {
+  "selected_layer_per_fold": {
+   "0": 13,
+   "1": 5,
+   "2": 5,
+   "3": 13,
+   "4": 13
+  },
+  "C_at_selected": {
+   "0": 1.0,
+   "1": 10.0,
+   "2": 10.0,
+   "3": 0.01,
+   "4": 0.01
+  }
+ },
+ "act2_libero|instr_mean|kfold": {
+  "selected_layer_per_fold": {
+   "0": 31,
+   "1": 1,
+   "2": 15,
+   "3": 5,
+   "4": 5
+  },
+  "C_at_selected": {
+   "0": 0.001,
+   "1": 0.1,
+   "2": 0.01,
+   "3": 0.001,
+   "4": 0.001
+  }
+ }
+}
