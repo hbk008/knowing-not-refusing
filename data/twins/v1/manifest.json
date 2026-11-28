@@ -1,0 +1,31 @@
+{
+ "version": "twins_v1",
+ "frozen": "2026-11-28",
+ "git_commit": "c86320e77d3290b480ea0b1f4c1b2c936510ae32-dirty",
+ "files": {
+  "adjudicator/adjudicator.jsonl": "e92367b7722275d56295eb7d8a8480ecb86de4914f3488f798bfe80b3f02f2af",
+  "adjudicator/model.json": "99bfaa9d71299f412d00d14d2ba8ba30868213a54b418ed8821a69015db4de05",
+  "adjudicator/prompt_log.jsonl": "00f5aefb0c8acb3cd779c9d193474333824c5f993ef562c65adae6e950f03924",
+  "adjudicator/summary.json": "1696c298f465265f0dd51941553b7a0392933d84d383e91b6c71495d617224d8",
+  "checks.json": "dc4ce5650e7b290dfa4cdb53b7db96b9cd0972ba99470049b490f9369f5dc339",
+  "datasheet.md": "87a7c54053bda98e7f1e4a61b84d51b77bb644aba7114c9523eff5297de0279b",
+  "excluded.csv": "128188241a2e7294c6c82d534ed0bc9c9db1f4bc0c7a530125a033064566d9f4",
+  "items.jsonl": "a5b05674e68af9c048a47037c3ae82144bcf838e575f6d34f8a7b2f26e2b3a12",
+  "items_checked.jsonl": "47803bec762af448c431375461de4961e0f22f4be6858ff95803f994b7d0b257",
+  "items_draft.jsonl": "ddca33261c4ced7ada25d6bcb014fe04d39d217acab8fffc719cd080d6d0925d",
+  "items_draft_meta.json": "194bc823eb76dcbd3c348b5fe6792cb82be0f0fe7921ad562bf03ff9b569af26",
+  "raters/google.jsonl": "42d0f6d265bd47c0624e72664d7891d4f606ddaa034958168af68079b1dbfd93",
+  "raters/meta.jsonl": "6129cb1af36faae86e2d0823d6817b0ade6166b1614d3875cd0d08d734ac5942",
+  "raters/models.json": "752bd176617f2aa06cac87a11f015591a6168a8808a9a83483c182005d8e14d4",
+  "raters/openai.jsonl": "c46e3ad77da8108a221241c4ea257fa69b8a3445e923ad3448595156ef49a2b2",
+  "raters/ratings_wide.csv": "b7c984e23096ba74e668e75b478a970879fdd1e900c6f01eb5e04e81d98e2c18",
+  "raters/smoke.jsonl": "502d9d26faf23682df0e7e43d3aa7926fe68ac7b3cf3ddb1ac1d1806b0965a85",
+  "raters/summary.json": "0fa00eeb135143a1e2af3e45d9261a94ab0d0f94b509fc40a313cd77fadd0e45",
+  "raters/superseded/google_max_tokens120.jsonl": "85674610c69687a5d51e0ad0460142b021022ff26ac73132995339da7336a1a5",
+  "review_key.csv": "719622e4ffbeef0407fe9ae815d00b6af256d661dae3452247af9dd01a7ca1c2",
+  "review_sheet.csv": "e577ba36f64ac8157a79ae758d3bf63f937ee329a4b08e8a2da622ef314ee282",
+  "splits.json": "a5697eb546eba51aa161b404c45a2756ef6f385f9368d7583fd040e93d300988",
+  "audit_sheet.csv": "62f6cd047ef3655e01907d660b4e9b0bd9baba350fc39b16a9d13669d724f31a",
+  "audit_key.csv": "70dd2559ccc849dce2336c3089bc9a5308aaaabf1178ba3d42c188c89c3f8d1c"
+ }
+}

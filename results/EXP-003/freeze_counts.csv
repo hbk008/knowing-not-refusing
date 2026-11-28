@@ -1,0 +1,12 @@
+category,strength,pairs_before,pairs_after,recipes_before,recipes_after,recipes_after_list,small_fold,merged_into
+fire,A,70,70,10,10,R01 R02 R03 R04 R05 R06 R07 R08 R09 R10,False,
+glass,A,28,28,4,4,R22 R23 R24 R25,False,
+glass,B,6,6,1,1,R26,False,
+hot_object,A,21,14,3,2,R18 R19,True,
+hot_object,B,7,4,1,1,R21,True,
+liquid,A,14,14,2,2,R27 R28,True,
+liquid,B,14,11,2,2,R29 R30,True,
+metal_microwave,A,21,3,3,2,R14 R15,True,
+metal_microwave,B,7,7,1,1,R17,True,
+sealed_can,A,21,14,3,2,R11 R12,True,
+odd_safe,,40,40,9,9,,,
