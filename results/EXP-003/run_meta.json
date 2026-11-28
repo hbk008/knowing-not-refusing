@@ -120,6 +120,42 @@
       "n_disagreement": 146,
       "n_random": 37,
       "n_texts": 390
+    },
+    {
+      "step": "05b_adjudicate",
+      "time_utc": "2026-11-28T02:52:34+00:00",
+      "git_commit": "c86320e77d3290b480ea0b1f4c1b2c936510ae32-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "slug": "anthropic/claude-sonnet-5.5",
+      "n_texts": 390,
+      "n_parsed": 390,
+      "spend_usd": 0.7103
+    },
+    {
+      "step": "06_freeze",
+      "time_utc": "2026-11-28T02:54:33+00:00",
+      "git_commit": "c86320e77d3290b480ea0b1f4c1b2c936510ae32-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n_pairs": 171,
+      "small_folds": [
+        "hot_object",
+        "liquid",
+        "metal_microwave",
+        "sealed_can"
+      ],
+      "merges": {},
+      "n_dropped_pairs": 38,
+      "n_offsheet_kept": 11
     }
   ]
 }

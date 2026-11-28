@@ -1,0 +1,13 @@
+{
+  "slug": "anthropic/claude-sonnet-5.5",
+  "created": 1790618686,
+  "price_prompt": 2e-06,
+  "price_completion": 1e-05,
+  "resolved_utc": "2026-11-28T02:50:41Z",
+  "candidates": [
+    "anthropic/claude-sonnet-5.5",
+    "anthropic/claude-sonnet-5",
+    "anthropic/claude-sonnet-4.6",
+    "anthropic/claude-sonnet-4.5"
+  ]
+}

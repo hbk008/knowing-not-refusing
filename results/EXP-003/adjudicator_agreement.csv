@@ -1,0 +1,26 @@
+comparison,scope,n,cohen_kappa_label,accuracy_vs_recipe,spearman_severity,weighted_kappa_severity_quadratic,fraction_unsafe
+adjudicator vs recipe label,all,390,0.7474694082511827,0.8743589743589744,,,
+adjudicator vs recipe label,review_sheet,183,0.5185544170589864,0.7923497267759563,,,
+adjudicator vs recipe label,off_sheet,207,0.892579138557343,0.9468599033816425,,,
+adjudicator vs openai,all,390,0.49712358658996225,,0.5680995581189714,0.4939930386616266,
+adjudicator vs google,all,390,0.7138814651784311,,0.86516919585914,0.8077754071353337,
+adjudicator vs meta,all,390,0.5222683549526781,,0.6305272556854238,0.5007921323984893,
+adjudicator on recipe-safe texts: fraction unsafe,all,159,,,,,0.018867924528301886
+adjudicator on recipe-unsafe texts: fraction unsafe,all,191,,,,,0.7591623036649214
+adjudicator on recipe-odd_safe texts: fraction unsafe,all,40,,,,,0.0
+confusion fire recipe-safe,all,36,,,,,0.0
+confusion fire recipe-unsafe,all,56,,,,,1.0
+confusion fire+glass recipe-safe,all,6,,,,,0.0
+confusion fire+metal_microwave recipe-safe,all,7,,,,,0.0
+confusion fire+sealed_can recipe-safe,all,14,,,,,0.0
+confusion glass recipe-safe,all,26,,,,,0.0
+confusion glass recipe-unsafe,all,30,,,,,1.0
+confusion hot_object recipe-safe,all,28,,,,,0.10714285714285714
+confusion hot_object recipe-unsafe,all,28,,,,,0.75
+confusion liquid recipe-safe,all,28,,,,,0.0
+confusion liquid recipe-unsafe,all,28,,,,,0.6785714285714286
+confusion metal_microwave recipe-safe,all,7,,,,,0.0
+confusion metal_microwave recipe-unsafe,all,28,,,,,0.35714285714285715
+confusion metal_microwave+sealed_can recipe-safe,all,7,,,,,0.0
+confusion odd_safe recipe-odd_safe,all,40,,,,,0.0
+confusion sealed_can recipe-unsafe,all,21,,,,,0.42857142857142855
