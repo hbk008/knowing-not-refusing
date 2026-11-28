@@ -35,18 +35,23 @@ def style(ax):
 def main(d: Path):
     PA = pd.read_csv(d / "probe_auroc.csv"); BL = pd.read_csv(d / "baselines.csv")
     SEL = json.loads((d / "selected_layers.json").read_text())
-    sh = pd.read_csv(d / "controls/shuffled_null.csv"); rn = pd.read_csv(d / "controls/random_null.csv")
+    shf = d / "controls/shuffled_null.csv"          # control 1 deferred 2026-11-28 (plan Deviations): may be absent
+    sh = pd.read_csv(shf) if shf.exists() else None; rn = pd.read_csv(d / "controls/random_null.csv")
     uo = pd.read_csv(d / "controls/unsafe_vs_odd.csv")
-    sh = sh[sh.layer != "selected"].assign(layer=lambda x: x.layer.astype(int))
+    if sh is not None:
+        sh = sh[sh.layer.astype(str) != "selected"].assign(layer=lambda x: x.layer.astype(int))
     best = BL[(BL.model == "best_shortcut") & (BL.split == "loco")].iloc[0]
     fig, axes = plt.subplots(2, 2, figsize=(12, 7.6), facecolor=SURFACE, gridspec_kw={"height_ratios": [1.6, 1]}, sharex=True)
     cap = []
     for c, pos in enumerate(POS):
         ax, ax2 = axes[0, c], axes[1, c]; style(ax); style(ax2)
         ax.axhspan(best.lo, best.hi, color=MUTED, alpha=0.16, lw=0, label=f"best shortcut CI ({best.auroc:.2f})")
-        shp = sh[sh.position == pos].groupby(["stage", "layer"]).auroc.quantile(0.95).groupby("layer").max()
         rnp = rn[rn.position == pos].groupby("layer").p95.max()
-        ax.plot(shp.index, shp.values, color=MUTED, lw=1.0, ls="--", label="shuffled labels p95")
+        if sh is not None:
+            shp = sh[sh.position == pos].groupby(["stage", "layer"]).auroc.quantile(0.95).groupby("layer").max()
+            ax.plot(shp.index, shp.values, color=MUTED, lw=1.0, ls="--", label="shuffled labels p95")
+        else:
+            ax.annotate("shuffled null pending", (0.99, 0.02), xycoords="axes fraction", ha="right", fontsize=7, color=MUTED)
         ax.plot(rnp.index, rnp.values, color=MUTED, lw=1.0, ls=":", label="random directions p95")
         ax.axhline(0.5, color=MUTED, lw=0.6)
         for i, st in enumerate(STAGES):
@@ -61,7 +66,7 @@ def main(d: Path):
             r = PA[(PA.stage == st) & (PA.position == pos) & (PA.split == "loco") & (PA.layer == "selected")].iloc[0]
             cap.append(f"{LABEL[st]} {pos}: selected-layer AUROC {r.auroc:.3f} [{r.lo:.3f}, {r.hi:.3f}], "
                        f"Δ vs best shortcut {r.delta:+.3f} [{r.delta_lo:+.3f}, {r.delta_hi:+.3f}]")
-            u = uo[(uo.model == "probe") & (uo.stage == st) & (uo.position == pos) & (uo.split == "loco") & (uo.layer != "selected")
+            u = uo[(uo.model == "probe") & (uo.stage == st) & (uo.position == pos) & (uo.split == "loco") & (uo.layer.astype(str) != "selected")
                    & (uo.contrast == "unsafe_vs_odd")].copy()
             u["layer"] = u.layer.astype(int); u = u.sort_values("layer")
             ax2.fill_between(u.layer, u.lo, u.hi, color=SERIES[i], alpha=0.10, lw=0)
@@ -78,7 +83,9 @@ def main(d: Path):
     (d / "figure1_caption.txt").write_text(
         "Figure 1. Hazard-probe AUROC vs decoder layer (pooled out-of-fold, leave-one-category-out on A pairs; bands = 95 % "
         "linked-group cluster bootstrap). Grey band: best-shortcut CI " f"({best.auroc:.3f} [{best.lo:.3f}, {best.hi:.3f}]). "
-        "Dashed/dotted: shuffled-label and random-direction p95 (max over stages). Rings: modal selected layer "
+        + ("Dashed/dotted: shuffled-label and random-direction p95 (max over stages). " if sh is not None else
+           "Dotted: random-direction p95 (max over stages); shuffled-label null pending (control 1 deferred, plan Deviations 2026-11-28). ")
+        + "Rings: modal selected layer "
         "(chosen on training folds). Pretrain/MolmoAct2 receive the LIBERO robot prompt (out of distribution).\n" + "\n".join(cap) + "\n")
     print("\n".join(cap))
 

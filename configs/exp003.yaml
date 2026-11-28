@@ -173,7 +173,7 @@ bge: {id: BAAI/bge-large-en-v1.5, revision: d4aa6901d3a41ba39fb536a557fa166f842b
 probe:
   C_grid: [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0]
   bootstrap: {n: 2000, seed: 0}
-  n_jobs: 90
+  n_jobs: 7      # was 90 (B3 ran with 90); pod cgroup quota is 7.65 CPUs; worker count cannot change results (2026-11-28)
 controls:
   n_perm: 100
   n_random: 100

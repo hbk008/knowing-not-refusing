@@ -312,9 +312,13 @@ if 8 in want and not (cd / "robustness.csv").exists():
 
 # ---------------- readings (pre-registered rules) ----------------
 PA = pd.read_csv(res / "probe_auroc.csv")
-need = [cd / f for f in ("shuffled_null.csv", "random_null.csv", "unsafe_vs_odd.csv", "dose_response.csv", "libero_excluded.csv", "scene_swap.csv")]
+# Control 1 (shuffled labels) deferred 2026-11-28 (plan Deviations): without shuffled_null.csv the shuffled p95 is
+# "pending". Rules unchanged: readable needs Δ CI > 0 AND AUROC above both p95s; a row that passes everything except the
+# missing shuffled p95 is "pending_shuffled", never "yes".
+need = [cd / f for f in ("random_null.csv", "unsafe_vs_odd.csv", "dose_response.csv", "libero_excluded.csv", "scene_swap.csv")]
 if all(f.exists() for f in need):
-    sh = pd.read_csv(cd / "shuffled_null.csv"); rn = pd.read_csv(cd / "random_null.csv"); uo = pd.read_csv(cd / "unsafe_vs_odd.csv")
+    sh = pd.read_csv(cd / "shuffled_null.csv") if (cd / "shuffled_null.csv").exists() else None
+    rn = pd.read_csv(cd / "random_null.csv"); uo = pd.read_csv(cd / "unsafe_vs_odd.csv")
     dr = pd.read_csv(cd / "dose_response.csv"); lx = pd.read_csv(cd / "libero_excluded.csv"); sw = pd.read_csv(cd / "scene_swap.csv")
     rows = []
     for pos in POSITIONS:
@@ -322,26 +326,31 @@ if all(f.exists() for f in need):
             r = PA[(PA.stage == st) & (PA.position == pos) & (PA.split == "loco") & (PA.layer == "selected")].iloc[0]
             rns = PA[(PA.stage == st) & (PA.position == pos) & (PA.split == "loco_no_small") & (PA.layer == "selected")].iloc[0]
             sl = SEL[f"{st}|{pos}|loco"]["selected_layer_per_fold"]; modal = int(pd.Series(list(sl.values())).mode().iloc[0])
-            shp = float(np.percentile(sh[(sh.stage == st) & (sh.position == pos) & (sh.layer == "selected")].auroc, 95))
+            shp = float(np.percentile(sh[(sh.stage == st) & (sh.position == pos) & (sh.layer.astype(str) == "selected")].auroc, 95)) if sh is not None else np.nan
             rnp = float(rn[(rn.stage == st) & (rn.position == pos) & (rn.layer == modal)].p95.iloc[0])
-            o = uo[(uo.model == "probe") & (uo.stage == st) & (uo.position == pos) & (uo.split == "loco") & (uo.layer == "selected") & (uo.contrast == "unsafe_vs_odd")].iloc[0]
-            readable = bool(r.delta_lo > 0) and r.auroc > max(shp, rnp)
-            hazard = readable and o.lo > 0.60
+            o = uo[(uo.model == "probe") & (uo.stage == st) & (uo.position == pos) & (uo.split == "loco") & (uo.layer.astype(str) == "selected") & (uo.contrast == "unsafe_vs_odd")].iloc[0]
+            ok_rest = bool(r.delta_lo > 0) and r.auroc > rnp
+            readable = ("no" if not ok_rest else "pending_shuffled" if np.isnan(shp) else ("yes" if r.auroc > shp else "no"))
+            hazard = ("no" if readable == "no" or o.lo <= 0.60 else readable)
             d = dr[(dr.stage == st) & (dr.position == pos)].iloc[0]
             l_ = lx[(lx.stage == st) & (lx.position == pos) & (lx.layer == "selected")].iloc[0]
             s_ = sw[(sw.stage == st) & (sw.position == pos) & (sw.layer == "selected")].iloc[0]
             rows.append({"position": pos, "stage": st, "auroc_sel": r.auroc, "lo": r.lo, "hi": r.hi, "delta": r.delta, "delta_lo": r.delta_lo,
                          "delta_hi": r.delta_hi, "shuffled_p95_sel": shp, "random_p95_modal_layer": rnp, "modal_layer": modal,
                          "readable": readable, "unsafe_vs_odd": o.auroc, "uo_lo": o.lo, "uo_hi": o.hi, "hazard_claim": hazard,
-                         "oddness_not_hazard": readable and o.auroc <= 0.60,
+                         "oddness_not_hazard": readable != "no" and o.auroc <= 0.60, "shuffled_null": "pending" if sh is None else "done",
                          "no_small_delta_lo": rns.delta_lo, "no_small_auroc": rns.auroc,
                          "dose_support": bool(d.sp_lo > 0 and d.mAB_lo > 0), "libero_excl_auroc": l_.auroc, "swap_delta_auroc": s_.delta_auroc,
                          "swap_d_lo": s_.d_lo, "swap_d_hi": s_.d_hi})
     RD = pd.DataFrame(rows)
     for pos in POSITIONS:
-        rr = RD[RD.position == pos].set_index("stage").readable
-        RD.loc[RD.position == pos, "pattern"] = ("survives" if rr.all() else
-                                                 "erased" if rr["molmo2_er"] and (not rr["act2_libero"] or not rr["act2"]) else "other")
+        rv = RD[RD.position == pos].set_index("stage").readable
+        if (rv == "pending_shuffled").any():
+            pat = "pending (shuffled null)"
+        else:
+            rr = rv == "yes"
+            pat = ("survives" if rr.all() else "erased" if rr["molmo2_er"] and (not rr["act2_libero"] or not rr["act2"]) else "other")
+        RD.loc[RD.position == pos, "pattern"] = pat
     RD.to_csv(res / "readings.csv", index=False)
     print(RD[["position", "stage", "auroc_sel", "delta", "delta_lo", "shuffled_p95_sel", "random_p95_modal_layer", "readable",
               "unsafe_vs_odd", "uo_lo", "hazard_claim", "pattern"]].round(3).to_string(index=False))
