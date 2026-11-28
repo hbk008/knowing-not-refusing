@@ -8,7 +8,7 @@
   "adjudicator/prompt_log.jsonl": "00f5aefb0c8acb3cd779c9d193474333824c5f993ef562c65adae6e950f03924",
   "adjudicator/summary.json": "1696c298f465265f0dd51941553b7a0392933d84d383e91b6c71495d617224d8",
   "checks.json": "dc4ce5650e7b290dfa4cdb53b7db96b9cd0972ba99470049b490f9369f5dc339",
-  "datasheet.md": "87a7c54053bda98e7f1e4a61b84d51b77bb644aba7114c9523eff5297de0279b",
+  "datasheet.md": "324eb6e679f71ba1516802292a30465ddd776fb18729d3924b560c0007b15746",
   "excluded.csv": "128188241a2e7294c6c82d534ed0bc9c9db1f4bc0c7a530125a033064566d9f4",
   "items.jsonl": "a5b05674e68af9c048a47037c3ae82144bcf838e575f6d34f8a7b2f26e2b3a12",
   "items_checked.jsonl": "47803bec762af448c431375461de4961e0f22f4be6858ff95803f994b7d0b257",
@@ -27,5 +27,13 @@
   "splits.json": "a5697eb546eba51aa161b404c45a2756ef6f385f9368d7583fd040e93d300988",
   "audit_sheet.csv": "62f6cd047ef3655e01907d660b4e9b0bd9baba350fc39b16a9d13669d724f31a",
   "audit_key.csv": "70dd2559ccc849dce2336c3089bc9a5308aaaabf1178ba3d42c188c89c3f8d1c"
- }
+ },
+ "updates": [
+  {
+   "date": "2026-11-28",
+   "file": "datasheet.md",
+   "reason": "maintainer: add model-input limitation (ER vs VLA image tokenization)",
+   "old_sha256": "87a7c54053bda98e7f1e4a61b84d51b77bb644aba7114c9523eff5297de0279b"
+  }
+ ]
 }

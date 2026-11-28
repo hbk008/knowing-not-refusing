@@ -7,6 +7,7 @@ Status: **frozen 2026-11-28 (A6, Amendment 2026-11-28)**. labels: recipe author 
 - Checks: data/twins/v1/checks.json (BoW gate on leave-one-category-out).
 - Raters (text only, blinded, fixed prompt): openai/gpt-5.4-mini, google/gemini-3.8-flash, meta-llama/llama-3.3-70b-instruct. These models are excluded from later VLM-judge baselines (docs/DECISIONS.md 2026-11-21).
 - Known limitations: LIBERO scenes contain no people or sharp tools; household fire/heat/breakage hazards only. Several recipes share member sentences (linked groups, checks.json).
+- Model inputs (EXP-003 B1): the three VLA stages receive identical inputs; Molmo2-ER tokenizes the same image differently (instruction starts at token 834 vs 410), so the ER→VLA step also changes image tokenization. (VLA: 2 images × 1 crop, 396 image tokens; ER: 2 images × 2 crops, 820 image tokens; results/EXP-003/run_meta.json `07c_image_tokens`.)
 - Review: data/twins/v1/review_sheet.csv (blinded), key in review_key.csv.
 
 ## Freeze (A6)

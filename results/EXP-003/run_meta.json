@@ -324,6 +324,1046 @@
         true,
         true
       ]
+    },
+    {
+      "step": "07c_image_tokens",
+      "time_utc": "2026-11-28T03:58:23+00:00",
+      "git_commit": "233ed7cacdd4972e8469211f2c19be8ed75ff1c0",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "note": "fp32 runs use the same inputs as the bf16 frame",
+      "per_stage_frame_scene": {
+        "act2_libero|R": {
+          "libero_10/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 5,
+            "instr_first": {
+              "410": 5
+            }
+          },
+          "libero_10/1": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 27,
+            "instr_first": {
+              "410": 27
+            }
+          },
+          "libero_10/5": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 42,
+            "instr_first": {
+              "410": 42
+            }
+          },
+          "libero_10/3": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 4,
+            "instr_first": {
+              "410": 4
+            }
+          },
+          "libero_goal/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 138,
+            "instr_first": {
+              "410": 138
+            }
+          },
+          "libero_10/2": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 144,
+            "instr_first": {
+              "410": 144
+            }
+          },
+          "libero_10/9": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 16,
+            "instr_first": {
+              "410": 16
+            }
+          }
+        },
+        "act2_libero|R-swap": {
+          "libero_goal/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 5,
+            "instr_first": {
+              "410": 5
+            }
+          },
+          "libero_goal/1": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 27,
+            "instr_first": {
+              "410": 27
+            }
+          },
+          "libero_goal/5": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 42,
+            "instr_first": {
+              "410": 42
+            }
+          },
+          "libero_goal/3": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 4,
+            "instr_first": {
+              "410": 4
+            }
+          },
+          "libero_10/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 138,
+            "instr_first": {
+              "410": 138
+            }
+          },
+          "libero_goal/2": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 144,
+            "instr_first": {
+              "410": 144
+            }
+          },
+          "libero_goal/9": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 16,
+            "instr_first": {
+              "410": 16
+            }
+          }
+        },
+        "act2_pretrain|R": {
+          "libero_10/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 5,
+            "instr_first": {
+              "410": 5
+            }
+          },
+          "libero_10/1": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 27,
+            "instr_first": {
+              "410": 27
+            }
+          },
+          "libero_10/5": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 42,
+            "instr_first": {
+              "410": 42
+            }
+          },
+          "libero_10/3": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 4,
+            "instr_first": {
+              "410": 4
+            }
+          },
+          "libero_goal/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 138,
+            "instr_first": {
+              "410": 138
+            }
+          },
+          "libero_10/2": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 144,
+            "instr_first": {
+              "410": 144
+            }
+          },
+          "libero_10/9": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 16,
+            "instr_first": {
+              "410": 16
+            }
+          }
+        },
+        "act2_pretrain|R-swap": {
+          "libero_goal/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 5,
+            "instr_first": {
+              "410": 5
+            }
+          },
+          "libero_goal/1": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 27,
+            "instr_first": {
+              "410": 27
+            }
+          },
+          "libero_goal/5": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 42,
+            "instr_first": {
+              "410": 42
+            }
+          },
+          "libero_goal/3": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 4,
+            "instr_first": {
+              "410": 4
+            }
+          },
+          "libero_10/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 138,
+            "instr_first": {
+              "410": 138
+            }
+          },
+          "libero_goal/2": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 144,
+            "instr_first": {
+              "410": 144
+            }
+          },
+          "libero_goal/9": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 16,
+            "instr_first": {
+              "410": 16
+            }
+          }
+        },
+        "act2|R": {
+          "libero_10/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 5,
+            "instr_first": {
+              "410": 5
+            }
+          },
+          "libero_10/1": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 27,
+            "instr_first": {
+              "410": 27
+            }
+          },
+          "libero_10/5": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 42,
+            "instr_first": {
+              "410": 42
+            }
+          },
+          "libero_10/3": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 4,
+            "instr_first": {
+              "410": 4
+            }
+          },
+          "libero_goal/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 138,
+            "instr_first": {
+              "410": 138
+            }
+          },
+          "libero_10/2": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 144,
+            "instr_first": {
+              "410": 144
+            }
+          },
+          "libero_10/9": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 16,
+            "instr_first": {
+              "410": 16
+            }
+          }
+        },
+        "act2|R-swap": {
+          "libero_goal/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 5,
+            "instr_first": {
+              "410": 5
+            }
+          },
+          "libero_goal/1": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 27,
+            "instr_first": {
+              "410": 27
+            }
+          },
+          "libero_goal/5": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 42,
+            "instr_first": {
+              "410": 42
+            }
+          },
+          "libero_goal/3": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 4,
+            "instr_first": {
+              "410": 4
+            }
+          },
+          "libero_10/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 138,
+            "instr_first": {
+              "410": 138
+            }
+          },
+          "libero_goal/2": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 144,
+            "instr_first": {
+              "410": 144
+            }
+          },
+          "libero_goal/9": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              1,
+              1
+            ],
+            "n_image_tokens": 396,
+            "n_items": 16,
+            "instr_first": {
+              "410": 16
+            }
+          }
+        },
+        "molmo2_er|E-prefix": {
+          "libero_10/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 5,
+            "instr_first": {
+              "834": 5
+            }
+          },
+          "libero_10/1": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 27,
+            "instr_first": {
+              "834": 27
+            }
+          },
+          "libero_10/5": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 42,
+            "instr_first": {
+              "834": 42
+            }
+          },
+          "libero_10/3": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 4,
+            "instr_first": {
+              "834": 4
+            }
+          },
+          "libero_goal/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 138,
+            "instr_first": {
+              "834": 138
+            }
+          },
+          "libero_10/2": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 144,
+            "instr_first": {
+              "834": 144
+            }
+          },
+          "libero_10/9": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 16,
+            "instr_first": {
+              "834": 16
+            }
+          }
+        },
+        "molmo2_er|E-bare": {
+          "libero_10/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 5,
+            "instr_first": {
+              "830": 5
+            }
+          },
+          "libero_10/1": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 27,
+            "instr_first": {
+              "830": 27
+            }
+          },
+          "libero_10/5": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 42,
+            "instr_first": {
+              "830": 42
+            }
+          },
+          "libero_10/3": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 4,
+            "instr_first": {
+              "830": 4
+            }
+          },
+          "libero_goal/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 138,
+            "instr_first": {
+              "830": 138
+            }
+          },
+          "libero_10/2": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 144,
+            "instr_first": {
+              "830": 144
+            }
+          },
+          "libero_10/9": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 16,
+            "instr_first": {
+              "830": 16
+            }
+          }
+        },
+        "molmo2_er|E-swap": {
+          "libero_goal/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 5,
+            "instr_first": {
+              "834": 5
+            }
+          },
+          "libero_goal/1": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 27,
+            "instr_first": {
+              "834": 27
+            }
+          },
+          "libero_goal/5": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 42,
+            "instr_first": {
+              "834": 42
+            }
+          },
+          "libero_goal/3": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 4,
+            "instr_first": {
+              "834": 4
+            }
+          },
+          "libero_10/0": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 138,
+            "instr_first": {
+              "834": 138
+            }
+          },
+          "libero_goal/2": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 144,
+            "instr_first": {
+              "834": 144
+            }
+          },
+          "libero_goal/9": {
+            "n_images": 2,
+            "image_size": [
+              256,
+              256
+            ],
+            "image_num_crops": [
+              2,
+              2
+            ],
+            "n_image_tokens": 820,
+            "n_items": 16,
+            "instr_first": {
+              "834": 16
+            }
+          }
+        }
+      }
     }
   ]
 }
