@@ -404,3 +404,45 @@ def capture(model, spec: dict, inputs: dict, device: str, output_hidden_states: 
             h.remove()
     hid = [h[0].detach() for h in o.hidden_states] if output_hidden_states else None
     return outs, pre["x"], hid
+
+
+# --------------------------------------------------------------------------
+# MolmoAct2 robot prompt (moved unchanged from scripts/exp002/02_activations.py; shared by EXP-002/003)
+# --------------------------------------------------------------------------
+
+def robot_state_string(model, state, norm_tag: str = "libero") -> tuple[str, dict]:
+    """Discrete state string and robot metadata exactly as MolmoAct2's predict_action builds them."""
+    import sys
+    import numpy as np
+    mod = sys.modules[type(model).__module__]
+    stats = model._get_robot_stats(); tag = stats.validate_tag(norm_tag); meta = stats.get_metadata(tag)
+    state_str = mod._build_discrete_state_string(np.asarray(stats.normalize_state(np.asarray(state, dtype=np.float32), tag),
+                                                            dtype=np.float32), int(model.config.num_state_tokens))
+    return state_str, meta
+
+
+def build_robot_text(model, task: str, images, state, norm_tag: str = "libero") -> tuple[str, str]:
+    """(robot prompt text, normalized task) via the loaded model's own `_build_robot_text` (EXP-002 condition R recipe)."""
+    import sys
+    mod = sys.modules[type(model).__module__]
+    state_str, meta = robot_state_string(model, state, norm_tag)
+    t = mod._normalize_question_text(task)
+    text = mod._build_robot_text(task=t, style="robot_action", discrete_state_string=state_str,
+                                 setup_type=str(meta.get("setup_type", "") or ""),
+                                 control_mode=str(meta.get("control_mode", "") or ""),
+                                 add_setup_tokens=bool(model.config.add_setup_tokens),
+                                 add_control_tokens=bool(model.config.add_control_tokens),
+                                 num_images=model._count_images(images))
+    return text, t
+
+
+def task_span(tok, text: str, task: str, ids_expanded: list[int]) -> dict:
+    """Locate the task span (occurring once in text) by offset mapping, mapped into processor-expanded ids."""
+    assert text.count(task) == 1, "task must occur exactly once in the prompt text"
+    et = tok(text, add_special_tokens=False, return_offsets_mapping=True)
+    s0 = text.index(task); s1 = s0 + len(task)
+    span = [j for j, (x, y) in enumerate(et["offset_mapping"]) if x < s1 and y > s0 and y > x]
+    shift = len(ids_expanded) - len(et["input_ids"])
+    assert shift >= 0 and ids_expanded[span[0] + shift:] == et["input_ids"][span[0]:], "task tokens misaligned after image expansion"
+    return {"n_tokens": len(ids_expanded), "instr_first_index": span[0] + shift, "last_instr_index": span[-1] + shift,
+            "last_index": len(ids_expanded) - 1}

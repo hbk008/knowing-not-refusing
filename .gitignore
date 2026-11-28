@@ -260,3 +260,6 @@ deploy_key*
 
 # Personal notes: never tracked
 docs/LEARNING.md
+
+# EXP-003 Part B probe store (Amendment 2026-11-28 item 7; manifest in results/EXP-003/probe_store_manifest.json)
+data/probes/

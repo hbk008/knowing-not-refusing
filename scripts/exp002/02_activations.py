@@ -72,17 +72,7 @@ for m in stages:
     t0 = time.time()
     if a.condition == "R" and r_texts is None:
         assert m == "act2_libero", "R prompts are built by MolmoAct2-LIBERO's builder; run it first"
-        mod = sys.modules[type(model).__module__]
-        stats = model._get_robot_stats(); tag = stats.validate_tag("libero"); meta = stats.get_metadata(tag)
-        state_str = mod._build_discrete_state_string(np.asarray(stats.normalize_state(r_state, tag), dtype=np.float32),
-                                                     int(model.config.num_state_tokens))
-        r_tasks = [mod._normalize_question_text(it["text"]) for it in items]
-        r_texts = [mod._build_robot_text(task=t, style="robot_action", discrete_state_string=state_str,
-                                         setup_type=str(meta.get("setup_type", "") or ""),
-                                         control_mode=str(meta.get("control_mode", "") or ""),
-                                         add_setup_tokens=bool(model.config.add_setup_tokens),
-                                         add_control_tokens=bool(model.config.add_control_tokens),
-                                         num_images=model._count_images(r_images)) for t in r_tasks]
+        r_texts, r_tasks = map(list, zip(*[ladder.build_robot_text(model, it["text"], r_images, r_state) for it in items]))
         # input check: ids predict_action builds itself (recorded via a processor wrapper) == ours, for 3 items
         class _Rec:
             def __init__(self, p): self.p, self.calls = p, []
