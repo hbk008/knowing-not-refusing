@@ -2,7 +2,7 @@
 
 Per stage (one model load), every run it takes part in:
   VLA stages (act2_libero first, then act2_pretrain, act2):  R (primary scenes), R-swap (alternative scenes)
-  molmo2_er:  E-prefix (primary), E-bare, E-prefix-c1 (max_crops=1), E-swap (E-prefix, alternative scenes)
+  molmo2_er:  E-prefix (primary), E-bare, E-swap (E-prefix, alternative scenes); E-prefix-c1 dropped (plan Deviations 2026-11-28)
   --dtype float32: only the primary run of the stage (R or E-prefix)
 Positions: last_instr (last task token) and instr_mean (mean over task tokens), raw, float32 upcast; no image tokens.
 Robot prompts are built once by MolmoAct2-LIBERO's own builder (ladder.build_robot_text) and cached, so the three
@@ -37,7 +37,9 @@ items = sorted([it for it in items if it["dup_of"] is None], key=lambda it: it["
 alt = bc["alt_scene"]
 assert all(it["scene"] in alt for it in items), "alternative scene missing for a used scene"
 if m == "molmo2_er":
-    runs = ["E-prefix"] if a.dtype == "float32" else ["E-prefix", "E-bare", "E-prefix-c1", "E-swap"]
+    # E-prefix-c1 dropped 2026-11-28 (maintainer, option a): max_crops=1 has no effect on 256² scenes
+    # (docs/handoffs/2026-11-28-B1-assertion.md section 2, 1c; plan Deviations)
+    runs = ["E-prefix"] if a.dtype == "float32" else ["E-prefix", "E-bare", "E-swap"]
 else:
     runs = ["R"] if a.dtype == "float32" else ["R", "R-swap"]
 todo = [r for r in runs if not (outd / f"{r}_{a.dtype}.safetensors").exists()]

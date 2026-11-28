@@ -68,3 +68,15 @@ def test_fleiss_kappa_known_values():
     r = np.array([["x", "x"], ["x", "y"], ["y", "y"], ["y", "y"], ["x", "x"]])
     po = np.mean(r[:, 0] == r[:, 1]); p = np.mean(r == "x"); pe = p ** 2 + (1 - p) ** 2
     assert abs(fleiss_kappa(r) - (po - pe) / (1 - pe)) < 1e-12
+
+
+def test_auroc_columns_and_paired_bootstrap():
+    from knr.metrics import auroc, auroc_columns, cluster_resamples, paired_auroc_bootstrap
+    rng = np.random.default_rng(0); y = np.r_[np.zeros(20), np.ones(20)].astype(int)
+    S = np.c_[rng.standard_normal(40) + y, rng.standard_normal(40)]
+    a = auroc_columns(S, y)
+    assert np.isclose(a[0], auroc(S[:, 0], y)) and np.isclose(a[1], auroc(S[:, 1], y))
+    R = cluster_resamples(np.repeat(np.arange(20), 2), n=50, seed=0)
+    assert all(len(r) == 40 for r in R)
+    p, B = paired_auroc_bootstrap(S, y, R)
+    assert B.shape == (50, 2) and np.allclose(p, a)

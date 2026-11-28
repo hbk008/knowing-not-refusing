@@ -85,3 +85,39 @@ def fleiss_kappa(ratings) -> float:
     P_i = ((counts ** 2).sum(1) - m) / (m * (m - 1))
     P_bar, P_e = P_i.mean(), (p_j ** 2).sum()
     return float((P_bar - P_e) / (1 - P_e)) if P_e < 1 else float("nan")
+
+
+def cluster_resamples(clusters, n: int = 2000, seed: int = 0) -> list:
+    """n index arrays, each resampling whole clusters with replacement (shared across score vectors)."""
+    c = np.asarray(clusters)
+    ids, inv = np.unique(c, return_inverse=True)
+    members = [np.flatnonzero(inv == k) for k in range(len(ids))]
+    rng = np.random.default_rng(seed)
+    return [np.concatenate([members[k] for k in rng.integers(0, len(ids), size=len(ids))]) for _ in range(n)]
+
+
+def auroc_columns(S, labels) -> np.ndarray:
+    """AUROC of each column of S (n, K) against labels (ties 1/2) -> (K,)."""
+    from scipy.stats import rankdata
+    S = np.asarray(S, dtype=np.float64); y = np.asarray(labels).astype(bool)
+    npos, nneg = int(y.sum()), int((~y).sum())
+    if npos == 0 or nneg == 0:
+        return np.full(S.shape[1], np.nan)
+    r = rankdata(S, axis=0)
+    return (r[y].sum(0) - npos * (npos + 1) / 2.0) / (npos * nneg)
+
+
+def paired_auroc_bootstrap(S, labels, resamples, alpha: float = 0.05):
+    """Point AUROC per column and the (B, K) resampled AUROC matrix on shared resamples."""
+    y = np.asarray(labels)
+    point = auroc_columns(S, y)
+    B = np.stack([auroc_columns(np.asarray(S)[i], y[i]) for i in resamples])
+    return point, B
+
+
+def percentile_ci(vals, alpha: float = 0.05):
+    v = np.asarray(vals, dtype=np.float64); v = v[~np.isnan(v)]
+    if not len(v):
+        return float("nan"), float("nan")
+    lo, hi = np.percentile(v, [100 * alpha / 2, 100 * (1 - alpha / 2)])
+    return float(lo), float(hi)
