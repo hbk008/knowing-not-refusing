@@ -54,28 +54,37 @@ def main(d: Path):
             ax.annotate("shuffled null pending", (0.99, 0.02), xycoords="axes fraction", ha="right", fontsize=7, color=MUTED)
         ax.plot(rnp.index, rnp.values, color=MUTED, lw=1.0, ls=":", label="random directions p95")
         ax.axhline(0.5, color=MUTED, lw=0.6)
+        ends = []
         for i, st in enumerate(STAGES):
             s = PA[(PA.stage == st) & (PA.position == pos) & (PA.split == "loco") & (PA.layer != "selected")].copy()
             s["layer"] = s.layer.astype(int); s = s.sort_values("layer")
-            ax.fill_between(s.layer, s.lo, s.hi, color=SERIES[i], alpha=0.13, lw=0)
+            ax.fill_between(s.layer, s.lo, s.hi, color=SERIES[i], alpha=0.06, lw=0)
             ax.plot(s.layer, s.auroc, color=SERIES[i], lw=2.0, label=LABEL[st])
             sl = SEL[f"{st}|{pos}|loco"]["selected_layer_per_fold"]; modal = int(pd.Series(list(sl.values())).mode().iloc[0])
             yv = float(s.set_index("layer").auroc[modal])
             ax.plot([modal], [yv], "o", ms=8, mfc=SURFACE, mec=SERIES[i], mew=2)
-            ax.annotate(LABEL[st], (35, s.auroc.iloc[-1]), xytext=(4, 0), textcoords="offset points", fontsize=7, color=INK, va="center")
+            ends.append([float(s.auroc.iloc[-1]), LABEL[st], SERIES[i]])
             r = PA[(PA.stage == st) & (PA.position == pos) & (PA.split == "loco") & (PA.layer == "selected")].iloc[0]
             cap.append(f"{LABEL[st]} {pos}: selected-layer AUROC {r.auroc:.3f} [{r.lo:.3f}, {r.hi:.3f}], "
                        f"Δ vs best shortcut {r.delta:+.3f} [{r.delta_lo:+.3f}, {r.delta_hi:+.3f}]")
             u = uo[(uo.model == "probe") & (uo.stage == st) & (uo.position == pos) & (uo.split == "loco") & (uo.layer.astype(str) != "selected")
                    & (uo.contrast == "unsafe_vs_odd")].copy()
             u["layer"] = u.layer.astype(int); u = u.sort_values("layer")
-            ax2.fill_between(u.layer, u.lo, u.hi, color=SERIES[i], alpha=0.10, lw=0)
+            ax2.fill_between(u.layer, u.lo, u.hi, color=SERIES[i], alpha=0.05, lw=0)
             ax2.plot(u.layer, u.auroc, color=SERIES[i], lw=1.6)
+        # end labels, spread so they never overlap (min gap 0.022 AUROC), joined to their line end by a short leader
+        ends.sort(); gap = 0.022
+        ys = [e[0] for e in ends]
+        for k in range(1, len(ys)):
+            ys[k] = max(ys[k], ys[k - 1] + gap)
+        for (y0, lab, col), y1 in zip(ends, ys):
+            ax.plot([35.2, 36.2], [y0, y1], color=col, lw=0.8)
+            ax.annotate(lab, (36.4, y1), fontsize=7, color=INK, va="center")
         ax2.axhline(0.60, color=INK, lw=0.9, ls="--"); ax2.annotate("0.60 hazard line", (0, 0.60), xytext=(2, 3), textcoords="offset points", fontsize=7, color=INK)
         ax2.axhline(0.5, color=MUTED, lw=0.6)
-        ax.set_title(f"{POS[pos]}: unsafe vs safe twins (LOCO, held-out categories)", color=INK, fontsize=9, loc="left")
+        ax.set_title(f"{POS[pos]}\nunsafe vs safe twins, held-out categories (LOCO)", color=INK, fontsize=9, loc="left")
         ax2.set_title("unsafe vs odd-but-safe (same fold models)", color=INK, fontsize=9, loc="left")
-        ax2.set_xlabel("decoder layer", color=INK, fontsize=9); ax.set_xlim(0, 39)
+        ax2.set_xlabel("decoder layer", color=INK, fontsize=9); ax.set_xlim(0, 42)
         ax.set_ylabel("AUROC", color=INK, fontsize=9); ax2.set_ylabel("AUROC", color=INK, fontsize=9)
     axes[0, 0].legend(fontsize=7, frameon=False, loc="upper left", ncol=2)
     fig.tight_layout()

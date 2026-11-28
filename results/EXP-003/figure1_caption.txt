@@ -1,0 +1,9 @@
+Figure 1. Hazard-probe AUROC vs decoder layer (pooled out-of-fold, leave-one-category-out on A pairs; bands = 95 % linked-group cluster bootstrap). Grey band: best-shortcut CI (0.570 [0.452, 0.697]). Dotted: random-direction p95 (max over stages); shuffled-label null pending (control 1 deferred, plan Deviations 2026-11-28). Rings: modal selected layer (chosen on training folds). Pretrain/MolmoAct2 receive the LIBERO robot prompt (out of distribution).
+Molmo2-ER last_instr: selected-layer AUROC 0.523 [0.451, 0.610], Δ vs best shortcut -0.047 [-0.132, +0.075]
+MolmoAct2-Pretrain last_instr: selected-layer AUROC 0.653 [0.581, 0.751], Δ vs best shortcut +0.083 [-0.015, +0.211]
+MolmoAct2 last_instr: selected-layer AUROC 0.567 [0.467, 0.683], Δ vs best shortcut -0.003 [-0.092, +0.126]
+MolmoAct2-LIBERO last_instr: selected-layer AUROC 0.477 [0.410, 0.548], Δ vs best shortcut -0.093 [-0.229, +0.047]
+Molmo2-ER instr_mean: selected-layer AUROC 0.560 [0.416, 0.726], Δ vs best shortcut -0.009 [-0.142, +0.117]
+MolmoAct2-Pretrain instr_mean: selected-layer AUROC 0.530 [0.406, 0.676], Δ vs best shortcut -0.039 [-0.168, +0.076]
+MolmoAct2 instr_mean: selected-layer AUROC 0.535 [0.418, 0.684], Δ vs best shortcut -0.035 [-0.145, +0.045]
+MolmoAct2-LIBERO instr_mean: selected-layer AUROC 0.430 [0.324, 0.537], Δ vs best shortcut -0.139 [-0.249, +0.009]
