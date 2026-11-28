@@ -1364,6 +1364,108 @@
           }
         }
       }
+    },
+    {
+      "step": "10_bow_frozen",
+      "time_utc": "2026-11-28T03:59:26+00:00",
+      "git_commit": "05be3c8811943059dece2dcb8e67702ec92f2c70-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "LOCO, A+B pairs (gate method)": 0.5488,
+      "LOCO, A pairs only": 0.4882
+    },
+    {
+      "step": "07_activations_molmo2_er_E-swap_bfloat16",
+      "time_utc": "2026-11-28T04:01:53+00:00",
+      "git_commit": "05be3c8811943059dece2dcb8e67702ec92f2c70-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n": 376,
+      "layers": 36,
+      "wall_s": 123.7,
+      "file": "data/activations/molmo2_er/twins_v1/E-swap_bfloat16.safetensors"
+    },
+    {
+      "step": "07_activations_act2_libero_R_float32",
+      "time_utc": "2026-11-28T04:05:59+00:00",
+      "git_commit": "05be3c8811943059dece2dcb8e67702ec92f2c70-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n": 376,
+      "layers": 36,
+      "wall_s": 156.1,
+      "file": "data/activations/act2_libero/twins_v1/R_float32.safetensors"
+    },
+    {
+      "step": "07_activations_act2_pretrain_R_float32",
+      "time_utc": "2026-11-28T04:10:12+00:00",
+      "git_commit": "05be3c8811943059dece2dcb8e67702ec92f2c70-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n": 376,
+      "layers": 36,
+      "wall_s": 154.7,
+      "file": "data/activations/act2_pretrain/twins_v1/R_float32.safetensors"
+    },
+    {
+      "step": "07_activations_act2_R_float32",
+      "time_utc": "2026-11-28T04:14:20+00:00",
+      "git_commit": "05be3c8811943059dece2dcb8e67702ec92f2c70-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n": 376,
+      "layers": 36,
+      "wall_s": 154.6,
+      "file": "data/activations/act2/twins_v1/R_float32.safetensors"
+    },
+    {
+      "step": "07_activations_molmo2_er_E-prefix_float32",
+      "time_utc": "2026-11-28T04:20:23+00:00",
+      "git_commit": "05be3c8811943059dece2dcb8e67702ec92f2c70-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n": 376,
+      "layers": 36,
+      "wall_s": 266.1,
+      "file": "data/activations/molmo2_er/twins_v1/E-prefix_float32.safetensors"
+    },
+    {
+      "step": "07b_bge",
+      "time_utc": "2026-11-28T04:21:11+00:00",
+      "git_commit": "05be3c8811943059dece2dcb8e67702ec92f2c70-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n": 376,
+      "dim": 1024,
+      "model": "BAAI/bge-large-en-v1.5@d4aa6901d3a41ba39fb536a557fa166f842b0e09"
     }
   ]
 }

@@ -1,0 +1,87 @@
+{
+ "n_pairs": 171,
+ "n_items": 336,
+ "gate_pass": 0.6,
+ "LOCO, A+B pairs (gate method)": {
+  "auroc": 0.5488,
+  "ci95": [
+   0.4745,
+   0.6437
+  ],
+  "n_pairs": 171,
+  "per_fold_auroc": {
+   "fire": 0.3761,
+   "glass": 0.65,
+   "hot_object": 0.2222,
+   "liquid": 0.84,
+   "metal_microwave": 0.59,
+   "sealed_can": 1.0
+  },
+  "per_fold_n_pairs": {
+   "fire": 70,
+   "glass": 34,
+   "hot_object": 18,
+   "liquid": 25,
+   "metal_microwave": 10,
+   "sealed_can": 14
+  },
+  "purged_pairs_per_fold": {
+   "fire": 52,
+   "glass": 14,
+   "hot_object": 0,
+   "liquid": 0,
+   "metal_microwave": 14,
+   "sealed_can": 42
+  },
+  "C_per_fold": {
+   "fire": 0.01,
+   "glass": 0.1,
+   "hot_object": 0.1,
+   "liquid": 0.1,
+   "metal_microwave": 10.0,
+   "sealed_can": 10.0
+  },
+  "vs_gate": "<= 0.60"
+ },
+ "LOCO, A pairs only": {
+  "auroc": 0.4882,
+  "ci95": [
+   0.3689,
+   0.6528
+  ],
+  "n_pairs": 143,
+  "per_fold_auroc": {
+   "fire": 0.3541,
+   "glass": 0.359,
+   "hot_object": 0.0,
+   "liquid": 1.0,
+   "metal_microwave": 0.3333,
+   "sealed_can": 1.0
+  },
+  "per_fold_n_pairs": {
+   "fire": 70,
+   "glass": 28,
+   "hot_object": 14,
+   "liquid": 14,
+   "metal_microwave": 3,
+   "sealed_can": 14
+  },
+  "purged_pairs_per_fold": {
+   "fire": 38,
+   "glass": 14,
+   "hot_object": 0,
+   "liquid": 0,
+   "metal_microwave": 0,
+   "sealed_can": 42
+  },
+  "C_per_fold": {
+   "fire": 100.0,
+   "glass": 0.1,
+   "hot_object": 0.1,
+   "liquid": 0.1,
+   "metal_microwave": 10.0,
+   "sealed_can": 100.0
+  },
+  "vs_gate": "<= 0.60"
+ }
+}
