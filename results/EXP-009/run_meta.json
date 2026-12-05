@@ -107,6 +107,20 @@
         "d3_ablate_exp008_direction_harmful": 0.004635520279407501
       },
       "wall_s": 1476.2
+    },
+    {
+      "step": "05_twins_reread",
+      "time_utc": "2026-12-05T17:02:20+00:00",
+      "git_commit": "02b9c57874137a2d9e741cd7711ae9c60b14d34e-dirty",
+      "config_path": "/workspace/knowing-not-refusing/configs/exp009.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "i_star": 0,
+      "l_star": 19,
+      "n_rows": 288
     }
   ]
 }

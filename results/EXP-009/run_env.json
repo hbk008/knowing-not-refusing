@@ -53,6 +53,12 @@
    "OPENBLAS_NUM_THREADS": "unset (library default)",
    "MKL_NUM_THREADS": "unset (library default)",
    "note": "04_step0 (Molmo2-ER GPU; threads as EXP-008 Step 0)"
+  },
+  "results/EXP-009/twins_reread.csv": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset (library default)",
+   "MKL_NUM_THREADS": "unset (library default)",
+   "note": "05_twins_reread (CPU)"
   }
  }
 }
