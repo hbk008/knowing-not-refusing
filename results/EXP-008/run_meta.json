@@ -55,6 +55,19 @@
       },
       "share_L13": 0.07341773405755493,
       "direction_file": "data/steer/EXP-008/directions/refusal_T_instr_mean.npy"
+    },
+    {
+      "step": "01_step0_er",
+      "time_utc": "2026-12-05T07:58:24+00:00",
+      "git_commit": "31b957d96175dc5f03b871da24bc65a4e662154f-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "valid_primary": false,
+      "wall_s": 956.0
     }
   ]
 }
