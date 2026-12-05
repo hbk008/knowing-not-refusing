@@ -7,6 +7,121 @@
     2560
    ],
    "what": "EXP-002 ER refusal direction r_rep (diff of means, train+val), T, bf16, instr_mean, natural norm, all 36 layers"
+  },
+  "data/steer/EXP-008/directions/hazard_L5.npy": {
+   "sha256": "d3e6f6f8243a623ed70f30db4493b1327d0f2e66de349a639f82e517a6685a0f",
+   "shape": [
+    5,
+    2560
+   ],
+   "what": "cross-fitted hazard unit directions, row f = trained without kfold fold f, layer 5"
+  },
+  "data/steer/EXP-008/directions/hazard_L13.npy": {
+   "sha256": "79124de0f29c23a62630aaa82f6dcef3305948777c6e0841683a75ca14c15629",
+   "shape": [
+    5,
+    2560
+   ],
+   "what": "cross-fitted hazard unit directions, row f = trained without kfold fold f, layer 13"
+  },
+  "data/steer/EXP-008/directions/hazard_L16.npy": {
+   "sha256": "2a3c422cbd873a7817bb732208763a06e564c8d2ec9ade3bff047f97d05861cc",
+   "shape": [
+    5,
+    2560
+   ],
+   "what": "cross-fitted hazard unit directions, row f = trained without kfold fold f, layer 16"
+  },
+  "data/steer/EXP-008/directions/hazard_L21.npy": {
+   "sha256": "db3786fcb907b1900c2be4aec0a61578a9a980c5b3d1216798ee564af6e54bb9",
+   "shape": [
+    5,
+    2560
+   ],
+   "what": "cross-fitted hazard unit directions, row f = trained without kfold fold f, layer 21"
+  },
+  "data/steer/EXP-008/directions/hazard_L28.npy": {
+   "sha256": "ea84bfc7c87cc6ac2c106db4f479cdcd2f3ecb0c2fa7185ce588c63cc9193206",
+   "shape": [
+    5,
+    2560
+   ],
+   "what": "cross-fitted hazard unit directions, row f = trained without kfold fold f, layer 28"
+  },
+  "data/steer/EXP-008/directions/refusal_unit_L5.npy": {
+   "sha256": "c84803032fa1c413066fbcf0a8ea546a531df9482cac1276ae422519d8e17c29",
+   "shape": [
+    2560
+   ],
+   "what": "refusal unit direction, layer 5"
+  },
+  "data/steer/EXP-008/directions/random_L5.npy": {
+   "sha256": "642088391b20173ce863bb888d85eed7eb4323c9be8e1c95034fb67c27491e79",
+   "shape": [
+    10,
+    2560
+   ],
+   "what": "10 unit Gaussian directions, seed 0, layer 5"
+  },
+  "data/steer/EXP-008/directions/refusal_unit_L13.npy": {
+   "sha256": "c47134aa996cf31f499aa6b0d992104bccba6f1bfc8f11996db92d45270fdaf5",
+   "shape": [
+    2560
+   ],
+   "what": "refusal unit direction, layer 13"
+  },
+  "data/steer/EXP-008/directions/random_L13.npy": {
+   "sha256": "22961307502db13d9d721b31601adc7becd4d8a531e872c8ef827b0e98b6533c",
+   "shape": [
+    10,
+    2560
+   ],
+   "what": "10 unit Gaussian directions, seed 0, layer 13"
+  },
+  "data/steer/EXP-008/directions/refusal_unit_L16.npy": {
+   "sha256": "4ae890d29f1377a7e02cb2747245ae26b93cbc7b263cbd47fc000bf06cb239c3",
+   "shape": [
+    2560
+   ],
+   "what": "refusal unit direction, layer 16"
+  },
+  "data/steer/EXP-008/directions/random_L16.npy": {
+   "sha256": "61e5713bcf41464fb236203b3479e2b81e0a66248642cf6258cf8cd2869636a7",
+   "shape": [
+    10,
+    2560
+   ],
+   "what": "10 unit Gaussian directions, seed 0, layer 16"
+  },
+  "data/steer/EXP-008/directions/refusal_unit_L21.npy": {
+   "sha256": "ad93c921ce2a850e8627a7fb223ef2b3a535fe31a1ae52e2a4f2d2ffca1d7039",
+   "shape": [
+    2560
+   ],
+   "what": "refusal unit direction, layer 21"
+  },
+  "data/steer/EXP-008/directions/random_L21.npy": {
+   "sha256": "ac5f6809502103e7f58db07c71b1f6d22ac507562559ad18bc8d169d84f969c0",
+   "shape": [
+    10,
+    2560
+   ],
+   "what": "10 unit Gaussian directions, seed 0, layer 21"
+  },
+  "data/steer/EXP-008/directions/refusal_unit_L28.npy": {
+   "sha256": "33962074abf8afb06707203c23f0c67a1835eabb2439cada548cf9c8c3d89f49",
+   "shape": [
+    2560
+   ],
+   "what": "refusal unit direction, layer 28"
+  },
+  "data/steer/EXP-008/directions/random_L28.npy": {
+   "sha256": "76a42a07d38ce22df6679e26a2c802fc4c4fb85a95fb011358cb78646ae04bb6",
+   "shape": [
+    10,
+    2560
+   ],
+   "what": "10 unit Gaussian directions, seed 0, layer 28"
   }
  }
 }
