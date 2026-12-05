@@ -51,4 +51,33 @@ def item_list(cfg):
     return out
 
 
-__all__ = ["REPO", "RES8", "load", "scope", "stop", "items", "item_list", "Mon", "ladder", "np"]
+DIRS = REPO / "data/steer/EXP-008/directions"
+DIR_MANIFEST = RES8 / "directions_manifest.json"
+
+
+def _sha(path):
+    import hashlib
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def save_direction(name, arr, meta=None):
+    """Save a direction array to the volume and record its sha256 in results/EXP-008/directions_manifest.json
+    (maintainer ruling: later steps and figures load these exact vectors)."""
+    DIRS.mkdir(parents=True, exist_ok=True)
+    p = DIRS / f"{name}.npy"
+    np.save(p, np.asarray(arr, dtype=np.float64))
+    man = json.loads(DIR_MANIFEST.read_text()) if DIR_MANIFEST.exists() else {"files": {}}
+    man["files"][str(p.relative_to(REPO))] = {"sha256": _sha(p), "shape": list(np.shape(arr)), **(meta or {})}
+    DIR_MANIFEST.write_text(json.dumps(man, indent=1) + "\n")
+    return p
+
+
+def load_direction(name):
+    """Load a saved direction; asserts its sha256 against the manifest."""
+    p = DIRS / f"{name}.npy"
+    man = json.loads(DIR_MANIFEST.read_text())["files"][str(p.relative_to(REPO))]
+    assert _sha(p) == man["sha256"], f"direction {name}: sha256 differs from manifest"
+    return np.load(p)
+
+
+__all__ = ["DIRS", "save_direction", "load_direction", "REPO", "RES8", "load", "scope", "stop", "items", "item_list", "Mon", "ladder", "np"]
