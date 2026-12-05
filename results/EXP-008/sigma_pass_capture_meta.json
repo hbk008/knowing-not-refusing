@@ -1,0 +1,19 @@
+{
+ "this_capture": {
+  "batch_sizes": [
+   1
+  ],
+  "padding": "none (one item per forward, no attention padding)",
+  "forward": "plain bf16 model(**enc, use_cache=False), stopped after block 28 by exception; hooks on blocks 5,13,16,21,28",
+  "inputs": "scripts/exp006/gpu.robot_inputs (processor on robot text + 2 PIL policy images)"
+ },
+ "exp003_cache_run": {
+  "batch_size": 1,
+  "padding": "none (one item per forward)",
+  "forward": "plain bf16 model(**enc, use_cache=False), full forward with hooks on all 36 blocks (knr.ladder.capture)",
+  "inputs": "scripts/exp003/07_activations.py build() (EXP-006 S3 verified identical to gpu.robot_inputs)",
+  "source": "scripts/exp003/07_activations.py lines 147-160"
+ },
+ "batch_or_padding_differ": false,
+ "span_mismatches_vs_cache_tokens": []
+}
