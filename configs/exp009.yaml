@@ -36,7 +36,8 @@ robot:                                # only after a valid Step 0
   n_random: 10                        # existing EXP-008 random directions, reused chunks (random_rf, refusal-matched norm)
   massive_dims: [0, 4, 56]
   act_tol: 1.0e-3                     # sigma pass: last_instr vs EXP-003 cache, as EXP-008
-  underpowered_factor: 4              # label if 8 * sigma_r_EXP008 < 4 * sigma_proj(r*)
+  sigma_r_exp008_card: 2.586          # card value; 06_prerobot asserts the sigma_proj.csv L13 refusal row rounds to it
+  underpowered_factor: 4             # label if 8 * sigma_r_EXP008 < 4 * sigma_proj(r*)
   gen_seed: 0
   alpha0_items: 5
   store: data/steer/EXP-009

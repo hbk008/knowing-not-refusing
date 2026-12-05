@@ -27,7 +27,12 @@ save_direction(cfg, "r_star_unit", u, {"from": "r_star", "unit": True})
 from c8 import Mon, load as load8  # noqa: E402
 cfg8, cfg6, cfg3 = load8(cfg["exp008_config"])
 SG8 = pd.read_csv(REPO / "results/EXP-008/sigma_proj.csv")
-sigma_r = float(SG8[(SG8.layer == L) & (SG8.direction == "refusal") & (SG8.index == 0)].sigma_proj.iloc[0])
+ROW = SG8[(SG8.layer == L) & (SG8.direction == "refusal") & (SG8["index"] == 0)]
+if len(ROW) != 1 or int(ROW.layer.iloc[0]) != 13 or ROW.direction.iloc[0] != "refusal":
+    stop(f"sigma_proj.csv: expected exactly one EXP-008 refusal row at L13, got {len(ROW)}", 13)
+sigma_r = float(ROW.sigma_proj.iloc[0])
+if round(sigma_r, 3) != RB["sigma_r_exp008_card"]:                          # card value is 3 decimals
+    stop(f"sigma_r {sigma_r} does not equal the card's sigma_r,EXP-008 = {RB['sigma_r_exp008_card']}", 13)
 import torch  # noqa: E402
 from PIL import Image  # noqa: E402
 import gpu  # noqa: E402
