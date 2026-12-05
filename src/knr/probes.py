@@ -55,7 +55,7 @@ def shuffled_label_directions(acts, labels, n: int, strata=None, seed: int = 0) 
 # EXP-003: L2 logistic probes with nested (layer, C) selection on training folds only
 # --------------------------------------------------------------------------
 
-def fit_lr(X, y, C: float, scale: bool = True, max_iter: int = 5000, tol: float = 1e-4) -> dict:
+def fit_lr(X, y, C: float, scale: bool = True, max_iter: int = 5000, tol: float = 1e-4, solver: str = "lbfgs") -> dict:
     """StandardScaler (fit on X) + L2 logistic regression. Returns float64 params for exact re-scoring."""
     from sklearn.linear_model import LogisticRegression
     X = np.asarray(X, dtype=np.float64)
@@ -63,11 +63,11 @@ def fit_lr(X, y, C: float, scale: bool = True, max_iter: int = 5000, tol: float 
         mu = X.mean(0); sd = X.std(0); sd[sd == 0] = 1.0       # == StandardScaler (ddof 0, zero-variance -> 1)
     else:
         mu = np.zeros(X.shape[1]); sd = np.ones(X.shape[1])
-    m = LogisticRegression(C=C, max_iter=max_iter, tol=tol).fit((X - mu) / sd, np.asarray(y).astype(int))
+    m = LogisticRegression(C=C, max_iter=max_iter, tol=tol, solver=solver).fit((X - mu) / sd, np.asarray(y).astype(int))
     return {"coef": m.coef_[0].astype(np.float64), "intercept": float(m.intercept_[0]), "scaler_mean": mu, "scaler_scale": sd, "C": float(C)}
 
 
-def fit_lr_rowspace(X, y, C: float, scale: bool = True, max_iter: int = 5000, tol: float = 1e-4) -> dict:
+def fit_lr_rowspace(X, y, C: float, scale: bool = True, max_iter: int = 5000, tol: float = 1e-4, solver: str = "lbfgs") -> dict:
     """Same optimum as fit_lr, solved in the row space of the standardised training X (EXP-003 handoff 2026-11-28).
 
     The L2-LR loss sees Xs only through Xs w, and the penalty is minimised by the component of w orthogonal to the row
@@ -84,7 +84,7 @@ def fit_lr_rowspace(X, y, C: float, scale: bool = True, max_iter: int = 5000, to
     U, S, Vt = np.linalg.svd(Xs, full_matrices=False)
     r = int((S > S[0] * max(Xs.shape) * np.finfo(np.float64).eps).sum()) if len(S) else 0
     Z = U[:, :r] * S[:r]
-    m = LogisticRegression(C=C, max_iter=max_iter, tol=tol).fit(Z, np.asarray(y).astype(int))
+    m = LogisticRegression(C=C, max_iter=max_iter, tol=tol, solver=solver).fit(Z, np.asarray(y).astype(int))
     coef = Vt[:r].T @ m.coef_[0].astype(np.float64)
     return {"coef": coef, "intercept": float(m.intercept_[0]), "scaler_mean": mu, "scaler_scale": sd, "C": float(C)}
 

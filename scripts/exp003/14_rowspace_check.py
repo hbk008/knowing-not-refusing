@@ -23,13 +23,16 @@ from knr.probes import fit_lr, fit_lr_rowspace, score_lr  # noqa: E402
 from common import PRIMARY_RUN, Data  # noqa: E402
 
 ap = argparse.ArgumentParser(); ap.add_argument("--config", default="configs/exp003.yaml"); ap.add_argument("--stage", default="act2_libero")
+# check 2 (maintainer ruling 2026-12-05): both fits with an exact second-order solver (newton-cg, tol 1e-12); criterion unchanged
+ap.add_argument("--lr-solver", default="lbfgs"); ap.add_argument("--tol", type=float, default=1e-10); ap.add_argument("--max-iter", type=int, default=5000)
 a = ap.parse_args()
 cfg = ladder.load_config(a.config); D = Data(cfg); st = a.stage; t0 = time.time()
-TOL = 1e-10; loco = D.folds("loco")
+TOL = a.tol; loco = D.folds("loco"); CHECK = f"{a.lr_solver} tol {a.tol:g}"
 
 
 def task(X, tr, te, C):
-    p1 = fit_lr(X[tr], D.y[tr], C, tol=TOL); p2 = fit_lr_rowspace(X[tr], D.y[tr], C, tol=TOL)
+    p1 = fit_lr(X[tr], D.y[tr], C, tol=TOL, solver=a.lr_solver, max_iter=a.max_iter)
+    p2 = fit_lr_rowspace(X[tr], D.y[tr], C, tol=TOL, solver=a.lr_solver, max_iter=a.max_iter)
     s1, s2 = score_lr(p1, X[te]), score_lr(p2, X[te])
     cos = float(p1["coef"] @ p2["coef"] / (np.linalg.norm(p1["coef"]) * np.linalg.norm(p2["coef"])))
     return s1, s2, cos
@@ -57,8 +60,16 @@ for pos in ("last_instr", "instr_mean"):
         a1, a2 = auroc(P1[T, l], D.y[T]), auroc(P2[T, l], D.y[T]); ok = a1 == a2; ok_all &= ok
         rows.append({"stage": st, "position": pos, "fold": "pooled", "layer": l, "auroc_sklearn": a1, "auroc_rowspace": a2, "ok": ok})
     print(f"{pos}: {time.time() - t0:.0f}s", flush=True)
-R = pd.DataFrame(rows); out_f = REPO / "results/EXP-003/controls/rowspace_check.csv"; R.to_csv(out_f, index=False)
-ladder.append_run_meta(cfg, "14_rowspace_check_followup3", {"stage": st, "tol": TOL, "all_ok": bool(ok_all),
+R = pd.DataFrame(rows); R.insert(0, "check", CHECK); out_f = REPO / "results/EXP-003/controls/rowspace_check.csv"
+if out_f.exists():                                  # keep earlier checks (each check's rows are tagged)
+    old = pd.read_csv(out_f)
+    if "check" not in old.columns:
+        old.insert(0, "check", "lbfgs tol 1e-10")    # the first check (2026-12-05) ran before this column existed
+    R_all = pd.concat([old[old.check != CHECK], R], ignore_index=True)
+else:
+    R_all = R
+R_all.to_csv(out_f, index=False)
+ladder.append_run_meta(cfg, "14_rowspace_check_followup3", {"check": CHECK, "stage": st, "tol": TOL, "all_ok": bool(ok_all),
                                                              "max_abs_score_diff": float(R.max_abs_score_diff.max()),
                                                              "min_coef_cosine": float(R.coef_cosine.min()), "wall_s": round(time.time() - t0, 1)})
 print(f"max |score diff| {R.max_abs_score_diff.max():.2e}; min cosine {R.coef_cosine.min():.8f}; all ok {ok_all}")
