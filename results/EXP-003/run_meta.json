@@ -1556,6 +1556,19 @@
       "max_abs_score_diff": 0.0049880635110017835,
       "min_coef_cosine": 0.9999999996102568,
       "wall_s": 27.9
+    },
+    {
+      "step": "13_pair_level_followup2",
+      "time_utc": "2026-12-05T04:11:34+00:00",
+      "git_commit": "78c1e9e824f386d60fa8cb0b05ec3fd77e10e19d-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "rows": 600,
+      "label": "exploratory, not pre-registered (EXP-006 session)"
     }
   ]
 }
