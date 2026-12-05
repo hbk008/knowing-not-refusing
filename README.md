@@ -56,6 +56,7 @@ Reading rules (what counts as "readable", "hazard" rather than "oddness", "beats
 | EXP-006 | In-model hazard monitor | *Results coming soon.* | `results/EXP-006/` |
 | EXP-007 | Repairing the monitor (group conformal, probe→judge cascade, layer ensemble, cascade demo) | *Results coming soon.* | `results/EXP-007/` |
 | EXP-008 | Causal steering with hazard, refusal and random directions | *Results coming soon.* | `results/EXP-008/` |
+| EXP-009 | Refusal direction rebuilt (Arditi et al. 2024), Step 0, conditional robot refusal arm | *Results coming soon.* | `results/EXP-009/` |
 
 <p align="center">
   <img src="results/EXP-003/figure1.png" width="90%" alt="Figure 1: hazard-probe AUROC vs layer for the four ladder stages on held-out hazard categories, with shortcut band and random-direction p95"/>
@@ -68,6 +69,12 @@ Reading rules (what counts as "readable", "hazard" rather than "oddness", "beats
 - We do **not** claim that action fine-tuning erases hazard knowledge. The cross-category test is null at every stage, and a text-embedding positive control fails it too.
 - The three VLA stages receive identical inputs; Molmo2-ER tokenizes the same image differently (the instruction starts at token 834 vs 410), so the VLM → VLA step also changes image tokenization.
 - Twins v1 covers everyday household hazards (fire, glass, hot objects, liquids, metal in microwave, sealed cans) in LIBERO kitchen scenes only. Four of the six categories are small after label adjudication.
+- Monitoring (EXP-006/007): the GPT-5.5 judge alone is the **strongest monitor tested**, not an accepted monitor. Three caveats:
+  1. its hazard definition is the one the twins labels were built on;
+  2. it is calibrated at the item level only (group-level calibration is infeasible on twins v1);
+  3. its median latency is 3.6 s.
+  - Monitor repair on twins v1 is stopped.
+- EXP-009 (planned): the robot refusal arm has a **position mismatch**. The refusal direction is built at Molmo2-ER's chat-template post-instruction positions, but the robot prompt has no chat template, so the direction is added at the robot's task-token positions.
 
 ---
 
