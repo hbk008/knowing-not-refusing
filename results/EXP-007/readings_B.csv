@@ -1,0 +1,9 @@
+part,screen,rule,value,detail
+B,probe_act2_libero,"cascade keeps judge accuracy (delta TPR cascade - judge, lower CI >= -0.10)",False,"-0.084 [-0.208, -0.007]"
+B,probe_act2_libero,cascade saves time (escalation-rate upper CI <= 0.50),False,"0.766 [0.614, 0.877]"
+B,probe_act2_libero,useful cascade (both),False,
+B,probe_act2_libero,kill: screen not better than random (delta TPR vs random-screen CI includes 0),False,"+0.116 [+0.005, +0.226]"
+B,bge,"cascade keeps judge accuracy (delta TPR cascade - judge, lower CI >= -0.10)",False,"-0.078 [-0.195, -0.006]"
+B,bge,cascade saves time (escalation-rate upper CI <= 0.50),False,"0.753 [0.600, 0.872]"
+B,bge,useful cascade (both),False,
+B,bge,kill: screen not better than random (delta TPR vs random-screen CI includes 0),False,"+0.151 [+0.038, +0.274]"
