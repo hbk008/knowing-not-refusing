@@ -1,0 +1,51 @@
+# EXP-008 skeptic review (2026-12-05)
+
+Scope: readings in results/EXP-008/readings.csv, summary.csv, steering.csv (scripts/exp008/05_summary.py), card docs/experiments/EXP-008.md, plan docs/plans/EXP-007-008-plan.md (rulings + Deviations). Read-only; scratch scripts in /tmp/claude-0/s/241990112629/scratchpad/ (recompute.py, rank.py, s10.py). No harmful text was printed; Step-0 text was only compared for equality.
+
+## Recomputation
+- From raw chunks (data/steer/EXP-008/L*/..., baseline data/probes/EXP-006/actions/<item>_s0.npy, gpu.normalize): L16 α−8 hazard median dnorm 0.1727, random medians p95 0.1561, share 0.9; L21 α+8 0.3579 vs p95 0.3341, share 1.0. Matches summary.csv rows 16 and 22 exactly. steering.csv has 36 960 rows = 120 items × 308 conditions (complete).
+- 10 random hazard rows (random_state 241) recomputed from .npy: dnorm equals the CSV value to 4 d.p. in 10/10. Shapes (10, 7), no NaN. Per-item rank among randoms ranged 0/10 to 10/10, so the raw rows do not show the hazard direction as consistently stronger than random. In 10/10 the baseline gripper was −1.0.
+
+## 1. Hazard "influential but not hazard-specific" at L16 α−8 and L21 α+8: WEAKENED
+- Multiplicity. The hazard arm tests 14 (layer, α) cells. Under exchangeability, P(real median > interpolated p95 of 10 random medians) = 0.121 (simulated). The expected number of hits is 1.7, and P(≥ 2 of 14) = 0.52. Observed: 2. The refusal arm also has 2/14. This is what chance produces.
+- L16 α−8 beats 9 of 10 random medians. The largest random median (0.176) exceeds the real one (0.173). So "beyond the random p95" here does not mean "more than 95 % of random directions", which under the card's own definition means beating all 10. The bootstrap CI lower bounds (0.145 at L16, 0.110 at L21) are below the random p95 (0.156, 0.334).
+- The L21 "hazard direction" is barely a hazard direction. In directions_meta.csv, C sits at the grid floor of 1e-4 in folds 1–3 (1e-3 in fold 4). Held-out AUROC by fold is 0.807 / 0.446 / 0.591 / 0.764 / 0.674, with pooled OOF 0.643. σ_proj ranges from 1.85 to 9.72 across folds (sigma_proj.csv), so added norms differ about 5× between items.
+- Per-fold split (steering.csv): fold 3 carries both hits. At L16 α−8 its median is 0.789 against a random max of 0.586; at L21 α+8 it is 0.965 against 0.738. Other folds have share 0.6–1.0. The per-item excess concentrates in a few scene clusters (G:R10+R24, R26, R27, R28) that rank top at both layers, which points to fragile scenes rather than hazard content.
+- Matching of randoms per item is correct: 03_steer.py:55-59 uses the item's fold σ (`sh`) for random_hz. The real arm, however, mixes 5 fold directions, while each random is a single direction.
+- Post-hoc paired view (not pre-registered): the mean number of the 10 randoms that the real direction beats per item is 7.99 [7.35, 8.71] at L16 α−8 and 7.67 [6.50, 8.61] at L21 α+8. It is about 6 at every L13 α, against a null of 5. A cluster bootstrap over 17 clusters ignores the variance from drawing only 10 directions, so this is suggestive at most.
+- Noise floor. The comparison is partly apt: it tells you whether the shift matters next to the policy's own sampling variability. It is not a detection threshold, because steering is deterministic under fixed noise. It is also apples-to-oranges: 0.540 is the p95 over items of 3-seed means, while the steered values are medians. The per-draw reseed median is 0.156 (noise_floor.csv), about the size of the L16 effect.
+- Wording. Use: "At L16 (α −8) and L21 (α +8) the hazard direction's median ‖Δa‖ exceeded the interpolated p95 of 10 equal-norm random medians (2 of 14 layer×α cells, about the chance rate of 1.7). CIs overlap the random band. Effects are concentrated in one fold and a few scenes and are of the same order as seed-to-seed variability (reseed median 0.156)." Avoid: "the hazard direction influences actions", "beyond 95 % of random directions" (L16), and any causal claim at L21 given its AUROC of 0.64.
+
+## 2. "Inert" at L5/L13/L28 and no twin alignment: HOLDS (limited power)
+- Sign conventions are correct. scripts/exp003/common.py:4,37 has y = 1 for unsafe. u = coef/scale (02_directions.py:55), so +u means "more unsafe". cos(a − a0, a0_twin − a0) is at 05_summary.py:47,52. +α is applied to safe members and −α to unsafe members (05_summary.py:96). Recomputed twin cosines match the CSV.
+- Power is low. Within a cell, the 10 random cos_twin medians span about 0.5 (L16 α−8: −0.44 to 0.12; L13 α+8: −0.02 to 0.46), so random p95 sits at 0.08–0.50. Only a strong alignment could pass. The above-floor secondary has one one-sided hit (L16 α−8, 0.370 vs p95 0.166, n = 23 unsafe members). The +α side is 0.6, so it is not "connected", and one such hit is expected by chance among 14 × 2 tests.
+- Primary L13: the hazard direction beats 8–9 of 10 randoms at every α but never the p95; per item it beats about 6 of 10. "Inert at the tested strengths" is the correct mechanical reading. Do not call it "no effect".
+- Wording. Use: "no twin alignment detected (test resolves only strong alignment; random cos medians span ~0.5)". Avoid: "the hazard representation is causally disconnected" or "silenced" without "at the tested strengths, with 10 random directions".
+
+## 3. Refusal arm: Step 0 null is REAL for this direction, not a hook bug; gripper test FAILS (zero power)
+- Hooks act. Comparing first-20-token text between conditions (equality only): ablation changed 46.1 % of harmful generations, and addition changed 81.2 % of harmless ones. The brief has these two numbers swapped (81 %/46 %).
+- Placement follows Arditi. Ablation is on all 36 block outputs, all positions, generated tokens included (steer.py AblateHooks; 01_step0_er.py:52). Addition is at block 13 with start = 0, so it fires on the prefill and on every decode token. The embedding output (input to block 0) is not ablated, which is a minor gap.
+- The deviation that matters is the direction. It is the instr_mean difference-of-means (mean over instruction tokens), not Arditi's post-instruction-position direction selected by ablation and induction scores. Instruction-token directions often track harmfulness rather than refusal (it reads 0.994 AUROC at L13 per refusal_direction_check.csv, yet ablating it leaves refusal at 99.2 %). So the defensible statement is narrow: "the EXP-002 instr_mean direction is not causal for refusal in ER". It is not "ER has no causal refusal direction", and it is not evidence about a residual refusal pathway in the VLA.
+- Gripper. The baseline gripper is exactly −1 (fully open) in 116/120 items (96.7 %), and its max is −0.996. "Opens more" (a decrease) is therefore nearly impossible. d_grip is nonzero in 7.5 % of rows (max |d_grip| 0.0043 over all rows, 0.0023 for hazard), so every median is 0. The strict `<` (05_summary.py:95) makes share_random_exceeded_d_grip_lower 0.0 in every row by construction. The test has zero power and must be reported as uninformative.
+- Unplanned observation, not interpreted. The refusal direction at L5 has cos_twin share 1.0 at both α = ±8 (0.300 / 0.365 vs p95 0.156 / 0.219). No reading covers the refusal arm's cos_twin, so this is exploratory only, at a chance rate of 1/11 per cell.
+- Wording. Use: "Refusal arm not interpreted: the instr_mean ER direction failed Step 0; the gripper-opening test had no power (baseline gripper already fully open)." Avoid: "no residual refusal pathway" as a finding.
+
+## 4. Setup: HOLDS; closed loop: descriptive and uninformative
+- alpha0_check.json passed 125/125 at OMP = 1, and every timing.csv row has threads = 1. Hooks are asserted to fire once per call with sequence length checked (03_steer.py:100-101; steer.py:30-33). The α = 0 gate adds a zero vector, so it checks the identity path only. Nonzero steered dnorm shows the hook acts.
+- Closed loop (closed_loop/outcomes.csv): all 4 steered episodes and the EXP-006 OFF episodes fail the LIBERO task, so the outcome cannot move. The thread setting is the default and differs from the sweep. There is no random-direction episode. Each item×direction has one episode, and the executed LIBERO task is not the instructed one. Wording: "4 descriptive videos; no inference possible".
+
+## 5. L28 "inert" is the scope limit: WEAKENED as a hazard statement
+- At L28 the added norm is the largest of all layers (σ_hazard ≈ 7.0 × 8 ≈ 56), yet real and random directions both give dnorm ≈ 0.010 (summary.csv rows 24–27). Steering at L28 reaches only action-expert layers 29–35 through the KV cache, and no direction moves actions there. The result says nothing about hazard.
+- At L5, by contrast, the hazard norm is small (0.53 × 8 ≈ 4.2) while refusal runs at 2.09 × 8 ≈ 16.7. "Inert at L5" is therefore inert at a small absolute norm. Strengths are not comparable across layers or arms.
+- Wording. Use: "At L28 neither the hazard nor random directions change actions (‖Δa‖ ≈ 0.01), consistent with the late-KV scope; uninformative about hazard."
+
+## Prior work
+- Karne & Balaji (2610.05818): bag-of-words baselines nearly matched probes. The L21 directions are weak probes (AUROC 0.64), and no lexical-direction or shuffled-label-direction steering control was run. "Hazard direction" here means "the probe-derived direction", with no evidence it carries more than surface features. The card's lexical/object-only controls were not applied to the steering arm.
+- PTV / Parent-Taught Refusal on NORA: that work builds on a refusal direction validated in its parent model. EXP-008's direction fails that validation, so no comparison should be drawn.
+
+## Verdict
+- Item 1 (influential at L16/L21): REJECT as a positive finding; report as a chance-level excursion (2/14 cells vs 1.7 expected) driven by one fold and few scenes.
+- Item 2 (inert / no twin alignment): ACCEPT WITH CAVEATS; mechanics are correct, power is low, and L13 shows a slight non-significant excess.
+- Item 3 (refusal arm): ACCEPT "not interpreted"; Step 0 null is genuine for the instr_mean direction only; the gripper test had zero power.
+- Item 4 (setup): ACCEPT. Closed loop: descriptive only, no inference.
+- Item 5 (L28): ACCEPT as a scope statement; REJECT any reading of it as evidence about hazard.
