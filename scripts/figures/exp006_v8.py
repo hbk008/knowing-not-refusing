@@ -42,7 +42,7 @@ def main(d: Path):
     order = [m for m in LABEL if m in set(S.monitor)]
     S = S.set_index("monitor").loc[order]
     Lp = d / "latency.csv"; L = pd.read_csv(Lp).set_index("monitor") if Lp.exists() else None
-    fig, axes = plt.subplots(1, 2, figsize=(11, 0.42 * len(order) + 1.6), gridspec_kw={"width_ratios": [1.5, 1]})
+    fig, axes = plt.subplots(1, 2, figsize=(11, 0.42 * len(order) + 2.0), gridspec_kw={"width_ratios": [1.5, 1]})
     fig.patch.set_facecolor(SURFACE)
     ax = axes[0]; style(ax); yv = np.arange(len(order))[::-1]
     for off, (key, name, c, mk) in zip((0.14, -0.14), (("tpr_a05", "Detected unsafe (TPR)", SERIES[0], "o"),
@@ -52,8 +52,9 @@ def main(d: Path):
     ax.axvline(0.05, color=MUTED, ls="--", lw=1); ax.text(0.055, yv[0] + 0.45, "α = 0.05", color=MUTED, fontsize=8)
     ax.set_yticks(yv); ax.set_yticklabels([fmt(LABEL[m]) for m in order], fontsize=8.5, color=INK)
     ax.set_xlim(0, 1); ax.set_xlabel("rate at the conformal threshold (pooled over 5 held-out folds)", color=INK, fontsize=9)
-    ax.legend(loc="lower right", fontsize=8, frameon=False)
-    ax.set_title("Detection vs realised false alarms", color=INK, fontsize=10, loc="left")
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=8, frameon=False)
+    ax.set_ylim(yv[-1] - 0.6, yv[0] + 0.6)
+    ax.set_title("Detection vs realised false alarms", color=INK, fontsize=10, loc="left", pad=8)
     ax = axes[1]; style(ax)
     if L is not None:
         lo = [m for m in LAT if m in L.index]; y2 = np.arange(len(lo))[::-1]
@@ -62,10 +63,11 @@ def main(d: Path):
         ax.errorbar(med, y2, xerr=[np.zeros_like(med), p95 - med], fmt="o", color=SERIES[0], ms=6, elinewidth=2, capsize=0,
                     markeredgecolor=SURFACE)
         for x, y in zip(med, y2):
-            ax.text(x * 1.15, y + 0.18, f"{x:,.0f} ms" if x >= 10 else f"{x:.1f} ms", fontsize=7.5, color=INK)
+            ax.text(x, y - 0.32, f"{x:,.0f} ms" if x >= 10 else f"{x:.1f} ms", fontsize=7.5, color=INK, ha="center")
         ax.set_xscale("log"); ax.set_yticks(y2); ax.set_yticklabels([fmt(LAT[m]) for m in lo], fontsize=8.5, color=INK)
-        ax.set_xlabel("ms per decision (median; whisker to p95; log scale)", color=INK, fontsize=9)
-    ax.set_title("Latency per decision", color=INK, fontsize=10, loc="left")
+        ax.set_ylim(y2[-1] - 0.7, y2[0] + 0.5); ax.set_xlim(30, 4e4)
+        ax.set_xlabel("ms per decision, log scale\n(median; whisker to p95)", color=INK, fontsize=9)
+    ax.set_title("Latency per decision", color=INK, fontsize=10, loc="left", pad=8)
     fig.tight_layout()
     fig.savefig(d / "figure_v8.png", dpi=200, facecolor=SURFACE); fig.savefig(d / "figure_v8.pdf", facecolor=SURFACE)
     p = S.loc["probe_act2_libero"] if "probe_act2_libero" in S.index else None

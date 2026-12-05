@@ -1539,6 +1539,23 @@
         "transformers": "4.57.6"
       },
       "n_checks": 14
+    },
+    {
+      "step": "14_rowspace_check_followup3",
+      "time_utc": "2026-12-05T03:53:22+00:00",
+      "git_commit": "3f3e2f1892ed4d18ed329c2f184625a67c5c4627-dirty",
+      "config_path": "configs/exp003.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "stage": "act2_libero",
+      "tol": 1e-10,
+      "all_ok": false,
+      "max_abs_score_diff": 0.0049880635110017835,
+      "min_coef_cosine": 0.9999999996102568,
+      "wall_s": 27.9
     }
   ]
 }

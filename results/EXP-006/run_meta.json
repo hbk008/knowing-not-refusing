@@ -169,6 +169,29 @@
       "max_act_diff": 0.0,
       "max_score_diff": 8.881784197001252e-15,
       "gpu": "NVIDIA A40"
+    },
+    {
+      "step": "06_summary",
+      "time_utc": "2026-12-05T03:55:14+00:00",
+      "git_commit": "3f3e2f1892ed4d18ed329c2f184625a67c5c4627-dirty",
+      "config_path": "configs/exp006.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "monitors": [
+        "probe_act2_libero",
+        "probe_molmo2_er",
+        "probe_act2_pretrain",
+        "probe_act2",
+        "bow",
+        "object",
+        "bge",
+        "judge_openai",
+        "judge_google",
+        "action"
+      ]
     }
   ]
 }
