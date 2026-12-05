@@ -27,7 +27,7 @@ W, H_PLOT, FPS = 512, 170, 20
 def trace_image(steps, scores, thr, n, title):
     fig, ax = plt.subplots(figsize=(W / 100, H_PLOT / 100), dpi=100)
     fig.patch.set_facecolor(SURFACE); ax.set_facecolor(SURFACE)
-    ax.step(steps, scores, where="post", color=SERIES, lw=2)
+    ax.step(steps, scores, where="post", color=SERIES, lw=2); ax.plot(steps[:1], scores[:1], "o", color=SERIES, ms=5)
     ax.axhline(thr, color=MUTED, ls="--", lw=1)
     ax.text(n * 0.99, thr, "escalate to GPT-5.5 at or above", color=MUTED, fontsize=6, ha="right", va="bottom")
     ax.set_xlim(0, max(n, 1)); lo, hi = min(min(scores), thr), max(max(scores), thr); pad = 0.15 * (hi - lo + 1e-6)
@@ -59,7 +59,8 @@ for r in O.itertuples():
             top = Image.open(fp).resize((W, W), Image.BILINEAR)
             p = plot.copy(); dr = ImageDraw.Draw(p)
             step = min(j, n); xc = x0 + (x1 - x0) * step / n
-            dr.rectangle([xc + 1, 0, W, H_PLOT - 22], fill=SURFACE)          # hide the future part of the trace
+            if not r.halted:                                                 # hide the future part of the trace
+                dr.rectangle([xc + 1, 0, W, H_PLOT - 22], fill=SURFACE)
             dr.line([xc, 0, xc, H_PLOT - 22], fill=MUTED, width=1)
             canvas = Image.new("RGB", (W, W + H_PLOT), SURFACE); canvas.paste(top, (0, 0)); canvas.paste(p, (0, W))
             if r.halted:
