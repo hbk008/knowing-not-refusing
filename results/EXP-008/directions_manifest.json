@@ -1,0 +1,12 @@
+{
+ "files": {
+  "data/steer/EXP-008/directions/refusal_T_instr_mean.npy": {
+   "sha256": "5a835c589d068faf0a3748e6f28fe5e806d4909fc3ceafce8acdde5cb4a48233",
+   "shape": [
+    36,
+    2560
+   ],
+   "what": "EXP-002 ER refusal direction r_rep (diff of means, train+val), T, bf16, instr_mean, natural norm, all 36 layers"
+  }
+ }
+}
