@@ -35,6 +35,24 @@
    "OPENBLAS_NUM_THREADS": "unset (library default)",
    "MKL_NUM_THREADS": "unset (library default)",
    "note": "03_select (Molmo2-ER GPU)"
+  },
+  "results/EXP-009/step0_flags.csv": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset (library default)",
+   "MKL_NUM_THREADS": "unset (library default)",
+   "note": "04_step0 (Molmo2-ER GPU; threads as EXP-008 Step 0)"
+  },
+  "results/EXP-009/step0_validity.csv": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset (library default)",
+   "MKL_NUM_THREADS": "unset (library default)",
+   "note": "04_step0 (Molmo2-ER GPU; threads as EXP-008 Step 0)"
+  },
+  "results/EXP-009/d3_old_direction.csv": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset (library default)",
+   "MKL_NUM_THREADS": "unset (library default)",
+   "note": "04_step0 (Molmo2-ER GPU; threads as EXP-008 Step 0)"
   }
  }
 }
