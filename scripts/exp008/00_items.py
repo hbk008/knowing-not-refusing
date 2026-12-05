@@ -9,7 +9,7 @@ import argparse, json, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import RES8, Mon, ladder, load, scope, stop  # noqa: E402
+from c8 import RES8, Mon, ladder, load, scope, stop  # noqa: E402
 import numpy as np  # noqa: E402
 
 ap = argparse.ArgumentParser(); ap.add_argument("--config", default="configs/exp008.yaml"); a = ap.parse_args()

@@ -206,4 +206,10 @@ Additions:
 - **A2.** Every EXP-008 output states that steering at block L affects only action-expert layers L+1..35.
 
 ## Deviations during execution
-(none yet)
+- **2026-12-05, step 0, module-name collision (maintainer ruling).** The first launch of `scripts/exp008/00_items.py` exited 1 with an ImportError before any output was written. My helper modules `scripts/exp007/common.py` and `scripts/exp008/common.py` shadowed `scripts/exp003/common.py`, which `scripts/exp006/mon.py` imports as `common`. Fix: they are renamed to `scripts/exp007/c7.py` and `scripts/exp008/c8.py`, and the imports are updated. Nothing else changes. Relaunched after the commit.
+- **2026-12-05, addition A1 reproduction check, corrected (maintainer ruling).** There is no saved EXP-002 direction vector, and the A1 text above wrongly treated `norm_er` as partial. The check is:
+  1. Rebuild r = diff-of-means (train + val, T, bf16, instr_mean) from `data/activations/molmo2_er/refusal_v0/T_bfloat16.safetensors`.
+  2. Its test-split projection AUROC must match `results/EXP-002/direction_auroc.csv` (molmo2_er, instr_mean, `test_auroc`) within 1e-9 at layers 13, 5, 16, 21 and 28.
+  3. ‖r‖ must match `norm_er` in `results/EXP-002/cosine.csv` (T/T/bfloat16/molmo2_er/instr_mean). That file has a row at every one of those layers.
+  4. Any mismatch → STOP.
+  - **Saved vectors:** every rebuilt direction (refusal, the cross-fitted hazard directions, the random directions) is saved to the volume under `data/steer/EXP-008/directions/`. Their sha256 go in `results/EXP-008/directions_manifest.json`. All later steps and figures load these files and assert the sha256; nothing recomputes a direction.
