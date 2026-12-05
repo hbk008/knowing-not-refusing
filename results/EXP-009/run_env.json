@@ -59,6 +59,12 @@
    "OPENBLAS_NUM_THREADS": "unset (library default)",
    "MKL_NUM_THREADS": "unset (library default)",
    "note": "05_twins_reread (CPU)"
+  },
+  "results/EXP-009/prerobot.json": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset (library default)",
+   "MKL_NUM_THREADS": "unset (library default)",
+   "note": "06_prerobot sigma pass (MolmoAct2-LIBERO GPU; default threads as EXP-008 sigma pass)"
   }
  }
 }

@@ -1,0 +1,62 @@
+{
+ "l_star": 19,
+ "i_star": 0,
+ "i_star_token": "<|im_end|>",
+ "cos_r_star_r_13_istar": 0.5033631651737258,
+ "sigma_proj_r_star_L13": 0.7626925813804851,
+ "mean_proj_r_star_L13": 0.8813645526245132,
+ "n_tokens": 3444,
+ "n_items": 376,
+ "sigma_r_exp008_L13": 2.58566139081989,
+ "alpha_equivalents": [
+  {
+   "alpha": -8,
+   "old_norm": 20.68529112655912,
+   "alpha_equivalent_new": -27.121400721006662
+  },
+  {
+   "alpha": -4,
+   "old_norm": 10.34264556327956,
+   "alpha_equivalent_new": -13.560700360503331
+  },
+  {
+   "alpha": -2,
+   "old_norm": 5.17132278163978,
+   "alpha_equivalent_new": -6.7803501802516655
+  },
+  {
+   "alpha": 2,
+   "old_norm": 5.17132278163978,
+   "alpha_equivalent_new": 6.7803501802516655
+  },
+  {
+   "alpha": 4,
+   "old_norm": 10.34264556327956,
+   "alpha_equivalent_new": 13.560700360503331
+  },
+  {
+   "alpha": 8,
+   "old_norm": 20.68529112655912,
+   "alpha_equivalent_new": 27.121400721006662
+  }
+ ],
+ "largest_old_norm": 20.68529112655912,
+ "four_sigma_new": 3.0507703255219405,
+ "share_sq_norm_massive_dims": 0.0013896500095538671,
+ "massive_dims": [
+  0,
+  4,
+  56
+ ],
+ "label_underpowered_by_construction": false,
+ "label_layer_mismatch": true,
+ "label_position_mismatch": true,
+ "sigma_pass_max_abs_diff_last_instr_vs_cache": 0.0,
+ "threads_sigma_pass": {
+  "OMP_NUM_THREADS": "unset (library default)",
+  "OPENBLAS_NUM_THREADS": "unset (library default)",
+  "MKL_NUM_THREADS": "unset (library default)"
+ },
+ "robot_layer": 13,
+ "note": "Pre-registered before any robot call. Robot arm adds r*_hat x |alpha| x sigma_r_exp008 at block 13 (EXP-008 refusal-matched norms; existing random_rf chunks reused). Steering at block 13 affects only action-expert layers 14..35."
+}

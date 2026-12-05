@@ -36,6 +36,14 @@
    "pos": 0,
    "pos_token": "<|im_end|>",
    "natural_norm": true
+  },
+  "data/steer/EXP-009/directions/r_star_unit.npy": {
+   "sha256": "d724cd5ca2eac6595639509f43b701fab08f5f17cd85bb9e4760474b00b66605",
+   "shape": [
+    2560
+   ],
+   "from": "r_star",
+   "unit": true
   }
  }
 }

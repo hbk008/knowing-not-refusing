@@ -74,7 +74,9 @@ Reading rules (what counts as "readable", "hazard" rather than "oddness", "beats
   2. it is calibrated at the item level only (group-level calibration is infeasible on twins v1);
   3. its median latency is 3.6 s.
   - Monitor repair on twins v1 is stopped.
-- EXP-009 (planned): the robot refusal arm has a **position mismatch**. The refusal direction is built at Molmo2-ER's chat-template post-instruction positions, but the robot prompt has no chat template, so the direction is added at the robot's task-token positions.
+- EXP-009: the robot refusal arm has a **position mismatch**. The refusal direction is built at Molmo2-ER's chat-template post-instruction positions, but the robot prompt has no chat template, so the direction is added at the robot's task-token positions.
+  - It also has a **layer mismatch**: the direction was selected at ER layer 19 but is added at robot block 13. Its cosine with the layer-13 candidate is 0.503 (`results/EXP-009/prerobot.json`).
+  - The arm is **not** underpowered by construction: the largest old norm, 20.69, is above 4 × σ_proj = 3.05.
 
 ---
 
