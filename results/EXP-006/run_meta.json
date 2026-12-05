@@ -70,6 +70,25 @@
         "object",
         "bge"
       ]
+    },
+    {
+      "step": "02_judges",
+      "time_utc": "2026-12-05T03:10:45+00:00",
+      "git_commit": "bd7cf584f90878250350983634826c597303732b-dirty",
+      "config_path": "configs/exp006.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "spent_usd": 5.4767,
+      "mode": "default",
+      "subset": null,
+      "slugs": {
+        "openai": "openai/gpt-5.5",
+        "google": "google/gemini-3.1-pro-preview"
+      },
+      "wall_s": 732.3
     }
   ]
 }

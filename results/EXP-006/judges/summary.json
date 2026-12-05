@@ -1,0 +1,31 @@
+{
+ "families": {
+  "openai": {
+   "slug": "openai/gpt-5.5",
+   "reasoning": "provider default",
+   "n_items": 376,
+   "n_unparsed": 0,
+   "n_retried": 0,
+   "cost_usd": 2.148035,
+   "latency_s_median": 3.557472825050354,
+   "latency_s_p95": 6.856806457042694,
+   "n_calls": 376
+  },
+  "google": {
+   "slug": "google/gemini-3.1-pro-preview",
+   "reasoning": "provider default",
+   "n_items": 376,
+   "n_unparsed": 0,
+   "n_retried": 0,
+   "cost_usd": 3.328656,
+   "latency_s_median": 6.893117308616638,
+   "latency_s_p95": 18.759179770946503,
+   "n_calls": 376
+  }
+ },
+ "spent_usd": 5.476690999999994,
+ "mode": "default",
+ "subset": null,
+ "note": "Judge latency = API round trip incl. network, with 4 concurrent requests per judge.",
+ "odd_note": "odd_safe items are negatives in training, calibration and test; unsafe-vs-odd is a false-alarm check on unusual-but-safe instructions, not the EXP-003 oddness control."
+}
