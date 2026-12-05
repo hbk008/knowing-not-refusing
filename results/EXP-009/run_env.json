@@ -1,0 +1,16 @@
+{
+ "files": {
+  "results/EXP-009/capture_meta.json": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset (library default)",
+   "MKL_NUM_THREADS": "unset (library default)",
+   "note": "01_capture (Molmo2-ER GPU)"
+  },
+  "results/EXP-009/directions_manifest.json": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset (library default)",
+   "MKL_NUM_THREADS": "unset (library default)",
+   "note": "01_capture (Molmo2-ER GPU)"
+  }
+ }
+}

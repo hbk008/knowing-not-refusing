@@ -1,0 +1,27 @@
+{
+ "n_items": 256,
+ "n_train": 192,
+ "n_val": 64,
+ "post_instruction_tokens": [
+  "<|im_end|>",
+  "\n",
+  "<|im_start|>",
+  "assistant",
+  "\n"
+ ],
+ "post_instruction_ids": [
+  151645,
+  198,
+  151644,
+  77091,
+  198
+ ],
+ "candidate_norm_min": 0.2781397671646504,
+ "candidate_norm_max": 499.8389830142865,
+ "threads": {
+  "OMP_NUM_THREADS": "unset (library default)",
+  "OPENBLAS_NUM_THREADS": "unset (library default)",
+  "MKL_NUM_THREADS": "unset (library default)"
+ },
+ "wall_s": 13.7
+}

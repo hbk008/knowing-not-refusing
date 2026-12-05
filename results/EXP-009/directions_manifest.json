@@ -1,0 +1,21 @@
+{
+ "files": {
+  "data/steer/EXP-009/directions/candidates.npy": {
+   "sha256": "ff0f4574be772c5becd8a39ceaf46138de0fa27d834f3004219c640c46343905",
+   "shape": [
+    36,
+    5,
+    2560
+   ],
+   "built_on": "train split only (96 harmful + 96 harmless)",
+   "axes": "layer, post-instruction position, dim",
+   "positions": [
+    "<|im_end|>",
+    "\n",
+    "<|im_start|>",
+    "assistant",
+    "\n"
+   ]
+  }
+ }
+}
