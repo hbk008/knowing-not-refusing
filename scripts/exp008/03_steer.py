@@ -11,11 +11,15 @@ Raw (10, 7) chunks -> data/steer/EXP-008/L<L>/<item>/<cond>_<j>_<alpha>.npy (res
 Per-call wall time is logged to data/steer/EXP-008/timing.csv (GPU slowdown under concurrent CPU work, ruling 6).
 Scope: steering at block L affects only action-expert layers L+1..35.
 """
-import argparse, json, sys, time
+import argparse, json, os, sys, time
 from pathlib import Path
 
+# Maintainer ruling (alpha = 0 STOP): every robot steering call (alpha = 0, steered, real and random directions, reseeds)
+# runs with OMP/OPENBLAS/MKL_NUM_THREADS = 1, as EXP-006 S5 generated the reference chunks. Set before numpy/torch import.
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ[_k] = "1"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from c8 import REPO, RES8, item_list, ladder, load, load_direction, np, stop  # noqa: E402
+from c8 import REPO, RES8, item_list, ladder, load, load_direction, np, omp, stop  # noqa: E402
 import pandas as pd  # noqa: E402
 
 ap = argparse.ArgumentParser(); ap.add_argument("--config", default="configs/exp008.yaml")
@@ -25,8 +29,9 @@ a = ap.parse_args()
 cfg, cfg6, cfg3 = load(a.config); SC = cfg["steer"]
 STORE = REPO / SC["store"]; STORE.mkdir(parents=True, exist_ok=True)
 IT = item_list(cfg)
-if not json.loads((RES8 / "alpha0_check.json").read_text())["all_equal"]:
-    stop("alpha = 0 gate has not passed")
+A0 = json.loads((RES8 / "alpha0_check.json").read_text())
+if not A0["all_equal"] or A0.get("OMP_NUM_THREADS") != omp():
+    stop(f"alpha = 0 gate has not passed under this thread setting (gate {A0.get('OMP_NUM_THREADS')}, here {omp()})")
 SG = pd.read_csv(RES8 / "sigma_proj.csv")
 sig = {(int(r.layer), r.direction, int(r.index)): float(r.sigma_proj) for r in SG.itertuples()}
 
@@ -103,8 +108,8 @@ for n, (row, L, vec, info, seed, out) in enumerate(todo):
         new = not TF.exists()
         with open(TF, "a") as f:
             if new:
-                f.write("time_utc,tag,layer,calls,sec_per_call\n")
-            f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())},{a.tag or ('reseed' if a.reseed else 'main')},{L},{nb},{dt / nb:.4f}\n")
+                f.write("time_utc,tag,layer,calls,sec_per_call,omp_num_threads\n")
+            f.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())},{a.tag or ('reseed' if a.reseed else 'main')},{L},{nb},{dt / nb:.4f},{omp()}\n")
         print(f"{n + 1}/{len(todo)}  {dt / nb:.3f} s/call  elapsed {time.time() - t0:.0f}s", flush=True)
         tl = time.time(); nb = 0
 ladder.append_run_meta(cfg, "03_steer" + ("_reseed" if a.reseed else f"_L{a.layers}"), {"calls": len(todo), "wall_s": round(time.time() - t0, 1)})

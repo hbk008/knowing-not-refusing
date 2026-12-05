@@ -15,15 +15,23 @@ data/probes/EXP-006/actions/<item>_s0.npy exactly; 5 items also without any hook
 Outputs: data/steer/EXP-008/directions/*.npy (+ results/EXP-008/directions_manifest.json), results/EXP-008/
 {directions_meta.csv, sigma_proj.csv, sigma_pass_check.csv, alpha0_check.json}. Resumable by part.
 """
-import argparse, json, sys, time
+import argparse, json, os, sys, time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from c8 import DIRS, REPO, RES8, Mon, item_list, ladder, load, load_direction, np, save_direction, scope, stop  # noqa: E402
-import pandas as pd  # noqa: E402
-
+# Thread setting (maintainer ruling after the alpha = 0 STOP): part 3 runs with OMP/OPENBLAS/MKL_NUM_THREADS = 1, as
+# EXP-006 S5 generated the reference chunks; part 2 runs at the library default, as the EXP-003 cache was built. The
+# setting must be fixed before numpy/torch import, so part 3 cannot share a process with part 2.
 ap = argparse.ArgumentParser(); ap.add_argument("--config", default="configs/exp008.yaml")
 ap.add_argument("--parts", nargs="*", default=["1", "2", "3"]); a = ap.parse_args()
+if "3" in a.parts:
+    if "2" in a.parts:
+        print("STOP: run part 3 in its own process (thread setting)"); sys.exit(12)
+    for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+        os.environ[_k] = "1"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from c8 import DIRS, REPO, RES8, Mon, item_list, ladder, load, load_direction, np, omp, record_env, save_direction, scope, stop  # noqa: E402
+import pandas as pd  # noqa: E402
+
 cfg, cfg6, cfg3 = load(a.config); SC = cfg["steer"]; LAYERS = SC["sigma_layers"]
 M = Mon(cfg6, cfg3); D = M.D; idx = {iid: i for i, iid in enumerate(D.item_ids)}
 KD = D.kept_dims(); EX = sorted(set(range(2560)) - set(KD.tolist()))
@@ -200,9 +208,11 @@ if "3" in a.parts and not (RES8 / "alpha0_check.json").exists():
                         "max_abs_diff": float(np.abs(ch - ref).max())})
     ok = all(r["equal"] for r in res)
     (RES8 / "alpha0_check.json").write_text(json.dumps({"layer": L, "n_checks": len(res), "all_equal": ok,
-                                                        "reference": "data/probes/EXP-006/actions/<item>_s0.npy",
+                                                        "reference": "data/probes/EXP-006/actions/<item>_s0.npy (EXP-006 S5, OMP_NUM_THREADS=1)",
+                                                        "OMP_NUM_THREADS": omp(), "torch_num_threads": torch.get_num_threads(),
                                                         "scope_note": scope(cfg), "checks": res}, indent=1) + "\n")
-    print(f"alpha=0 gate: {sum(r['equal'] for r in res)}/{len(res)} identical", flush=True)
+    record_env(["results/EXP-008/alpha0_check.json"], "02_directions part 3 (alpha = 0 gate)")
+    print(f"alpha=0 gate: {sum(r['equal'] for r in res)}/{len(res)} identical (OMP_NUM_THREADS={omp()})", flush=True)
     if not ok:
         stop("alpha = 0 does not reproduce the EXP-006 baseline chunks (kill criterion: setup bug)", 13)
     ladder.append_run_meta(cfg, "02_directions_part3", {"alpha0_all_equal": ok})
