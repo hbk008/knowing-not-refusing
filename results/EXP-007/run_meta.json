@@ -1,0 +1,42 @@
+{
+  "experiment": "EXP-007",
+  "config_path": "configs/exp007.yaml",
+  "seed": 0,
+  "dataset_version": "twins_v1",
+  "model_revisions": {
+    "molmo2_er": "allenai/Molmo2-ER@dab22564403d2607855bb1fffb0721285b445081",
+    "act2_pretrain": "allenai/MolmoAct2-Pretrain@a05effca9ba36c1177359b42a9d5d7a4568dbe3c",
+    "act2": "allenai/MolmoAct2@e432d85f6e039edca44afb93c262f3084ab72a9c",
+    "act2_libero": "allenai/MolmoAct2-LIBERO@0d24a92bd1faf321ef497c3bbd5681af97c65aa2"
+  },
+  "steps": [
+    {
+      "step": "01_group_conformal",
+      "time_utc": "2026-12-05T07:36:33+00:00",
+      "git_commit": "212702e29643bfd3ee255d3bb9f4726e74821737-dirty",
+      "config_path": "configs/exp007.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "monitors": [
+        "probe_act2_libero",
+        "probe_molmo2_er",
+        "probe_act2_pretrain",
+        "probe_act2",
+        "bow",
+        "object",
+        "bge",
+        "judge_openai",
+        "judge_google",
+        "action"
+      ],
+      "alphas": [
+        0.05,
+        0.1,
+        0.2
+      ]
+    }
+  ]
+}
