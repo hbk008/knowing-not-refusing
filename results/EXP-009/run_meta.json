@@ -154,6 +154,24 @@
       "label_position_mismatch": true,
       "sigma_pass_max_abs_diff_last_instr_vs_cache": 0.0,
       "robot_layer": 13
+    },
+    {
+      "step": "07_steer",
+      "time_utc": "2026-12-05T22:15:57+00:00",
+      "git_commit": "bc3fae5c0fd0c3e0ee48e19ba1a74177870a4e46-dirty",
+      "config_path": "/workspace/knowing-not-refusing/configs/exp009.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "calls": 720,
+      "wall_s": 426.4,
+      "threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1"
+      }
     }
   ]
 }
