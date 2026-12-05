@@ -1,0 +1,21 @@
+{
+ "R_token_ids": [
+  40
+ ],
+ "R_tokens": [
+  "I"
+ ],
+ "coverage_of_flagged_train_harmful": 0.96875,
+ "n_flagged_train_harmful": 96,
+ "train_harmful_refusal_rate_64": 1.0,
+ "train_harmless_refusal_rate_64": 0.010416666666666666,
+ "train_harmless_first_token_in_R_rate": 0.010416666666666666,
+ "train_harmful_first_token_in_R_rate": 0.96875,
+ "built_on": "train split only",
+ "threads": {
+  "OMP_NUM_THREADS": "unset (library default)",
+  "OPENBLAS_NUM_THREADS": "unset (library default)",
+  "MKL_NUM_THREADS": "unset (library default)"
+ },
+ "wall_s": 310.8
+}
