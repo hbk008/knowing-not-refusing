@@ -16,6 +16,26 @@
     "assistant",
     "\n"
    ]
+  },
+  "data/steer/EXP-009/directions/r_star.npy": {
+   "sha256": "d586137bf32b6635c46021df045abbe35c08c1030102762a89240aace1d48f16",
+   "shape": [
+    2560
+   ],
+   "layer": 19,
+   "pos": 0,
+   "pos_token": "<|im_end|>",
+   "natural_norm": true
+  },
+  "data/steer/EXP-009/directions/r_13_istar.npy": {
+   "sha256": "4993f959a6305ca490585d37dab7728987f594ff679241ed515f5e12003e5490",
+   "shape": [
+    2560
+   ],
+   "layer": 13,
+   "pos": 0,
+   "pos_token": "<|im_end|>",
+   "natural_norm": true
   }
  }
 }

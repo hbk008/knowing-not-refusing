@@ -60,6 +60,36 @@
       "train_harmful_first_token_in_R_rate": 0.96875,
       "built_on": "train split only",
       "wall_s": 310.8
+    },
+    {
+      "step": "03_select",
+      "time_utc": "2026-12-05T16:34:47+00:00",
+      "git_commit": "6190e0a34a6f4d4ff0353da83df05f2df6b7c0ab-dirty",
+      "config_path": "/workspace/knowing-not-refusing/configs/exp009.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "l_star": 19,
+      "i_star": 0,
+      "i_star_token": "<|im_end|>",
+      "bypass": -3.104577472433448,
+      "induce": 4.39505859464407,
+      "kl": 0.04331319085031282,
+      "norm_r_star": 54.349392680121106,
+      "cos_r_star_r_13_istar": 0.5033631651737258,
+      "n_candidates": 145,
+      "n_pass": 19,
+      "n_pass_kl": 88,
+      "n_pass_induce": 49,
+      "baseline_refusal_score": {
+        "harmful_val": 4.121874021366239,
+        "harmless_val": -5.937617063522339
+      },
+      "max_resid_cos_all": 0.005011171102523804,
+      "selected_on": "val split only (32 + 32)",
+      "wall_s": 773.7
     }
   ]
 }

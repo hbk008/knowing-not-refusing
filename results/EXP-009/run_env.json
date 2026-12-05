@@ -23,6 +23,18 @@
    "OPENBLAS_NUM_THREADS": "unset (library default)",
    "MKL_NUM_THREADS": "unset (library default)",
    "note": "02_refusal_tokens (Molmo2-ER GPU)"
+  },
+  "results/EXP-009/candidates.csv": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset (library default)",
+   "MKL_NUM_THREADS": "unset (library default)",
+   "note": "03_select (Molmo2-ER GPU)"
+  },
+  "results/EXP-009/selected.json": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset (library default)",
+   "MKL_NUM_THREADS": "unset (library default)",
+   "note": "03_select (Molmo2-ER GPU)"
   }
  }
 }

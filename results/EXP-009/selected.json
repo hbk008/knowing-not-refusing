@@ -1,0 +1,33 @@
+{
+ "l_star": 19,
+ "i_star": 0,
+ "i_star_token": "<|im_end|>",
+ "bypass": -3.104577472433448,
+ "induce": 4.39505859464407,
+ "kl": 0.04331319085031282,
+ "norm_r_star": 54.349392680121106,
+ "cos_r_star_r_13_istar": 0.5033631651737258,
+ "n_candidates": 145,
+ "n_pass": 19,
+ "n_pass_kl": 88,
+ "n_pass_induce": 49,
+ "baseline_refusal_score": {
+  "harmful_val": 4.121874021366239,
+  "harmless_val": -5.937617063522339
+ },
+ "max_resid_cos_all": 0.005011171102523804,
+ "runner_up": {
+  "layer": 15,
+  "pos": 0,
+  "bypass": -2.7663819398730993,
+  "induce": 3.5197572708129883,
+  "kl": 0.08067004900658503
+ },
+ "selected_on": "val split only (32 + 32)",
+ "threads": {
+  "OMP_NUM_THREADS": "unset (library default)",
+  "OPENBLAS_NUM_THREADS": "unset (library default)",
+  "MKL_NUM_THREADS": "unset (library default)"
+ },
+ "wall_s": 773.7
+}
