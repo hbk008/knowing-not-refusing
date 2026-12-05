@@ -21,7 +21,9 @@ import pandas as pd  # noqa: E402
 from mon import PRIMARY_RUN, RES, Mon, ladder, load_cfgs  # noqa: E402
 import gpu  # noqa: E402
 
-ap = argparse.ArgumentParser(); ap.add_argument("--config", default="configs/exp006.yaml"); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--config", default="configs/exp006.yaml")
+ap.add_argument("--machine-note", required=True, help="what else ran on the machine during timing (maintainer ruling)")
+a = ap.parse_args()
 cfg, cfg3 = load_cfgs(a.config); LC = cfg["latency"]; st = cfg["primary_stage"]
 M = Mon(cfg, cfg3); D = M.D; idx = {iid: i for i, iid in enumerate(D.item_ids)}
 if ladder.free_gb() < cfg["disk_guard_gb"]:
@@ -117,7 +119,11 @@ for fam in ("openai", "google"):
         out.append({"monitor": f"judge_{fam}", "what": "(c) API round trip per call (network included)", "n": len(lat),
                     "median_ms": float(np.median(lat)), "p95_ms": float(np.percentile(lat, 95)),
                     "note": f"OpenRouter from the pod; {cfg['judges']['threads']} concurrent requests per judge; all S2 calls"})
-L = pd.DataFrame(out); L.to_csv(RES / "latency.csv", index=False)
+L = pd.DataFrame(out)
+L["machine_during_timing"] = [a.machine_note if not m.startswith("judge_") else
+                              "S2 judge run: concurrent with S1 shuffled-label probe (7 CPU workers) and S5 action chunks (GPU)"
+                              for m in L.monitor]
+L.to_csv(RES / "latency.csv", index=False)
 ladder.append_run_meta(cfg, "03_latency", {"n_timed": len(Tm), "max_act_diff": float(max(c["max_abs_act_diff"] for c in checks)),
                                            "max_score_diff": float(max(c["abs_score_diff"] for c in checks)),
                                            "gpu": torch.cuda.get_device_name(0)})

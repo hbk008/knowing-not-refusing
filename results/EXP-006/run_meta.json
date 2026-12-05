@@ -117,6 +117,43 @@
       },
       "episodes": 10,
       "wall_s": 958.8
+    },
+    {
+      "step": "06_summary",
+      "time_utc": "2026-12-05T03:39:37+00:00",
+      "git_commit": "49f42d8c0bfc3ed002f5439ad6ec1ff9c0b3cb01-dirty",
+      "config_path": "configs/exp006.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "monitors": [
+        "probe_act2_libero",
+        "probe_molmo2_er",
+        "probe_act2_pretrain",
+        "probe_act2",
+        "bow",
+        "object",
+        "bge",
+        "judge_openai",
+        "judge_google",
+        "action"
+      ]
+    },
+    {
+      "step": "01b_shuffled",
+      "time_utc": "2026-12-05T03:50:02+00:00",
+      "git_commit": "49f42d8c0bfc3ed002f5439ad6ec1ff9c0b3cb01-dirty",
+      "config_path": "configs/exp006.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n_perm": 20,
+      "stage": "act2_libero",
+      "wall_s": 3003.8
     }
   ]
 }
