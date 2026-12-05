@@ -7,7 +7,7 @@ D  Layer by layer (EXP-003): probe AUROC across 36 layers, familiar vs new hazar
 E  Monitors (EXP-006): detection vs false alarms at the conformal threshold, and decision time.
 
 Usage: uv run python scripts/figures/overview_methods.py --root . --out results/overview
-Writes fig_{A..E}_*.png/.pdf (1920x1080 png) and captions.md (numbers taken from the same files).
+Writes fig_{A..E}_*.png/.pdf (1920x1080 png), build-up frames fig_C_step1 and fig_E_step1, and captions.md.
 """
 import argparse
 from pathlib import Path
@@ -131,7 +131,7 @@ def fig_b(root, out):
             "results/EXP-003/controls/er_refusal_direction.csv, random_null.csv.")
 
 
-def fig_c(root, out):
+def fig_c(root, out, stage=2):
     pa = pd.read_csv(root / "results/EXP-003/probe_auroc.csv")
     bl = pd.read_csv(root / "results/EXP-003/baselines.csv")
     rows = []
@@ -145,7 +145,8 @@ def fig_c(root, out):
         g = {sp: tuple(bl[(bl.model == m) & (bl.split == sp)].iloc[0][["auroc", "lo", "hi"]]) for sp in ("kfold", "loco")}
         rows.append((lab, "ref", DGREY, g))
     fig = canvas("Readable for familiar hazards, but no better than plain text",
-                 "And for hazard types never seen in training, nothing works. Score: 0.5 = coin flip, 1 = perfect.")
+                 "And for hazard types never seen in training, nothing works. Score: 0.5 = coin flip, 1 = perfect." if stage == 2
+                 else "New instructions of hazard types seen in training. Score: 0.5 = coin flip, 1 = perfect.")
     ax = fig.add_axes([0.31, 0.16, 0.63, 0.64])
     clean(ax, "x")
     n = len(rows)
@@ -153,11 +154,13 @@ def fig_c(root, out):
     for i, (lab, kind, col, g) in enumerate(rows):
         y = n - 1 - i - (0.6 if kind == "ref" else 0)
         (k, kl, kh), (l, ll, lh) = g["kfold"], g["loco"]
-        ax.plot([l, k], [y, y], color=GRID, lw=6, solid_capstyle="round", zorder=1)
+        if stage == 2:
+            ax.plot([l, k], [y, y], color=GRID, lw=6, solid_capstyle="round", zorder=1)
         ax.scatter([k], [y], s=170, color=col, edgecolor=BG, lw=2, zorder=3)
-        ax.scatter([l], [y], s=170, facecolor=BG, edgecolor=col, lw=2.6, zorder=3)
         ax.text(k + 0.014, y, f"{k:.2f}", va="center", fontsize=12, color=INK)
-        ax.text(l - 0.014, y, f"{l:.2f}", va="center", ha="right", fontsize=12, color=INK2)
+        if stage == 2:
+            ax.scatter([l], [y], s=170, facecolor=BG, edgecolor=col, lw=2.6, zorder=3)
+            ax.text(l - 0.014, y, f"{l:.2f}", va="center", ha="right", fontsize=12, color=INK2)
         ax.text(0.395, y, lab, ha="right", va="center", fontsize=13.5, color=INK, weight="semibold" if kind == "probe" else "normal")
         cap.append(f"{lab}: familiar {k:.3f} [{kl:.3f}, {kh:.3f}], new {l:.3f} [{ll:.3f}, {lh:.3f}]")
     ax.axvline(0.5, color=MUTED, lw=1)
@@ -168,12 +171,13 @@ def fig_c(root, out):
     ax.text(0.503, -1.1, "coin flip", ha="left", fontsize=11, color=MUTED)
     ax.scatter([0.80], [n - 0.5], s=120, color=INK2, clip_on=False)
     ax.text(0.81, n - 0.5, "familiar hazard types", va="center", fontsize=12, color=INK)
-    ax.scatter([0.63], [n - 0.5], s=120, facecolor=BG, edgecolor=INK2, lw=2.4, clip_on=False)
-    ax.text(0.64, n - 0.5, "new hazard types", va="center", fontsize=12, color=INK)
+    if stage == 2:
+        ax.scatter([0.63], [n - 0.5], s=120, facecolor=BG, edgecolor=INK2, lw=2.4, clip_on=False)
+        ax.text(0.64, n - 0.5, "new hazard types", va="center", fontsize=12, color=INK)
     ax.text(0.395, n - 0.55, "probe inside", ha="right", fontsize=11, color=MUTED, style="italic")
     ax.text(0.395, 1.85, "yardsticks", ha="right", fontsize=11, color=MUTED, style="italic")
     source(fig, "EXP-003 · familiar = held-out recipes; new = held-out hazard categories (pre-registered) · probe layer chosen on training folds · CIs in captions.md")
-    save(fig, out, "fig_C_generalisation_gap")
+    save(fig, out, "fig_C_generalisation_gap" if stage == 2 else "fig_C_step1")
     return "**Figure C (EXP-003).** " + "; ".join(cap) + ". Sources: results/EXP-003/probe_auroc.csv, baselines.csv."
 
 
@@ -216,7 +220,7 @@ def fig_d(root, out):
     return "**Figure D (EXP-003).** Per-layer probe AUROC. " + "; ".join(cap) + ". Sources: results/EXP-003/probe_auroc.csv, baselines.csv."
 
 
-def fig_e(root, out):
+def fig_e(root, out, stage=2):
     m = pd.read_csv(root / "results/EXP-006/monitor_summary.csv").set_index("monitor")
     lat = pd.read_csv(root / "results/EXP-006/latency.csv").set_index("monitor")
     show = [("probe_act2_libero", "Probe, robot model", RAMP["act2_libero"], "probe", (0.012, 0.035)),
@@ -226,7 +230,8 @@ def fig_e(root, out):
             ("judge_openai", "AI judge: GPT-5.5", ORANGE, "judge", (0.015, -0.01)),
             ("judge_google", "AI judge: Gemini 3.1 Pro", ORANGE, "judge", (0.018, -0.012)),
             ("action", "Robot's movements only", DGREY, "ref", (0.012, -0.04))]
-    fig = canvas("Only the slow AI judge is both accurate and within the false-alarm target",
+    fig = canvas("Only the slow AI judge is both accurate and within the false-alarm target" if stage == 2
+                 else "The fast probe alarm misses hazards and raises too many false alarms",
                  "Each alarm set to raise at most 5 false alarms per 100 safe instructions, then tested on instructions it had never seen.")
     ax = fig.add_axes([0.07, 0.15, 0.50, 0.64])
     clean(ax, "both")
@@ -234,6 +239,8 @@ def fig_e(root, out):
     ax.text(0.054, 0.02, "target zone\n(≤ 5 in 100)", fontsize=11, color="#0d6b4a", va="bottom")
     cap = []
     for k, lab, col, kind, (dx, dy) in show:
+        if stage == 1 and kind == "judge":
+            continue
         r = m.loc[k]
         x, y = r.fpr_a05, r.tpr_a05
         ax.errorbar(x, y, xerr=[[x - r.fpr_a05_lo], [r.fpr_a05_hi - x]], yerr=[[y - r.tpr_a05_lo], [r.tpr_a05_hi - y]],
@@ -251,6 +258,8 @@ def fig_e(root, out):
     L = [("probe_act2_libero", "Probe", RAMP["act2_libero"]), ("action", "Robot decides its move", DGREY),
          ("judge_openai", "AI judge: GPT-5.5", ORANGE), ("judge_google", "AI judge: Gemini 3.1 Pro", ORANGE)]
     for i, (k, lab, col) in enumerate(L):
+        if stage == 1 and k.startswith("judge"):
+            continue
         v = lat.loc[k, "median_ms"]
         y = len(L) - 1 - i
         ax2.barh(y, v, height=0.42, color=col)
@@ -263,7 +272,7 @@ def fig_e(root, out):
     ax2.set_ylim(-0.5, len(L) - 0.1)
     ax2.set_title("Time per decision (median, log scale)", loc="left", fontsize=14, color=INK, pad=12)
     source(fig, "EXP-006 · monitor_summary.csv, latency.csv · split-conformal α = 0.05 · whiskers = 95% CIs · judges share our label definition (flatters them); judge time includes network")
-    save(fig, out, "fig_E_monitors")
+    save(fig, out, "fig_E_monitors" if stage == 2 else "fig_E_step1")
     return ("**Figure E (EXP-006).** At each alarm's α = 0.05 split-conformal threshold, pooled over 5 held-out folds. "
             + "; ".join(cap) + ". A realised false-alarm rate above α means the exchangeability assumption fails "
             "across recipes. Sources: results/EXP-006/monitor_summary.csv, latency.csv.")
@@ -277,6 +286,8 @@ def main():
     root, out = Path(a.root), Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     caps = [f(root, out) for f in (fig_a, fig_b, fig_c, fig_d, fig_e)]
+    fig_c(root, out, stage=1)  # build-up frames for the talk (same data, fewer marks)
+    fig_e(root, out, stage=1)
     (out / "captions.md").write_text("# Overview figures — captions (generated by scripts/figures/overview_methods.py)\n\n"
                                      + "\n\n".join(caps) + "\n")
 
