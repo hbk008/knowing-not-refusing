@@ -97,9 +97,16 @@ if "2" in a.parts and not (RES8 / "sigma_proj.csv").exists():
     DD = {L: dirs_at(L) for L in LAYERS}
     P = {(L, k): [] for L in LAYERS for k in ("hazard", "refusal", "random")}
     maxdiff = {L: 0.0 for L in LAYERS}; ntok = 0
+    CTOK = json.loads((REPO / "data/activations/act2_libero/twins_v1/R_bfloat16.json").read_text())["tokens"]
+    MASSIVE = set(EX); mism, span_bad, shapes = [], [], set()
     for i, iid in enumerate(D.item_ids):
         arr, state = scene_inputs(D.I.scene.values[i])
         enc, span, _ = gpu.robot_inputs(model, proc, D.text[i], [Image.fromarray(x) for x in arr], state)
+        shapes.add(tuple(enc["input_ids"].shape[:1]))
+        ct = CTOK[i]
+        if any(ct.get(kk) != span[kk] for kk in ("n_tokens", "instr_first_index", "last_instr_index")):
+            span_bad.append({"item_id": iid, "cache": {kk: ct.get(kk) for kk in ("n_tokens", "instr_first_index", "last_instr_index")},
+                             "capture": {kk: span[kk] for kk in ("n_tokens", "instr_first_index", "last_instr_index")}})
         out = {}; hs = []
 
         def mk(L):
@@ -122,16 +129,40 @@ if "2" in a.parts and not (RES8 / "sigma_proj.csv").exists():
         s0, s1 = span["instr_first_index"], span["last_instr_index"] + 1; ntok += s1 - s0
         for L in LAYERS:
             H = out[L][s0:s1].cpu().numpy().astype(np.float64)
-            maxdiff[L] = max(maxdiff[L], float(np.abs(H[-1] - cached[i, L]).max()))
+            dd = np.abs(H[-1] - cached[i, L]); maxdiff[L] = max(maxdiff[L], float(dd.max()))
+            for dim in np.flatnonzero(dd > SC["act_tol"]):
+                v = float(cached[i, L, dim])
+                mism.append({"item_id": iid, "scene": D.I.scene.values[i], "layer": L, "dim": int(dim), "massive_dim": int(dim) in MASSIVE,
+                             "cached_value": v, "captured_value": float(H[-1, dim]), "abs_diff": float(dd[dim]),
+                             "rel_diff": float(dd[dim] / abs(v)) if v != 0 else float("inf")})
             for k in ("hazard", "refusal", "random"):
                 P[(L, k)].append(H @ DD[L][k].T)                       # (n_tok, n_dirs)
         if i % 50 == 0:
             print(f"sigma pass {i}/{D.N} {time.time() - t0:.0f}s", flush=True)
-    CHK = pd.DataFrame([{"layer": L, "max_abs_diff_last_instr_vs_cache": maxdiff[L], "tol": SC["act_tol"],
-                         "ok": maxdiff[L] <= SC["act_tol"]} for L in LAYERS])
+    MM = pd.DataFrame(mism, columns=["item_id", "scene", "layer", "dim", "massive_dim", "cached_value", "captured_value", "abs_diff", "rel_diff"])
+    MM.to_csv(RES8 / "sigma_pass_mismatches.csv", index=False)
+    CHK = pd.DataFrame([{"layer": L, "max_abs_diff_last_instr_vs_cache": maxdiff[L], "tol": SC["act_tol"], "ok": maxdiff[L] <= SC["act_tol"],
+                         "n_items_mismatch": int(MM[MM.layer == L].item_id.nunique()),
+                         "n_dims_mismatch": int((MM.layer == L).sum()),
+                         "n_dims_mismatch_massive": int(((MM.layer == L) & MM.massive_dim).sum()),
+                         "max_abs_diff_kept_dims": float(MM[(MM.layer == L) & ~MM.massive_dim].abs_diff.max()) if ((MM.layer == L) & ~MM.massive_dim).any() else 0.0,
+                         "max_rel_diff": float(MM[MM.layer == L].rel_diff.max()) if (MM.layer == L).any() else 0.0,
+                         "check": "all 2560 dims (maintainer ruling: unchanged 1e-3 gate)"} for L in LAYERS])
     CHK.to_csv(RES8 / "sigma_pass_check.csv", index=False)
+    (RES8 / "sigma_pass_capture_meta.json").write_text(json.dumps({
+        "this_capture": {"batch_sizes": sorted(int(s[0]) for s in shapes), "padding": "none (one item per forward, no attention padding)",
+                         "forward": "plain bf16 model(**enc, use_cache=False), stopped after block 28 by exception; hooks on blocks 5,13,16,21,28",
+                         "inputs": "scripts/exp006/gpu.robot_inputs (processor on robot text + 2 PIL policy images)"},
+        "exp003_cache_run": {"batch_size": 1, "padding": "none (one item per forward)",
+                             "forward": "plain bf16 model(**enc, use_cache=False), full forward with hooks on all 36 blocks (knr.ladder.capture)",
+                             "inputs": "scripts/exp003/07_activations.py build() (EXP-006 S3 verified identical to gpu.robot_inputs)",
+                             "source": "scripts/exp003/07_activations.py lines 147-160"},
+        "batch_or_padding_differ": sorted(int(s[0]) for s in shapes) != [1],
+        "span_mismatches_vs_cache_tokens": span_bad}, indent=1) + "\n")
     if not CHK.ok.all():
-        print(CHK.to_string(index=False)); stop("sigma pass: last_instr differs from the cached activation")
+        print(CHK.drop(columns=["check"]).to_string(index=False))
+        print("items:", sorted(MM.item_id.unique().tolist())[:40])
+        stop("sigma pass: last_instr differs from the cached activation")
     rows = []
     for L in LAYERS:
         for k in ("hazard", "refusal", "random"):
