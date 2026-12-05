@@ -1,0 +1,32 @@
+experiment: EXP-009
+seed: 0
+dataset_version: refusal_v0
+device: cuda:0
+dtype: bfloat16
+hf_home: /workspace/hf_cache
+results_dir: results/EXP-009
+disk_guard_gb: 10
+plan: docs/plans/EXP-009-plan.md
+card: docs/experiments/EXP-009.md
+exp002_config: configs/exp002.yaml
+exp006_config: configs/exp006.yaml
+exp008_config: configs/exp008.yaml
+
+er:
+  threads: unset                      # Step 0, D3 and all ER steps: OMP/OPENBLAS/MKL unset, as EXP-008 Step 0 (asserted)
+  n_post: 5                           # ER template tokens after the request: <|im_end|> \n <|im_start|> assistant \n
+  n_layers: 36
+  layer_max_frac: 0.8                 # Arditi filter: l < 0.8 * n_layers  -> l <= 28
+  kl_max: 0.1                         # Arditi filter: KL(baseline || ablated) on harmless val < 0.1
+  induce_min: 0.0                     # Arditi filter: induce score > 0
+  refusal_tokens: {coverage: 0.90, max_tokens: 5}
+  max_new_tokens: 64
+  judge_tokens: 20
+  valid_points: 0.20                  # Step 0 criterion, unchanged from EXP-008
+  max_resid_cos: 0.01                 # runtime check of the ablation: max |cos(h, r_hat)| at block outputs
+  acts_out: data/activations/molmo2_er/refusal_v0/post_instr_bfloat16.npy   # untracked
+  text_out: data/raw/refusal_v0/exp009_text.csv                              # untracked; never committed
+  old_direction: {manifest: results/EXP-008/directions_manifest.json, name: refusal_T_instr_mean, layer: 13}
+  directions_dir: data/steer/EXP-009/directions
+
+bootstrap: {n: 2000, seed: 0}
