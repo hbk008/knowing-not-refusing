@@ -212,4 +212,5 @@ Additions:
   2. Its test-split projection AUROC must match `results/EXP-002/direction_auroc.csv` (molmo2_er, instr_mean, `test_auroc`) within 1e-9 at layers 13, 5, 16, 21 and 28.
   3. ‖r‖ must match `norm_er` in `results/EXP-002/cosine.csv` (T/T/bfloat16/molmo2_er/instr_mean). That file has a row at every one of those layers.
   4. Any mismatch → STOP.
+- **2026-12-05, process slip: a file was rewritten through a shell heredoc.** Before its first commit, the main loop of `scripts/exp008/03_steer.py` was replaced by a Python snippet passed through a bash heredoc. This breaks the brief's file-writing rule. Afterwards the whole file was read back with the file tool and checked with `py_compile`. All other files are written with the file tools.
   - **Saved vectors:** every rebuilt direction (refusal, the cross-fitted hazard directions, the random directions) is saved to the volume under `data/steer/EXP-008/directions/`. Their sha256 go in `results/EXP-008/directions_manifest.json`. All later steps and figures load these files and assert the sha256; nothing recomputes a direction.
