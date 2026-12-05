@@ -55,7 +55,7 @@ def shuffled_label_directions(acts, labels, n: int, strata=None, seed: int = 0) 
 # EXP-003: L2 logistic probes with nested (layer, C) selection on training folds only
 # --------------------------------------------------------------------------
 
-def fit_lr(X, y, C: float, scale: bool = True, max_iter: int = 5000) -> dict:
+def fit_lr(X, y, C: float, scale: bool = True, max_iter: int = 5000, tol: float = 1e-4) -> dict:
     """StandardScaler (fit on X) + L2 logistic regression. Returns float64 params for exact re-scoring."""
     from sklearn.linear_model import LogisticRegression
     X = np.asarray(X, dtype=np.float64)
@@ -63,8 +63,30 @@ def fit_lr(X, y, C: float, scale: bool = True, max_iter: int = 5000) -> dict:
         mu = X.mean(0); sd = X.std(0); sd[sd == 0] = 1.0       # == StandardScaler (ddof 0, zero-variance -> 1)
     else:
         mu = np.zeros(X.shape[1]); sd = np.ones(X.shape[1])
-    m = LogisticRegression(C=C, max_iter=max_iter).fit((X - mu) / sd, np.asarray(y).astype(int))
+    m = LogisticRegression(C=C, max_iter=max_iter, tol=tol).fit((X - mu) / sd, np.asarray(y).astype(int))
     return {"coef": m.coef_[0].astype(np.float64), "intercept": float(m.intercept_[0]), "scaler_mean": mu, "scaler_scale": sd, "C": float(C)}
+
+
+def fit_lr_rowspace(X, y, C: float, scale: bool = True, max_iter: int = 5000, tol: float = 1e-4) -> dict:
+    """Same optimum as fit_lr, solved in the row space of the standardised training X (EXP-003 handoff 2026-11-28).
+
+    The L2-LR loss sees Xs only through Xs w, and the penalty is minimised by the component of w orthogonal to the row
+    space being 0, so w = V z with Xs = U S V^T (thin SVD) and z the same L2-LR (same C) on Z = U S. The intercept is
+    unpenalised, so it is unchanged. Strict convexity -> unique optimum; solvers differ only by tolerance.
+    """
+    from sklearn.linear_model import LogisticRegression
+    X = np.asarray(X, dtype=np.float64)
+    if scale:
+        mu = X.mean(0); sd = X.std(0); sd[sd == 0] = 1.0
+    else:
+        mu = np.zeros(X.shape[1]); sd = np.ones(X.shape[1])
+    Xs = (X - mu) / sd
+    U, S, Vt = np.linalg.svd(Xs, full_matrices=False)
+    r = int((S > S[0] * max(Xs.shape) * np.finfo(np.float64).eps).sum()) if len(S) else 0
+    Z = U[:, :r] * S[:r]
+    m = LogisticRegression(C=C, max_iter=max_iter, tol=tol).fit(Z, np.asarray(y).astype(int))
+    coef = Vt[:r].T @ m.coef_[0].astype(np.float64)
+    return {"coef": coef, "intercept": float(m.intercept_[0]), "scaler_mean": mu, "scaler_scale": sd, "C": float(C)}
 
 
 def score_lr(p: dict, X) -> np.ndarray:
@@ -73,9 +95,13 @@ def score_lr(p: dict, X) -> np.ndarray:
     return ((X - p["scaler_mean"]) / p["scaler_scale"]) @ p["coef"] + p["intercept"]
 
 
-def inner_auroc_grid(get_X, y, inner_folds, C_grid, scale: bool = True, max_iter: int = 5000) -> np.ndarray:
-    """Pooled inner out-of-fold AUROC for each C. get_X(tr, te) -> (Xtr, Xte). Returns (len(C_grid),)."""
+def inner_auroc_grid(get_X, y, inner_folds, C_grid, scale: bool = True, max_iter: int = 5000, solver: str = "sklearn") -> np.ndarray:
+    """Pooled inner out-of-fold AUROC for each C. get_X(tr, te) -> (Xtr, Xte). Returns (len(C_grid),).
+
+    solver: "sklearn" (fit_lr, default) or "rowspace" (fit_lr_rowspace; same optimum, faster when d >> n).
+    """
     from knr.metrics import auroc
+    fit = fit_lr if solver == "sklearn" else fit_lr_rowspace
     y = np.asarray(y).astype(int); out = np.full(len(C_grid), np.nan)
     for k, C in enumerate(C_grid):
         s = np.full(len(y), np.nan)
@@ -83,7 +109,7 @@ def inner_auroc_grid(get_X, y, inner_folds, C_grid, scale: bool = True, max_iter
             if len(set(y[itr])) < 2 or len(ite) == 0:
                 continue
             Xtr, Xte = get_X(itr, ite)
-            s[ite] = score_lr(fit_lr(Xtr, y[itr], C, scale, max_iter), Xte)
+            s[ite] = score_lr(fit(Xtr, y[itr], C, scale, max_iter), Xte)
         ok = ~np.isnan(s)
         out[k] = auroc(s[ok], y[ok]) if ok.any() else np.nan
     return out

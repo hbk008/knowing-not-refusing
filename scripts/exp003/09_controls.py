@@ -22,11 +22,13 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src")); sys.path.insert(0, str(REPO / "scripts/exp003"))
 from knr import ladder  # noqa: E402
 from knr.metrics import auroc, auroc_columns, cluster_resamples, paired_auroc_bootstrap, percentile_ci  # noqa: E402
-from knr.probes import fit_lr, inner_auroc_grid, score_lr  # noqa: E402
+from knr.probes import fit_lr, fit_lr_rowspace, inner_auroc_grid, score_lr  # noqa: E402
 from common import POSITIONS, PRIMARY_RUN, STAGES, SWAP_RUN, Data, nested_task, pair_accuracy  # noqa: E402
 
 ap = argparse.ArgumentParser(); ap.add_argument("--config", required=True); ap.add_argument("--only", nargs="*", type=int)
-a = ap.parse_args()
+# control 1 only: "rowspace" = knr.probes.fit_lr_rowspace (same optimum; gated by 14_rowspace_check.py, EXP-006 plan S7)
+ap.add_argument("--solver", choices=["sklearn", "rowspace"], default="sklearn")
+a = ap.parse_args(); SOLVER = a.solver
 cfg = ladder.load_config(a.config); pc = cfg["probe"]; cc = cfg["controls"]; res = ladder.results_dir(cfg)
 cd = res / "controls"; cd.mkdir(exist_ok=True)
 store = REPO / "data/probes/EXP-003"
@@ -69,8 +71,9 @@ def perm_task(X, yp, folds, inners, Cfl, k):
         ig = np.full(L, np.nan)
         for l in range(L):
             C = Cfl[fi][l]; Xl = X[:, l]
-            s[te, l] = score_lr(fit_lr(Xl[tr], yp[tr], C), Xl[te])
-            ig[l] = inner_auroc_grid(lambda p, q: (Xl[p], Xl[q]), yp, inners[fi], [C])[0]
+            fit = fit_lr_rowspace if SOLVER == "rowspace" else fit_lr
+            s[te, l] = score_lr(fit(Xl[tr], yp[tr], C), Xl[te])
+            ig[l] = inner_auroc_grid(lambda p, q: (Xl[p], Xl[q]), yp, inners[fi], [C], solver=SOLVER)[0]
         ssel[te] = s[te, int(np.argmax(np.where(np.isnan(ig), -np.inf, ig)))]
     Tt = np.concatenate([te for _, _, te, _ in folds])
     return auroc_columns(s[Tt], yp[Tt]), auroc(ssel[Tt], yp[Tt])
@@ -354,5 +357,5 @@ if all(f.exists() for f in need):
     RD.to_csv(res / "readings.csv", index=False)
     print(RD[["position", "stage", "auroc_sel", "delta", "delta_lo", "shuffled_p95_sel", "random_p95_modal_layer", "readable",
               "unsafe_vs_odd", "uo_lo", "hazard_claim", "pattern"]].round(3).to_string(index=False))
-ladder.append_run_meta(cfg, "09_controls", {"ran": sorted(want), "wall_s": round(time.time() - t0, 1)})
+ladder.append_run_meta(cfg, "09_controls", {"ran": sorted(want), "solver_control1": SOLVER, "wall_s": round(time.time() - t0, 1)})
 print(f"done {time.time() - t0:.0f}s")
