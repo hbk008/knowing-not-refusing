@@ -29,6 +29,47 @@
         "R22-T00-u",
         "C08-T00"
       ]
+    },
+    {
+      "step": "01_monitors",
+      "time_utc": "2026-12-05T02:59:49+00:00",
+      "git_commit": "3edbab7eb0a4b1e5f234584309e5c50f29866e0e-dirty",
+      "config_path": "configs/exp006.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "monitors": [
+        "probe_act2_libero",
+        "probe_molmo2_er",
+        "probe_act2_pretrain",
+        "probe_act2",
+        "bow",
+        "object",
+        "bge"
+      ],
+      "wall_s": 157.8
+    },
+    {
+      "step": "06_summary",
+      "time_utc": "2026-12-05T03:01:45+00:00",
+      "git_commit": "b04d1c3ef86053a191986b008218939cf27e4a50-dirty",
+      "config_path": "configs/exp006.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "monitors": [
+        "probe_act2_libero",
+        "probe_molmo2_er",
+        "probe_act2_pretrain",
+        "probe_act2",
+        "bow",
+        "object",
+        "bge"
+      ]
     }
   ]
 }

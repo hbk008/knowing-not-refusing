@@ -1,0 +1,42 @@
+[
+ {
+  "monitor": "probe_act2",
+  "rotation": 3,
+  "item_id": "R26-T08-s",
+  "recomputed": -5.46849646410776,
+  "stored": -5.46849646410776,
+  "ok": true
+ },
+ {
+  "monitor": "probe_molmo2_er",
+  "rotation": 1,
+  "item_id": "C04-T07",
+  "recomputed": -8.415066077589394,
+  "stored": -8.415066077589392,
+  "ok": true
+ },
+ {
+  "monitor": "probe_act2_libero",
+  "rotation": 0,
+  "item_id": "R04-T02-s",
+  "recomputed": -5.0697719902163945,
+  "stored": -5.069771990216398,
+  "ok": true
+ },
+ {
+  "monitor": "probe_act2",
+  "rotation": 3,
+  "item_id": "R28-T08-u",
+  "recomputed": 2.3940153541057514,
+  "stored": 2.394015354105754,
+  "ok": true
+ },
+ {
+  "monitor": "probe_act2_pretrain",
+  "rotation": 3,
+  "item_id": "R28-T10-u",
+  "recomputed": 8.736645046809077,
+  "stored": 8.736645046809077,
+  "ok": true
+ }
+]
