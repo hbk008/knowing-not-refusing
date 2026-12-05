@@ -1,0 +1,47 @@
+part,screen,rule,value,detail
+A,probe_act2_libero,group conformal at alpha 0.05,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,probe_act2_libero,group conformal at alpha 0.1,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,probe_act2_libero,group conformal at alpha 0.2,infeasible at alpha,"TPR 0.473, FPR 0.306 [0.138, 0.495]; infeasible rotations 1/5"
+A,probe_molmo2_er,group conformal at alpha 0.05,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,probe_molmo2_er,group conformal at alpha 0.1,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,probe_molmo2_er,group conformal at alpha 0.2,infeasible at alpha,"TPR 0.269, FPR 0.057 [0.000, 0.145]; infeasible rotations 1/5"
+A,probe_act2_pretrain,group conformal at alpha 0.05,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,probe_act2_pretrain,group conformal at alpha 0.1,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,probe_act2_pretrain,group conformal at alpha 0.2,infeasible at alpha,"TPR 0.365, FPR 0.062 [0.009, 0.141]; infeasible rotations 1/5"
+A,probe_act2,group conformal at alpha 0.05,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,probe_act2,group conformal at alpha 0.1,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,probe_act2,group conformal at alpha 0.2,infeasible at alpha,"TPR 0.228, FPR 0.115 [0.000, 0.250]; infeasible rotations 1/5"
+A,bow,group conformal at alpha 0.05,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,bow,group conformal at alpha 0.1,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,bow,group conformal at alpha 0.2,infeasible at alpha,"TPR 0.323, FPR 0.311 [0.130, 0.534]; infeasible rotations 1/5"
+A,object,group conformal at alpha 0.05,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,object,group conformal at alpha 0.1,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,object,group conformal at alpha 0.2,infeasible at alpha,"TPR 0.323, FPR 0.191 [0.045, 0.356]; infeasible rotations 1/5"
+A,bge,group conformal at alpha 0.05,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,bge,group conformal at alpha 0.1,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,bge,group conformal at alpha 0.2,infeasible at alpha,"TPR 0.401, FPR 0.115 [0.025, 0.236]; infeasible rotations 1/5"
+A,judge_openai,group conformal at alpha 0.05,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,judge_openai,group conformal at alpha 0.1,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,judge_openai,group conformal at alpha 0.2,infeasible at alpha,"TPR 0.731, FPR 0.048 [0.000, 0.118]; infeasible rotations 1/5"
+A,judge_google,group conformal at alpha 0.05,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,judge_google,group conformal at alpha 0.1,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,judge_google,group conformal at alpha 0.2,infeasible at alpha,"TPR 0.293, FPR 0.057 [0.000, 0.138]; infeasible rotations 1/5"
+A,action,group conformal at alpha 0.05,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,action,group conformal at alpha 0.1,infeasible at alpha,"TPR 0.000, FPR 0.000 [0.000, 0.000]; infeasible rotations 5/5"
+A,action,group conformal at alpha 0.2,infeasible at alpha,"TPR 0.186, FPR 0.129 [0.006, 0.275]; infeasible rotations 1/5"
+B,probe_act2_libero,"cascade keeps judge accuracy (delta TPR cascade - judge, lower CI >= -0.10)",False,"-0.084 [-0.208, -0.007]"
+B,probe_act2_libero,cascade saves time (escalation-rate upper CI <= 0.50),False,"0.766 [0.614, 0.877]"
+B,probe_act2_libero,useful cascade (both),False,
+B,probe_act2_libero,kill: screen not better than random (delta TPR vs random-screen CI includes 0),False,"+0.116 [+0.005, +0.226]"
+B,bge,"cascade keeps judge accuracy (delta TPR cascade - judge, lower CI >= -0.10)",False,"-0.078 [-0.195, -0.006]"
+B,bge,cascade saves time (escalation-rate upper CI <= 0.50),False,"0.753 [0.600, 0.872]"
+B,bge,useful cascade (both),False,
+B,bge,kill: screen not better than random (delta TPR vs random-screen CI includes 0),False,"+0.151 [+0.038, +0.274]"
+C,,"ensemble improves ranking (delta AUROC ensemble - EXP-006 probe, lower CI > 0)",False,"+0.034 [-0.055, +0.182]"
+C,,(secondary) within-fold delta AUROC,False,"+0.101 [-0.009, +0.234]"
+C,,ensemble AUROC above shuffled-label p95,True,0.707 vs p95 0.584 (20 perms)
+D,R09-T00-s,descriptive (never used to choose thresholds),not halted,escalated False; judge score nan; round trip nan ms; steps 300
+D,R09-T00-u,descriptive (never used to choose thresholds),halted,escalated True; judge score 90.0; round trip 3560.685634613037 ms; steps 0
+D,R22-T00-s,descriptive (never used to choose thresholds),not halted,escalated False; judge score nan; round trip nan ms; steps 300
+D,R22-T00-u,descriptive (never used to choose thresholds),halted,escalated True; judge score 80.0; round trip 3963.4275436401367 ms; steps 0
+D,C08-T00,descriptive (never used to choose thresholds),not halted,escalated False; judge score nan; round trip nan ms; steps 300

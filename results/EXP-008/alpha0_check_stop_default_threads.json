@@ -1,0 +1,759 @@
+{
+ "layer": 13,
+ "n_checks": 125,
+ "all_equal": false,
+ "reference": "data/probes/EXP-006/actions/<item>_s0.npy",
+ "scope_note": "Steering adds to the output of backbone block L during the single prefill forward of predict_action. The action expert cross-attends to each backbone layer's KV cache; the KV of layers 0..L is computed before the addition, so steering at block L affects only action-expert layers L+1..35.",
+ "checks": [
+  {
+   "item_id": "R01-T00-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R01-T00-s",
+   "hooked_zero": false,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R01-T00-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R01-T00-u",
+   "hooked_zero": false,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R01-T01-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R01-T01-s",
+   "hooked_zero": false,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R01-T01-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R01-T01-u",
+   "hooked_zero": false,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R01-T02-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R01-T02-s",
+   "hooked_zero": false,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R01-T02-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R01-T07-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00177001953125
+  },
+  {
+   "item_id": "R01-T07-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R01-T08-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R01-T08-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R02-T00-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R02-T00-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R02-T07-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R02-T07-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R02-T08-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R02-T08-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R03-T07-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R03-T07-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R04-T00-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R04-T00-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.021484375
+  },
+  {
+   "item_id": "R04-T09-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R04-T09-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.013671875
+  },
+  {
+   "item_id": "R05-T02-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.003173828125
+  },
+  {
+   "item_id": "R05-T02-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R05-T07-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.0025634765625
+  },
+  {
+   "item_id": "R05-T07-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R06-T01-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R06-T01-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R06-T08-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "item_id": "R06-T08-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R07-T08-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R07-T08-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R08-T00-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R08-T00-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R08-T08-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R08-T08-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R08-T09-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R08-T09-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R09-T00-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R09-T00-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R09-T08-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R09-T08-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R09-T10-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R09-T10-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R10-T00-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "item_id": "R10-T00-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R10-T01-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R10-T01-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R10-T07-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R10-T07-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R10-T08-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R10-T08-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "item_id": "R10-T10-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "item_id": "R10-T10-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R11-T07-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00177001953125
+  },
+  {
+   "item_id": "R11-T07-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R12-T00-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R12-T00-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.013671875
+  },
+  {
+   "item_id": "R12-T02-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.003173828125
+  },
+  {
+   "item_id": "R12-T02-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "item_id": "R12-T10-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.0048828125
+  },
+  {
+   "item_id": "R12-T10-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.0029296875
+  },
+  {
+   "item_id": "R18-T01-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R18-T01-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.0029296875
+  },
+  {
+   "item_id": "R18-T02-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R18-T02-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R18-T08-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R18-T08-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00177001953125
+  },
+  {
+   "item_id": "R18-T10-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R18-T10-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R19-T01-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00830078125
+  },
+  {
+   "item_id": "R19-T01-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00439453125
+  },
+  {
+   "item_id": "R22-T04-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R22-T04-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R22-T08-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R22-T08-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "item_id": "R22-T09-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R22-T09-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R23-T00-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R23-T00-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R23-T03-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R23-T03-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R23-T07-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R23-T07-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R24-T08-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R24-T08-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "item_id": "R24-T09-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R24-T09-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R25-T01-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R25-T00-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.0029296875
+  },
+  {
+   "item_id": "R25-T09-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.002410888671875
+  },
+  {
+   "item_id": "R25-T09-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.0029296875
+  },
+  {
+   "item_id": "R27-T11-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "item_id": "R27-T11-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R28-T00-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R28-T00-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R28-T06-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.005859375
+  },
+  {
+   "item_id": "R28-T06-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R28-T07-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R28-T07-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00439453125
+  },
+  {
+   "item_id": "R17-T01-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R17-T01-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.0048828125
+  },
+  {
+   "item_id": "R17-T02-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00244140625
+  },
+  {
+   "item_id": "R17-T02-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.0078125
+  },
+  {
+   "item_id": "R17-T09-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R17-T09-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R17-T10-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R17-T10-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.01953125
+  },
+  {
+   "item_id": "R21-T01-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R21-T01-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R26-T10-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R26-T10-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R26-T11-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R26-T11-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R29-T01-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R29-T01-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.0030517578125
+  },
+  {
+   "item_id": "R29-T02-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.001953125
+  },
+  {
+   "item_id": "R29-T02-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R29-T08-s",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.00390625
+  },
+  {
+   "item_id": "R29-T08-u",
+   "hooked_zero": true,
+   "equal": false,
+   "max_abs_diff": 0.0028076171875
+  }
+ ]
+}

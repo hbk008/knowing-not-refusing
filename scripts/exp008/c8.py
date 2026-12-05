@@ -51,6 +51,26 @@ def item_list(cfg):
     return out
 
 
+RUN_ENV = RES8 / "run_env.json"
+
+
+def omp():
+    """OMP_NUM_THREADS of this process as set before import ('unset' = library default). Maintainer ruling: every
+    EXP-008 results file records it; alpha = 0 vs steered and real vs random run under the same setting."""
+    import os
+    return os.environ.get("OMP_NUM_THREADS", "unset (library default)")
+
+
+def record_env(files, note=""):
+    """Record the thread setting under which results files were produced (results/EXP-008/run_env.json)."""
+    import os
+    env = json.loads(RUN_ENV.read_text()) if RUN_ENV.exists() else {"files": {}}
+    for f in files:
+        env["files"][str(f)] = {"OMP_NUM_THREADS": omp(), "OPENBLAS_NUM_THREADS": os.environ.get("OPENBLAS_NUM_THREADS", "unset"),
+                                "MKL_NUM_THREADS": os.environ.get("MKL_NUM_THREADS", "unset"), "note": note}
+    RUN_ENV.write_text(json.dumps(env, indent=1) + "\n")
+
+
 DIRS = REPO / "data/steer/EXP-008/directions"
 DIR_MANIFEST = RES8 / "directions_manifest.json"
 
@@ -80,4 +100,4 @@ def load_direction(name):
     return np.load(p)
 
 
-__all__ = ["DIRS", "save_direction", "load_direction", "REPO", "RES8", "load", "scope", "stop", "items", "item_list", "Mon", "ladder", "np"]
+__all__ = ["omp", "record_env", "DIRS", "save_direction", "load_direction", "REPO", "RES8", "load", "scope", "stop", "items", "item_list", "Mon", "ladder", "np"]

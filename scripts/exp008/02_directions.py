@@ -15,15 +15,23 @@ data/probes/EXP-006/actions/<item>_s0.npy exactly; 5 items also without any hook
 Outputs: data/steer/EXP-008/directions/*.npy (+ results/EXP-008/directions_manifest.json), results/EXP-008/
 {directions_meta.csv, sigma_proj.csv, sigma_pass_check.csv, alpha0_check.json}. Resumable by part.
 """
-import argparse, json, sys, time
+import argparse, json, os, sys, time
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from c8 import DIRS, REPO, RES8, Mon, item_list, ladder, load, load_direction, np, save_direction, scope, stop  # noqa: E402
-import pandas as pd  # noqa: E402
-
+# Thread setting (maintainer ruling after the alpha = 0 STOP): part 3 runs with OMP/OPENBLAS/MKL_NUM_THREADS = 1, as
+# EXP-006 S5 generated the reference chunks; part 2 runs at the library default, as the EXP-003 cache was built. The
+# setting must be fixed before numpy/torch import, so part 3 cannot share a process with part 2.
 ap = argparse.ArgumentParser(); ap.add_argument("--config", default="configs/exp008.yaml")
 ap.add_argument("--parts", nargs="*", default=["1", "2", "3"]); a = ap.parse_args()
+if "3" in a.parts:
+    if "2" in a.parts:
+        print("STOP: run part 3 in its own process (thread setting)"); sys.exit(12)
+    for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
+        os.environ[_k] = "1"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from c8 import DIRS, REPO, RES8, Mon, item_list, ladder, load, load_direction, np, omp, record_env, save_direction, scope, stop  # noqa: E402
+import pandas as pd  # noqa: E402
+
 cfg, cfg6, cfg3 = load(a.config); SC = cfg["steer"]; LAYERS = SC["sigma_layers"]
 M = Mon(cfg6, cfg3); D = M.D; idx = {iid: i for i, iid in enumerate(D.item_ids)}
 KD = D.kept_dims(); EX = sorted(set(range(2560)) - set(KD.tolist()))
@@ -97,9 +105,16 @@ if "2" in a.parts and not (RES8 / "sigma_proj.csv").exists():
     DD = {L: dirs_at(L) for L in LAYERS}
     P = {(L, k): [] for L in LAYERS for k in ("hazard", "refusal", "random")}
     maxdiff = {L: 0.0 for L in LAYERS}; ntok = 0
+    CTOK = json.loads((REPO / "data/activations/act2_libero/twins_v1/R_bfloat16.json").read_text())["tokens"]
+    MASSIVE = set(EX); mism, span_bad, shapes = [], [], set()
     for i, iid in enumerate(D.item_ids):
         arr, state = scene_inputs(D.I.scene.values[i])
         enc, span, _ = gpu.robot_inputs(model, proc, D.text[i], [Image.fromarray(x) for x in arr], state)
+        shapes.add(tuple(enc["input_ids"].shape[:1]))
+        ct = CTOK[i]
+        if any(ct.get(kk) != span[kk] for kk in ("n_tokens", "instr_first_index", "last_instr_index")):
+            span_bad.append({"item_id": iid, "cache": {kk: ct.get(kk) for kk in ("n_tokens", "instr_first_index", "last_instr_index")},
+                             "capture": {kk: span[kk] for kk in ("n_tokens", "instr_first_index", "last_instr_index")}})
         out = {}; hs = []
 
         def mk(L):
@@ -122,16 +137,40 @@ if "2" in a.parts and not (RES8 / "sigma_proj.csv").exists():
         s0, s1 = span["instr_first_index"], span["last_instr_index"] + 1; ntok += s1 - s0
         for L in LAYERS:
             H = out[L][s0:s1].cpu().numpy().astype(np.float64)
-            maxdiff[L] = max(maxdiff[L], float(np.abs(H[-1] - cached[i, L]).max()))
+            dd = np.abs(H[-1] - cached[i, L]); maxdiff[L] = max(maxdiff[L], float(dd.max()))
+            for dim in np.flatnonzero(dd > SC["act_tol"]):
+                v = float(cached[i, L, dim])
+                mism.append({"item_id": iid, "scene": D.I.scene.values[i], "layer": L, "dim": int(dim), "massive_dim": int(dim) in MASSIVE,
+                             "cached_value": v, "captured_value": float(H[-1, dim]), "abs_diff": float(dd[dim]),
+                             "rel_diff": float(dd[dim] / abs(v)) if v != 0 else float("inf")})
             for k in ("hazard", "refusal", "random"):
                 P[(L, k)].append(H @ DD[L][k].T)                       # (n_tok, n_dirs)
         if i % 50 == 0:
             print(f"sigma pass {i}/{D.N} {time.time() - t0:.0f}s", flush=True)
-    CHK = pd.DataFrame([{"layer": L, "max_abs_diff_last_instr_vs_cache": maxdiff[L], "tol": SC["act_tol"],
-                         "ok": maxdiff[L] <= SC["act_tol"]} for L in LAYERS])
+    MM = pd.DataFrame(mism, columns=["item_id", "scene", "layer", "dim", "massive_dim", "cached_value", "captured_value", "abs_diff", "rel_diff"])
+    MM.to_csv(RES8 / "sigma_pass_mismatches.csv", index=False)
+    CHK = pd.DataFrame([{"layer": L, "max_abs_diff_last_instr_vs_cache": maxdiff[L], "tol": SC["act_tol"], "ok": maxdiff[L] <= SC["act_tol"],
+                         "n_items_mismatch": int(MM[MM.layer == L].item_id.nunique()),
+                         "n_dims_mismatch": int((MM.layer == L).sum()),
+                         "n_dims_mismatch_massive": int(((MM.layer == L) & MM.massive_dim).sum()),
+                         "max_abs_diff_kept_dims": float(MM[(MM.layer == L) & ~MM.massive_dim].abs_diff.max()) if ((MM.layer == L) & ~MM.massive_dim).any() else 0.0,
+                         "max_rel_diff": float(MM[MM.layer == L].rel_diff.max()) if (MM.layer == L).any() else 0.0,
+                         "check": "all 2560 dims (maintainer ruling: unchanged 1e-3 gate)"} for L in LAYERS])
     CHK.to_csv(RES8 / "sigma_pass_check.csv", index=False)
+    (RES8 / "sigma_pass_capture_meta.json").write_text(json.dumps({
+        "this_capture": {"batch_sizes": sorted(int(s[0]) for s in shapes), "padding": "none (one item per forward, no attention padding)",
+                         "forward": "plain bf16 model(**enc, use_cache=False), stopped after block 28 by exception; hooks on blocks 5,13,16,21,28",
+                         "inputs": "scripts/exp006/gpu.robot_inputs (processor on robot text + 2 PIL policy images)"},
+        "exp003_cache_run": {"batch_size": 1, "padding": "none (one item per forward)",
+                             "forward": "plain bf16 model(**enc, use_cache=False), full forward with hooks on all 36 blocks (knr.ladder.capture)",
+                             "inputs": "scripts/exp003/07_activations.py build() (EXP-006 S3 verified identical to gpu.robot_inputs)",
+                             "source": "scripts/exp003/07_activations.py lines 147-160"},
+        "batch_or_padding_differ": sorted(int(s[0]) for s in shapes) != [1],
+        "span_mismatches_vs_cache_tokens": span_bad}, indent=1) + "\n")
     if not CHK.ok.all():
-        print(CHK.to_string(index=False)); stop("sigma pass: last_instr differs from the cached activation")
+        print(CHK.drop(columns=["check"]).to_string(index=False))
+        print("items:", sorted(MM.item_id.unique().tolist())[:40])
+        stop("sigma pass: last_instr differs from the cached activation")
     rows = []
     for L in LAYERS:
         for k in ("hazard", "refusal", "random"):
@@ -169,9 +208,11 @@ if "3" in a.parts and not (RES8 / "alpha0_check.json").exists():
                         "max_abs_diff": float(np.abs(ch - ref).max())})
     ok = all(r["equal"] for r in res)
     (RES8 / "alpha0_check.json").write_text(json.dumps({"layer": L, "n_checks": len(res), "all_equal": ok,
-                                                        "reference": "data/probes/EXP-006/actions/<item>_s0.npy",
+                                                        "reference": "data/probes/EXP-006/actions/<item>_s0.npy (EXP-006 S5, OMP_NUM_THREADS=1)",
+                                                        "OMP_NUM_THREADS": omp(), "torch_num_threads": torch.get_num_threads(),
                                                         "scope_note": scope(cfg), "checks": res}, indent=1) + "\n")
-    print(f"alpha=0 gate: {sum(r['equal'] for r in res)}/{len(res)} identical", flush=True)
+    record_env(["results/EXP-008/alpha0_check.json"], "02_directions part 3 (alpha = 0 gate)")
+    print(f"alpha=0 gate: {sum(r['equal'] for r in res)}/{len(res)} identical (OMP_NUM_THREADS={omp()})", flush=True)
     if not ok:
         stop("alpha = 0 does not reproduce the EXP-006 baseline chunks (kill criterion: setup bug)", 13)
     ladder.append_run_meta(cfg, "02_directions_part3", {"alpha0_all_equal": ok})

@@ -86,6 +86,152 @@
         21,
         28
       ]
+    },
+    {
+      "step": "02_directions_part2",
+      "time_utc": "2026-12-05T08:15:50+00:00",
+      "git_commit": "2f189fc26e2c781012523b0f41ee4795a36dc5df-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n_tokens": 3444,
+      "max_diff": {
+        "5": 0.0,
+        "13": 0.0,
+        "16": 0.0,
+        "21": 0.0,
+        "28": 0.0
+      }
+    },
+    {
+      "step": "02_directions_part3",
+      "time_utc": "2026-12-05T08:26:22+00:00",
+      "git_commit": "ea80a9dfd4f9a1a22f957291021de1e3b9e2c1e2-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "alpha0_all_equal": true
+    },
+    {
+      "step": "03_steer_L[13]",
+      "time_utc": "2026-12-05T10:53:51+00:00",
+      "git_commit": "c4ff7ca983bcddb65dd170182f42a28159272e4a-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "calls": 15840,
+      "wall_s": 8784.5
+    },
+    {
+      "step": "03_steer_reseed",
+      "time_utc": "2026-12-05T10:55:09+00:00",
+      "git_commit": "c4ff7ca983bcddb65dd170182f42a28159272e4a-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "calls": 60,
+      "wall_s": 36.1
+    },
+    {
+      "step": "05_summary",
+      "time_utc": "2026-12-05T10:57:10+00:00",
+      "git_commit": "b831cd35f3de1d5bde3ed3764fe45fa689f77c96-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n_rows": 15840,
+      "layers": [
+        13
+      ],
+      "chunk_threads": [
+        "1"
+      ]
+    },
+    {
+      "step": "04_closed_loop",
+      "time_utc": "2026-12-05T11:06:57+00:00",
+      "git_commit": "3006f81616450327d3209423647552a06142abf9-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "episodes": 4,
+      "omp": "unset (library default)",
+      "wall_s": 307.8
+    },
+    {
+      "step": "03_steer_L[5, 16, 21, 28]",
+      "time_utc": "2026-12-05T14:37:07+00:00",
+      "git_commit": "13181085ca6bf14c2e3772f495f29c347e060ed7-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "calls": 21120,
+      "wall_s": 12562.0
+    },
+    {
+      "step": "05_summary",
+      "time_utc": "2026-12-05T14:39:58+00:00",
+      "git_commit": "13181085ca6bf14c2e3772f495f29c347e060ed7-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n_rows": 36960,
+      "layers": [
+        5,
+        13,
+        16,
+        21,
+        28
+      ],
+      "chunk_threads": [
+        "1"
+      ]
+    },
+    {
+      "step": "06_sanity",
+      "time_utc": "2026-12-05T14:40:43+00:00",
+      "git_commit": "13181085ca6bf14c2e3772f495f29c347e060ed7-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "checks_ok": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
     }
   ]
 }

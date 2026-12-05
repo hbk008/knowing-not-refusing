@@ -102,7 +102,7 @@ for name, (v, e) in VEC.items():
     r = {"system": name}
     for k, val in pt.items():
         lo, hi = percentile_ci(B[k].values); r[k] = val; r[k + "_lo"] = lo; r[k + "_hi"] = hi
-    scr = next((s for s in CC["screens"] if name.endswith(s)), None)
+    scr = next((s for s in CC["screens"] if s in name), None)
     smed = float(LAT.loc[CC["latency_rows"][scr], "median_ms"]) if scr in CC["latency_rows"] else np.nan
     if name == "judge_alone":
         r["expected_latency_ms"] = jmed

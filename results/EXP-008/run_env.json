@@ -1,0 +1,106 @@
+{
+ "files": {
+  "results/EXP-008/items.json": {
+   "OMP_NUM_THREADS": "unset at launch (library default)",
+   "OPENBLAS_NUM_THREADS": "unset at launch (library default)",
+   "MKL_NUM_THREADS": "unset at launch (library default)",
+   "note": "CPU only"
+  },
+  "results/EXP-008/refusal_direction_check.csv": {
+   "OMP_NUM_THREADS": "unset at launch (library default)",
+   "OPENBLAS_NUM_THREADS": "unset at launch (library default)",
+   "MKL_NUM_THREADS": "unset at launch (library default)",
+   "note": "CPU only"
+  },
+  "results/EXP-008/step0_validity.csv": {
+   "OMP_NUM_THREADS": "unset at launch (library default)",
+   "OPENBLAS_NUM_THREADS": "unset at launch (library default)",
+   "MKL_NUM_THREADS": "unset at launch (library default)",
+   "note": "Molmo2-ER Step 0 (GPU)"
+  },
+  "results/EXP-008/step0_flags.csv": {
+   "OMP_NUM_THREADS": "unset at launch (library default)",
+   "OPENBLAS_NUM_THREADS": "unset at launch (library default)",
+   "MKL_NUM_THREADS": "unset at launch (library default)",
+   "note": "Molmo2-ER Step 0 (GPU)"
+  },
+  "results/EXP-008/directions_meta.csv": {
+   "OMP_NUM_THREADS": "unset at launch (library default)",
+   "OPENBLAS_NUM_THREADS": "unset at launch (library default)",
+   "MKL_NUM_THREADS": "unset at launch (library default)",
+   "note": "part 1, CPU; nested_task set OMP_NUM_THREADS=1 in os.environ after import"
+  },
+  "results/EXP-008/directions_manifest.json": {
+   "OMP_NUM_THREADS": "unset at launch (library default)",
+   "OPENBLAS_NUM_THREADS": "unset at launch (library default)",
+   "MKL_NUM_THREADS": "unset at launch (library default)",
+   "note": "part 1 (see directions_meta.csv)"
+  },
+  "results/EXP-008/sigma_proj.csv": {
+   "OMP_NUM_THREADS": "unset at launch (library default)",
+   "OPENBLAS_NUM_THREADS": "unset at launch (library default)",
+   "MKL_NUM_THREADS": "unset at launch (library default)",
+   "note": "part 2 relaunch (logs/02_directions_20261205-081335.log), matches the EXP-003 cache exactly"
+  },
+  "results/EXP-008/sigma_pass_check.csv": {
+   "OMP_NUM_THREADS": "unset at launch (library default)",
+   "OPENBLAS_NUM_THREADS": "unset at launch (library default)",
+   "MKL_NUM_THREADS": "unset at launch (library default)",
+   "note": "part 2 relaunch; 0 mismatches"
+  },
+  "results/EXP-008/sigma_pass_mismatches.csv": {
+   "OMP_NUM_THREADS": "unset at launch (library default)",
+   "OPENBLAS_NUM_THREADS": "unset at launch (library default)",
+   "MKL_NUM_THREADS": "unset at launch (library default)",
+   "note": "part 2 relaunch; empty"
+  },
+  "results/EXP-008/sigma_pass_capture_meta.json": {
+   "OMP_NUM_THREADS": "unset at launch (library default)",
+   "OPENBLAS_NUM_THREADS": "unset at launch (library default)",
+   "MKL_NUM_THREADS": "unset at launch (library default)",
+   "note": "part 2 relaunch"
+  },
+  "results/EXP-008/alpha0_check_stop_default_threads.json": {
+   "OMP_NUM_THREADS": "unset at launch (library default)",
+   "OPENBLAS_NUM_THREADS": "unset at launch (library default)",
+   "MKL_NUM_THREADS": "unset at launch (library default)",
+   "note": "superseded alpha = 0 STOP record (default threads; 0/125 equal)"
+  },
+  "results/EXP-008/alpha0_check.json": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "note": "02_directions part 3 (alpha = 0 gate)"
+  },
+  "results/EXP-008/steering.csv": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset",
+   "MKL_NUM_THREADS": "unset",
+   "note": "05_summary (CPU); chunk generation threads from data/steer/EXP-008/timing.csv: ['1']"
+  },
+  "results/EXP-008/noise_floor.csv": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset",
+   "MKL_NUM_THREADS": "unset",
+   "note": "05_summary (CPU); chunk generation threads from data/steer/EXP-008/timing.csv: ['1']"
+  },
+  "results/EXP-008/summary.csv": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset",
+   "MKL_NUM_THREADS": "unset",
+   "note": "05_summary (CPU); chunk generation threads from data/steer/EXP-008/timing.csv: ['1']"
+  },
+  "results/EXP-008/readings.csv": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset",
+   "MKL_NUM_THREADS": "unset",
+   "note": "05_summary (CPU); chunk generation threads from data/steer/EXP-008/timing.csv: ['1']"
+  },
+  "results/EXP-008/closed_loop/outcomes.csv": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset",
+   "MKL_NUM_THREADS": "unset",
+   "note": "04_closed_loop (default threads, as EXP-006 S4)"
+  }
+ }
+}
