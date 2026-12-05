@@ -117,6 +117,32 @@
         "transformers": "4.57.6"
       },
       "alpha0_all_equal": true
+    },
+    {
+      "step": "03_steer_L[13]",
+      "time_utc": "2026-12-05T10:53:51+00:00",
+      "git_commit": "c4ff7ca983bcddb65dd170182f42a28159272e4a-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "calls": 15840,
+      "wall_s": 8784.5
+    },
+    {
+      "step": "03_steer_reseed",
+      "time_utc": "2026-12-05T10:55:09+00:00",
+      "git_commit": "c4ff7ca983bcddb65dd170182f42a28159272e4a-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "calls": 60,
+      "wall_s": 36.1
     }
   ]
 }
