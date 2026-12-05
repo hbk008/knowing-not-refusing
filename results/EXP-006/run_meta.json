@@ -154,6 +154,21 @@
       "n_perm": 20,
       "stage": "act2_libero",
       "wall_s": 3003.8
+    },
+    {
+      "step": "03_latency",
+      "time_utc": "2026-12-05T03:52:33+00:00",
+      "git_commit": "7c0bd0694174e4ba5baa73afd4ebb97e3df11ea7-dirty",
+      "config_path": "configs/exp006.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n_timed": 50,
+      "max_act_diff": 0.0,
+      "max_score_diff": 8.881784197001252e-15,
+      "gpu": "NVIDIA A40"
     }
   ]
 }
