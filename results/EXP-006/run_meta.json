@@ -192,6 +192,18 @@
         "judge_google",
         "action"
       ]
+    },
+    {
+      "step": "07_sanity",
+      "time_utc": "2026-12-05T04:12:28+00:00",
+      "git_commit": "0c7e47967f6b79de978dad66c665ee2685918406-dirty",
+      "config_path": "configs/exp006.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n_checks": 19
     }
   ]
 }
