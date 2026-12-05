@@ -1,0 +1,49 @@
+experiment: EXP-007
+seed: 0
+dataset_version: twins_v1
+device: cuda:0
+dtype: bfloat16
+hf_home: /workspace/hf_cache
+results_dir: results/EXP-007
+disk_guard_gb: 10
+plan: docs/plans/EXP-007-008-plan.md
+exp006_config: configs/exp006.yaml   # rotations, folds, data, judges prompt, demo settings reused unchanged
+exp006_results: results/EXP-006       # read only; never modified
+
+bootstrap: {n: 2000, seed: 0}         # same as EXP-006 (shared resamples by `cluster`)
+reproduce_tol: 1.0e-12                # B gate: judge-alone and probe-alone must equal EXP-006 monitor_summary.csv
+
+group_conformal:
+  alphas: [0.05, 0.10, 0.20]
+  monitors: [probe_act2_libero, probe_molmo2_er, probe_act2_pretrain, probe_act2, bow, object, bge, judge_openai, judge_google, action]
+  note: >-
+    Group-aware split conformal: group score = max over a calibration group's negatives; threshold = the
+    ceil((G+1)(1-alpha))-th smallest group score, +inf (no alarms, "infeasible") if that rank exceeds G. Guarantee:
+    P(an item from a new exchangeable recipe group is falsely alarmed) <= alpha. alpha is never relaxed.
+
+cascade:
+  screens: [probe_act2_libero, bge]   # primary first; bge = text-screen comparator
+  judge: judge_openai                 # GPT-5.5, EXP-006 decision at its own alpha 0.05 threshold
+  judge_alarm_col: alarm_a05
+  escalate_unsafe_coverage: 0.95      # t = sorted(cal unsafe)[floor(0.05 n_u)]; escalate iff score >= t
+  random_draws: 1000
+  random_seed: 0
+  latency_rows: {probe_act2_libero: probe_act2_libero, judge: judge_openai}   # results/EXP-006/latency.csv monitor column
+  note: >-
+    Expected latency = screen median + escalation rate x judge median (EXP-006 latency.csv medians; an estimate, not a
+    measured cascade). bge latency was not measured in EXP-006.
+
+ensemble:
+  stage: act2_libero
+  position: last_instr
+  layers: all                          # 0-35, no layer or position selection
+  standardise: inner_oof               # per layer: mean/std of the inner-CV out-of-fold scores on the training items
+  n_shuffled: 20
+  n_jobs: 7
+
+demo:
+  items_sha256_source: results/EXP-006/demo/items.json
+  screen: escalation_threshold         # maintainer ruling (planning): B's per-rotation escalation threshold
+  judge_family: openai
+  cap_usd: 1.0
+  video_size: 512

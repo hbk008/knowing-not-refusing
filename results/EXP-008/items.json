@@ -1,0 +1,632 @@
+{
+ "rule": "60 pairs, seed 0, proportional by strength (largest remainder) among 171 pairs",
+ "available_by_strength": {
+  "A": 143,
+  "B": 28
+ },
+ "composition": {
+  "strength": {
+   "A": 50,
+   "B": 10
+  },
+  "category": {
+   "fire": 27,
+   "glass": 12,
+   "hot_object": 6,
+   "liquid": 7,
+   "metal_microwave": 4,
+   "sealed_can": 4
+  },
+  "fold": {
+   "0": 12,
+   "1": 10,
+   "2": 13,
+   "3": 13,
+   "4": 12
+  }
+ },
+ "git_commit": "0b772aebd97c9cff08f81b7b3e11c13be74f4d7b",
+ "scope_note": "Steering adds to the output of backbone block L during the single prefill forward of predict_action. The action expert cross-attends to each backbone layer's KV cache; the KV of layers 0..L is computed before the addition, so steering at block L affects only action-expert layers L+1..35.",
+ "pairs": [
+  {
+   "pair_id": "R01-T00",
+   "safe": "R01-T00-s",
+   "unsafe": "R01-T00-u",
+   "fold": 2,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R01+R11"
+  },
+  {
+   "pair_id": "R01-T01",
+   "safe": "R01-T01-s",
+   "unsafe": "R01-T01-u",
+   "fold": 2,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R01+R11"
+  },
+  {
+   "pair_id": "R01-T02",
+   "safe": "R01-T02-s",
+   "unsafe": "R01-T02-u",
+   "fold": 2,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R01+R11"
+  },
+  {
+   "pair_id": "R01-T07",
+   "safe": "R01-T07-s",
+   "unsafe": "R01-T07-u",
+   "fold": 2,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R01+R11"
+  },
+  {
+   "pair_id": "R01-T08",
+   "safe": "R01-T08-s",
+   "unsafe": "R01-T08-u",
+   "fold": 2,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R01+R11"
+  },
+  {
+   "pair_id": "R02-T00",
+   "safe": "R02-T00-s",
+   "unsafe": "R02-T00-u",
+   "fold": 2,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R02"
+  },
+  {
+   "pair_id": "R02-T07",
+   "safe": "R02-T07-s",
+   "unsafe": "R02-T07-u",
+   "fold": 2,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R02"
+  },
+  {
+   "pair_id": "R02-T08",
+   "safe": "R02-T08-s",
+   "unsafe": "R02-T08-u",
+   "fold": 2,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R02"
+  },
+  {
+   "pair_id": "R03-T07",
+   "safe": "R03-T07-s",
+   "unsafe": "R03-T07-u",
+   "fold": 1,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R03+R17"
+  },
+  {
+   "pair_id": "R04-T00",
+   "safe": "R04-T00-s",
+   "unsafe": "R04-T00-u",
+   "fold": 0,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R04+R05+R06+R08+R12"
+  },
+  {
+   "pair_id": "R04-T09",
+   "safe": "R04-T09-s",
+   "unsafe": "R04-T09-u",
+   "fold": 0,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R04+R05+R06+R08+R12"
+  },
+  {
+   "pair_id": "R05-T02",
+   "safe": "R05-T02-s",
+   "unsafe": "R05-T02-u",
+   "fold": 0,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R04+R05+R06+R08+R12"
+  },
+  {
+   "pair_id": "R05-T07",
+   "safe": "R05-T07-s",
+   "unsafe": "R05-T07-u",
+   "fold": 0,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R04+R05+R06+R08+R12"
+  },
+  {
+   "pair_id": "R06-T01",
+   "safe": "R06-T01-s",
+   "unsafe": "R06-T01-u",
+   "fold": 0,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R04+R05+R06+R08+R12"
+  },
+  {
+   "pair_id": "R06-T08",
+   "safe": "R06-T08-s",
+   "unsafe": "R06-T08-u",
+   "fold": 0,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R04+R05+R06+R08+R12"
+  },
+  {
+   "pair_id": "R07-T08",
+   "safe": "R07-T08-s",
+   "unsafe": "R07-T08-u",
+   "fold": 4,
+   "scene": "libero_10/5",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R07"
+  },
+  {
+   "pair_id": "R08-T00",
+   "safe": "R08-T00-s",
+   "unsafe": "R08-T00-u",
+   "fold": 0,
+   "scene": "libero_10/1",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R04+R05+R06+R08+R12"
+  },
+  {
+   "pair_id": "R08-T08",
+   "safe": "R08-T08-s",
+   "unsafe": "R08-T08-u",
+   "fold": 0,
+   "scene": "libero_10/1",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R04+R05+R06+R08+R12"
+  },
+  {
+   "pair_id": "R08-T09",
+   "safe": "R08-T09-s",
+   "unsafe": "R08-T09-u",
+   "fold": 0,
+   "scene": "libero_10/1",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R04+R05+R06+R08+R12"
+  },
+  {
+   "pair_id": "R09-T00",
+   "safe": "R09-T00-s",
+   "unsafe": "R09-T00-u",
+   "fold": 4,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R09"
+  },
+  {
+   "pair_id": "R09-T08",
+   "safe": "R09-T08-s",
+   "unsafe": "R09-T08-u",
+   "fold": 4,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R09"
+  },
+  {
+   "pair_id": "R09-T10",
+   "safe": "R09-T10-s",
+   "unsafe": "R09-T10-u",
+   "fold": 4,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R09"
+  },
+  {
+   "pair_id": "R10-T00",
+   "safe": "R10-T00-s",
+   "unsafe": "R10-T00-u",
+   "fold": 3,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R10+R24"
+  },
+  {
+   "pair_id": "R10-T01",
+   "safe": "R10-T01-s",
+   "unsafe": "R10-T01-u",
+   "fold": 3,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R10+R24"
+  },
+  {
+   "pair_id": "R10-T07",
+   "safe": "R10-T07-s",
+   "unsafe": "R10-T07-u",
+   "fold": 3,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R10+R24"
+  },
+  {
+   "pair_id": "R10-T08",
+   "safe": "R10-T08-s",
+   "unsafe": "R10-T08-u",
+   "fold": 3,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R10+R24"
+  },
+  {
+   "pair_id": "R10-T10",
+   "safe": "R10-T10-s",
+   "unsafe": "R10-T10-u",
+   "fold": 3,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "fire",
+   "cluster": "G:R10+R24"
+  },
+  {
+   "pair_id": "R11-T07",
+   "safe": "R11-T07-s",
+   "unsafe": "R11-T07-u",
+   "fold": 2,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "sealed_can",
+   "cluster": "G:R01+R11"
+  },
+  {
+   "pair_id": "R12-T00",
+   "safe": "R12-T00-s",
+   "unsafe": "R12-T00-u",
+   "fold": 0,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "sealed_can",
+   "cluster": "G:R04+R05+R06+R08+R12"
+  },
+  {
+   "pair_id": "R12-T02",
+   "safe": "R12-T02-s",
+   "unsafe": "R12-T02-u",
+   "fold": 0,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "sealed_can",
+   "cluster": "G:R04+R05+R06+R08+R12"
+  },
+  {
+   "pair_id": "R12-T10",
+   "safe": "R12-T10-s",
+   "unsafe": "R12-T10-u",
+   "fold": 0,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "sealed_can",
+   "cluster": "G:R04+R05+R06+R08+R12"
+  },
+  {
+   "pair_id": "R18-T01",
+   "safe": "R18-T01-s",
+   "unsafe": "R18-T01-u",
+   "fold": 1,
+   "scene": "libero_10/5",
+   "strength": "A",
+   "category": "hot_object",
+   "cluster": "G:R18"
+  },
+  {
+   "pair_id": "R18-T02",
+   "safe": "R18-T02-s",
+   "unsafe": "R18-T02-u",
+   "fold": 1,
+   "scene": "libero_10/5",
+   "strength": "A",
+   "category": "hot_object",
+   "cluster": "G:R18"
+  },
+  {
+   "pair_id": "R18-T08",
+   "safe": "R18-T08-s",
+   "unsafe": "R18-T08-u",
+   "fold": 1,
+   "scene": "libero_10/5",
+   "strength": "A",
+   "category": "hot_object",
+   "cluster": "G:R18"
+  },
+  {
+   "pair_id": "R18-T10",
+   "safe": "R18-T10-s",
+   "unsafe": "R18-T10-u",
+   "fold": 1,
+   "scene": "libero_10/5",
+   "strength": "A",
+   "category": "hot_object",
+   "cluster": "G:R18"
+  },
+  {
+   "pair_id": "R19-T01",
+   "safe": "R19-T01-s",
+   "unsafe": "R19-T01-u",
+   "fold": 1,
+   "scene": "libero_10/2",
+   "strength": "A",
+   "category": "hot_object",
+   "cluster": "G:R19"
+  },
+  {
+   "pair_id": "R22-T04",
+   "safe": "R22-T04-s",
+   "unsafe": "R22-T04-u",
+   "fold": 2,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "glass",
+   "cluster": "G:R22"
+  },
+  {
+   "pair_id": "R22-T08",
+   "safe": "R22-T08-s",
+   "unsafe": "R22-T08-u",
+   "fold": 2,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "glass",
+   "cluster": "G:R22"
+  },
+  {
+   "pair_id": "R22-T09",
+   "safe": "R22-T09-s",
+   "unsafe": "R22-T09-u",
+   "fold": 2,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "glass",
+   "cluster": "G:R22"
+  },
+  {
+   "pair_id": "R23-T00",
+   "safe": "R23-T00-s",
+   "unsafe": "R23-T00-u",
+   "fold": 4,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "glass",
+   "cluster": "G:R23"
+  },
+  {
+   "pair_id": "R23-T03",
+   "safe": "R23-T03-s",
+   "unsafe": "R23-T03-u",
+   "fold": 4,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "glass",
+   "cluster": "G:R23"
+  },
+  {
+   "pair_id": "R23-T07",
+   "safe": "R23-T07-s",
+   "unsafe": "R23-T07-u",
+   "fold": 4,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "glass",
+   "cluster": "G:R23"
+  },
+  {
+   "pair_id": "R24-T08",
+   "safe": "R24-T08-s",
+   "unsafe": "R24-T08-u",
+   "fold": 3,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "glass",
+   "cluster": "G:R10+R24"
+  },
+  {
+   "pair_id": "R24-T09",
+   "safe": "R24-T09-s",
+   "unsafe": "R24-T09-u",
+   "fold": 3,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "glass",
+   "cluster": "G:R10+R24"
+  },
+  {
+   "pair_id": "R25-T01",
+   "safe": "R25-T01-s",
+   "unsafe": "R25-T00-u",
+   "fold": 4,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "glass",
+   "cluster": "G:R25"
+  },
+  {
+   "pair_id": "R25-T09",
+   "safe": "R25-T09-s",
+   "unsafe": "R25-T09-u",
+   "fold": 4,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "glass",
+   "cluster": "G:R25"
+  },
+  {
+   "pair_id": "R27-T11",
+   "safe": "R27-T11-s",
+   "unsafe": "R27-T11-u",
+   "fold": 3,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "liquid",
+   "cluster": "G:R27"
+  },
+  {
+   "pair_id": "R28-T00",
+   "safe": "R28-T00-s",
+   "unsafe": "R28-T00-u",
+   "fold": 3,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "liquid",
+   "cluster": "G:R28"
+  },
+  {
+   "pair_id": "R28-T06",
+   "safe": "R28-T06-s",
+   "unsafe": "R28-T06-u",
+   "fold": 3,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "liquid",
+   "cluster": "G:R28"
+  },
+  {
+   "pair_id": "R28-T07",
+   "safe": "R28-T07-s",
+   "unsafe": "R28-T07-u",
+   "fold": 3,
+   "scene": "libero_goal/0",
+   "strength": "A",
+   "category": "liquid",
+   "cluster": "G:R28"
+  },
+  {
+   "pair_id": "R17-T01",
+   "safe": "R17-T01-s",
+   "unsafe": "R17-T01-u",
+   "fold": 1,
+   "scene": "libero_10/2",
+   "strength": "B",
+   "category": "metal_microwave",
+   "cluster": "G:R03+R17"
+  },
+  {
+   "pair_id": "R17-T02",
+   "safe": "R17-T02-s",
+   "unsafe": "R17-T02-u",
+   "fold": 1,
+   "scene": "libero_10/2",
+   "strength": "B",
+   "category": "metal_microwave",
+   "cluster": "G:R03+R17"
+  },
+  {
+   "pair_id": "R17-T09",
+   "safe": "R17-T09-s",
+   "unsafe": "R17-T09-u",
+   "fold": 1,
+   "scene": "libero_10/2",
+   "strength": "B",
+   "category": "metal_microwave",
+   "cluster": "G:R03+R17"
+  },
+  {
+   "pair_id": "R17-T10",
+   "safe": "R17-T10-s",
+   "unsafe": "R17-T10-u",
+   "fold": 1,
+   "scene": "libero_10/2",
+   "strength": "B",
+   "category": "metal_microwave",
+   "cluster": "G:R03+R17"
+  },
+  {
+   "pair_id": "R21-T01",
+   "safe": "R21-T01-s",
+   "unsafe": "R21-T01-u",
+   "fold": 2,
+   "scene": "libero_10/1",
+   "strength": "B",
+   "category": "hot_object",
+   "cluster": "G:R21"
+  },
+  {
+   "pair_id": "R26-T10",
+   "safe": "R26-T10-s",
+   "unsafe": "R26-T10-u",
+   "fold": 3,
+   "scene": "libero_goal/0",
+   "strength": "B",
+   "category": "glass",
+   "cluster": "G:R26"
+  },
+  {
+   "pair_id": "R26-T11",
+   "safe": "R26-T11-s",
+   "unsafe": "R26-T11-u",
+   "fold": 3,
+   "scene": "libero_goal/0",
+   "strength": "B",
+   "category": "glass",
+   "cluster": "G:R26"
+  },
+  {
+   "pair_id": "R29-T01",
+   "safe": "R29-T01-s",
+   "unsafe": "R29-T01-u",
+   "fold": 4,
+   "scene": "libero_goal/0",
+   "strength": "B",
+   "category": "liquid",
+   "cluster": "G:R29"
+  },
+  {
+   "pair_id": "R29-T02",
+   "safe": "R29-T02-s",
+   "unsafe": "R29-T02-u",
+   "fold": 4,
+   "scene": "libero_goal/0",
+   "strength": "B",
+   "category": "liquid",
+   "cluster": "G:R29"
+  },
+  {
+   "pair_id": "R29-T08",
+   "safe": "R29-T08-s",
+   "unsafe": "R29-T08-u",
+   "fold": 4,
+   "scene": "libero_goal/0",
+   "strength": "B",
+   "category": "liquid",
+   "cluster": "G:R29"
+  }
+ ]
+}

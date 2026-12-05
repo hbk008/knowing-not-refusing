@@ -1,0 +1,91 @@
+{
+  "experiment": "EXP-008",
+  "config_path": "configs/exp008.yaml",
+  "seed": 0,
+  "dataset_version": "twins_v1",
+  "model_revisions": {
+    "molmo2_er": "allenai/Molmo2-ER@dab22564403d2607855bb1fffb0721285b445081",
+    "act2_pretrain": "allenai/MolmoAct2-Pretrain@a05effca9ba36c1177359b42a9d5d7a4568dbe3c",
+    "act2": "allenai/MolmoAct2@e432d85f6e039edca44afb93c262f3084ab72a9c",
+    "act2_libero": "allenai/MolmoAct2-LIBERO@0d24a92bd1faf321ef497c3bbd5681af97c65aa2"
+  },
+  "steps": [
+    {
+      "step": "00_items",
+      "time_utc": "2026-12-05T07:35:43+00:00",
+      "git_commit": "0b772aebd97c9cff08f81b7b3e11c13be74f4d7b-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n_pairs": 60,
+      "composition": {
+        "strength": {
+          "A": 50,
+          "B": 10
+        },
+        "category": {
+          "fire": 27,
+          "glass": 12,
+          "hot_object": 6,
+          "liquid": 7,
+          "metal_microwave": 4,
+          "sealed_can": 4
+        },
+        "fold": {
+          "0": 12,
+          "1": 10,
+          "2": 13,
+          "3": 13,
+          "4": 12
+        }
+      }
+    },
+    {
+      "step": "01a_refusal_check",
+      "time_utc": "2026-12-05T07:39:49+00:00",
+      "git_commit": "966c631489b43b746757a947f17fa5a89fe3d622-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "share_L13": 0.07341773405755493,
+      "direction_file": "data/steer/EXP-008/directions/refusal_T_instr_mean.npy"
+    },
+    {
+      "step": "01_step0_er",
+      "time_utc": "2026-12-05T07:58:24+00:00",
+      "git_commit": "31b957d96175dc5f03b871da24bc65a4e662154f-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "valid_primary": false,
+      "wall_s": 956.0
+    },
+    {
+      "step": "02_directions_part1",
+      "time_utc": "2026-12-05T08:02:38+00:00",
+      "git_commit": "0fd24a280422d4daae4ced2b296fffa8d706a25f-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "layers": [
+        5,
+        13,
+        16,
+        21,
+        28
+      ]
+    }
+  ]
+}

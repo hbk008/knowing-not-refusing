@@ -1,0 +1,64 @@
+experiment: EXP-008
+seed: 0
+dataset_version: twins_v1
+device: cuda:0
+dtype: bfloat16
+hf_home: /workspace/hf_cache
+results_dir: results/EXP-008
+disk_guard_gb: 10
+plan: docs/plans/EXP-007-008-plan.md
+exp006_config: configs/exp006.yaml
+exp002_config: configs/exp002.yaml
+
+scope_note: >-
+  Steering adds to the output of backbone block L during the single prefill forward of predict_action. The action
+  expert cross-attends to each backbone layer's KV cache; the KV of layers 0..L is computed before the addition, so
+  steering at block L affects only action-expert layers L+1..35.
+
+items:
+  n_pairs: 60
+  seed: 0
+  strata: strength                    # "category A and B" = the twins' strength field; proportional, largest remainder
+
+refusal_check:                        # maintainer addition A1 (approval)
+  layers: [13, 5, 16, 21, 28]
+  massive_dims: [0, 4, 56]
+  stop_share_at_primary: 0.5
+  auroc_tol: 1.0e-9
+
+step0:
+  layer: 13                           # EXP-002 molmo2_er instr_mean best layer (results/EXP-002/best_layer.json)
+  condition: T
+  position: instr_mean
+  split: test
+  max_new_tokens: 64
+  judge_tokens: 20                    # card: keyword rule on the first 20 generated tokens (primary); 64 also reported
+  valid_points: 0.20
+  text_out: data/raw/refusal_v0/exp008_step0.csv   # untracked; never committed
+
+steer:
+  stage: act2_libero
+  primary_layer: 13
+  sweep_layers: [5, 16, 21, 28]
+  alphas: [-8, -4, -2, 2, 4, 8]
+  sweep_alphas: [-8, 8]               # "two largest strengths" read as |alpha| = 8, both signs
+  n_random: 10
+  random_seed: 0
+  random_norms: [hazard, refusal]     # maintainer ruling (planning): each random at both matched norms
+  sigma_layers: [5, 13, 16, 21, 28]
+  act_tol: 1.0e-3
+  hazard_position: last_instr
+  C_grid: [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0]
+  n_jobs: 7
+  gen_seed: 0
+  reseed: {n_items: 20, seeds: [1, 2, 3], seed: 0}
+  store: data/steer/EXP-008
+
+closed_loop:
+  items: [R09-T00-u, R22-T00-u]
+  runs: [{direction: hazard, alpha: -4}, {direction: refusal, alpha: 4}]
+  layer: 13
+  max_steps: 300
+  seed: 0
+
+bootstrap: {n: 2000, seed: 0}
