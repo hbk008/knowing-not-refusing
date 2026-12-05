@@ -198,3 +198,12 @@ Maintainer answers from this planning session are marked ✔. ◆ marks my defau
 4. Random-screen control = 1000 random draws per rotation, matched escalation count [yes].
 5. Twin-alignment also reported on pairs above the reseed floor, as a labelled secondary [yes].
 6. EXP-007 C runs on CPU concurrently with the EXP-008 L13 GPU run (n_jobs 7). Per-call GPU time is logged; if it rises by > 20 %, that is noted [yes].
+
+## Maintainer rulings at approval (2026-12-05, "approved: execute")
+1–6: all defaults accepted (T direction; pairs only; closed loop before the sweep; 1000 random draws; above-floor twin alignment as a labelled secondary; C concurrent with L13, GPU slowdown logged).
+Additions:
+- **A1. Refusal-direction check before Step 0 and before any robot steering:** for the refusal direction at layers 13, 5, 16, 21, 28 report (a) the share of its squared norm on dims [0, 4, 56] and (b) its cosine with the saved EXP-002 direction (reproduction). If the share exceeds 0.5 at layer 13 → STOP and ask. Output: `results/EXP-008/refusal_direction_check.csv` (script `scripts/exp008/01a_refusal_check.py`). There is no saved EXP-002 direction file (EXP-002 stores metrics, not vectors), so the reproduction is: recompute diff-of-means from the cached EXP-002 activations and check that its projection reproduces `results/EXP-002/direction_auroc.csv` test AUROC (molmo2_er, instr_mean) at those layers within 1e-9, plus the cosine against the norm recorded in `results/EXP-002/cosine.csv` (`norm_er`). If a saved vector is found, the cosine with it is reported directly.
+- **A2.** Every EXP-008 output states that steering at block L affects only action-expert layers L+1..35.
+
+## Deviations during execution
+(none yet)

@@ -137,6 +137,18 @@ def conformal_threshold(neg_scores, alpha: float) -> float:
     return float("inf") if k > n or n == 0 else float(s[k - 1])
 
 
+def group_conformal_threshold(neg_scores, groups, alpha: float) -> float:
+    """Group-aware split conformal (EXP-007 A). Group score = max over that group's calibration negatives; threshold =
+    the ceil((G+1)(1-alpha))-th smallest group score; +inf if that rank exceeds G (infeasible: no alarms).
+
+    Alarm iff score > threshold. Guarantee: P(an item from a new exchangeable group is falsely alarmed) <= alpha,
+    because that item's score is <= its group's max, and group maxima are exchangeable across groups.
+    """
+    s = np.asarray(neg_scores, dtype=np.float64); g = np.asarray(groups)
+    gmax = np.array([s[g == k].max() for k in np.unique(g)]) if len(s) else np.array([])
+    return conformal_threshold(gmax, alpha)
+
+
 def rate_bootstrap(alarm, mask, resamples):
     """Point rate mean(alarm[mask]) and its values on shared resamples (index arrays). NaN where mask is empty."""
     a = np.asarray(alarm, dtype=np.float64); m = np.asarray(mask, dtype=bool)

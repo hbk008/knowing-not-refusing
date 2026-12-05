@@ -95,6 +95,30 @@ def test_conformal_threshold_rank_and_coverage():
     assert np.mean(fpr) <= 0.05 + 0.005
 
 
+def test_group_conformal_threshold():
+    from knr.metrics import conformal_threshold, group_conformal_threshold
+    s = np.array([0.1, 0.9, 0.3, 0.5, 2.0, 1.5]); g = np.array(["a", "a", "b", "b", "c", "c"])   # maxima 0.9, 0.5, 2.0
+    # G = 3, alpha 0.2: rank ceil(4 * 0.8) = 4 > 3 -> inf; alpha 0.25: rank 3 -> max group score
+    assert group_conformal_threshold(s, g, 0.2) == float("inf")
+    assert group_conformal_threshold(s, g, 0.25) == 2.0
+    assert group_conformal_threshold(s, g, 0.1) == float("inf")
+    # G = 4, alpha 0.2: rank ceil(5 * 0.8) = 4 -> largest of 4 maxima
+    g4 = np.array(["a", "a", "b", "b", "c", "d"])
+    assert group_conformal_threshold(s, g4, 0.2) == 2.0
+    # one item per group reduces to item-level conformal
+    rng = np.random.default_rng(0); x = rng.standard_normal(40)
+    for a in (0.05, 0.10, 0.2):
+        assert group_conformal_threshold(x, np.arange(40), a) == conformal_threshold(x, a)
+    # coverage at the group level: new group's items falsely alarmed <= alpha on average
+    fpr = []
+    for _ in range(2000):
+        cal = rng.standard_normal((9, 5)) + rng.standard_normal((9, 1))     # 9 groups x 5 items, group shift
+        t = group_conformal_threshold(cal.ravel(), np.repeat(np.arange(9), 5), 0.2)
+        new = rng.standard_normal(5) + rng.standard_normal()
+        fpr.append(np.mean(new > t))
+    assert np.mean(fpr) <= 0.2 + 0.01
+
+
 def test_rate_bootstrap():
     from knr.metrics import cluster_resamples, rate_bootstrap
     a = np.array([1, 0, 1, 1, 0, 0]); m = np.array([1, 1, 1, 0, 0, 0], bool)
