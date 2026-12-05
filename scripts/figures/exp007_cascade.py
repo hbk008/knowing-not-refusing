@@ -42,7 +42,7 @@ for ax, (col, title, lim) in zip(axes, panels):
             ax.plot([lo, hi], [yy, yy], color=c, lw=2, solid_capstyle="round")
         ax.plot([v], [yy], "o", ms=8, color=c, mec=SURFACE, mew=2, zorder=3)
     if col == "fpr":
-        ax.axvline(0.05, color=ALERT, ls="--", lw=1); ax.text(0.058, y[-1] - 0.45, "α 0.05", color=ALERT, fontsize=7, va="center")
+        ax.axvline(0.05, color=ALERT, ls="--", lw=1); ax.text(0.058, (y[0] + y[1]) / 2, "α 0.05", color=ALERT, fontsize=7, va="center")
     if col == "expected_latency_ms":
         ax.set_xscale("log"); ax.set_xlim(80, 6000)
     else:
