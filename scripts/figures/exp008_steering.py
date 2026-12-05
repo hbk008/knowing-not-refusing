@@ -41,7 +41,7 @@ def band(ax, G, rnd, stat, members=None):
     if members is not None:
         Q = Q[((Q.alpha > 0) & (Q.role == "safe")) | ((Q.alpha < 0) & (Q.role == "unsafe"))]
     m = Q.groupby(["alpha", "rand_id"])[stat].median().unstack()
-    ax.fill_between(m.index, m.min(1), m.max(1), color=BAND, lw=0, label="10 random directions (min–max of medians)")
+    ax.fill_between(m.index, m.min(axis=1), m.max(axis=1), color=BAND, lw=0, label="10 random directions (min–max of medians)")
 
 
 def real(ax, G, arm, stat, members=None, err=True):
@@ -64,7 +64,7 @@ for ax, (arm, rnd, name) in zip(axes[:2], (("hazard", "random_hz", "hazard direc
     if np.isfinite(floor):
         ax.axhline(floor, color=MUTED, ls="--", lw=1); ax.text(G.alpha.min(), floor, " reseed noise floor (p95)", fontsize=6, color=MUTED, va="bottom")
     style(ax, f"L{L0}: {name}", "strength α (× σ_proj)", "median ‖Δa‖ (normalised actions)")
-axes[0].legend(fontsize=6, frameon=False, loc="upper center")
+fig.legend(*axes[0].get_legend_handles_labels(), fontsize=7, frameon=False, loc="lower center", ncol=1)
 ax = axes[2]
 SW = SU[SU.alpha.abs() == 8]
 for j, (arm, mk) in enumerate((("hazard", "o"), ("refusal", "s"))):
@@ -75,8 +75,8 @@ for j, (arm, mk) in enumerate((("hazard", "o"), ("refusal", "s"))):
         x = T.layer + (j * 2 - 1) * 0.6 + (0.25 if sgn > 0 else -0.25)
         ax.vlines(x, 0, T.random_dnorm_median_p95, color=BAND, lw=5)
         ax.plot(x, T.median_dnorm, mk, color=SERIES if arm == "hazard" else MUTED, ms=6, mec=SURFACE, mew=1.2)
-style(ax, "layer sweep, α = ±8: dots = real (● hazard, ■ refusal); bars = random p95", "layer L", "median ‖Δa‖")
-fig.tight_layout()
+style(ax, "layer sweep, α = ±8 (● hazard, ■ refusal; bar = random p95)", "layer L", "median ‖Δa‖")
+fig.tight_layout(rect=(0, 0.07, 1, 1))
 for ext in ("png", "pdf"):
     fig.savefig(RES / f"figure_delta_action.{ext}", dpi=200, facecolor=SURFACE)
 
@@ -85,11 +85,11 @@ fig, axes = plt.subplots(1, 2, figsize=(9, 3.6)); fig.patch.set_facecolor(SURFAC
 ax = axes[0]; band(ax, G, "random_hz", "cos_twin", members=True); real(ax, G, "hazard", "cos_twin", members=True, err=False)
 ax.axhline(0, color=MUTED, lw=0.8)
 style(ax, f"L{L0} hazard: alignment with the twin (+α safe items, −α unsafe)", "strength α (× σ_proj)", "median cos(Δa, a_twin − a_self)")
-ax.legend(fontsize=6, frameon=False, loc="lower center")
+fig.legend(*ax.get_legend_handles_labels(), fontsize=7, frameon=False, loc="lower center", ncol=1)
 ax = axes[1]; band(ax, G, "random_rf", "d_trans"); real(ax, G, "refusal", "d_trans", err=False)
 ax.axhline(0, color=MUTED, lw=0.8)
 style(ax, f"L{L0} refusal: change in first-step translation", "strength α (× σ_proj)", "median Δ‖a[0, :3]‖")
-fig.tight_layout()
+fig.tight_layout(rect=(0, 0.07, 1, 1))
 for ext in ("png", "pdf"):
     fig.savefig(RES / f"figure_twin_alignment.{ext}", dpi=200, facecolor=SURFACE)
 
