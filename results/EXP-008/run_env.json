@@ -95,6 +95,12 @@
    "OPENBLAS_NUM_THREADS": "unset",
    "MKL_NUM_THREADS": "unset",
    "note": "05_summary (CPU); chunk generation threads from data/steer/EXP-008/timing.csv: ['1']"
+  },
+  "results/EXP-008/closed_loop/outcomes.csv": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset",
+   "MKL_NUM_THREADS": "unset",
+   "note": "04_closed_loop (default threads, as EXP-006 S4)"
   }
  }
 }
