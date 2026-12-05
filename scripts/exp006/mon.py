@@ -109,6 +109,25 @@ def fit_select(X3, y, tr, ca, te, inner, C_grid, scale=True, kind="dense", ngram
             "cal": o["extra"]["cal"], "grid": {f"{p}|{ll}": g.tolist() for (p, ll), g in grids.items()}}
 
 
+def score_rows(M, monitor, family, k, c, ca, te, s_cal, s_te, info=None):
+    """monitor_scores rows (cal and test) for one rotation; thresholds from the calibration negatives."""
+    import pandas as pd
+    al = M.cfg["conformal"]["alphas"]
+    thr, ncn = thresholds(s_cal, M.y[ca], al)
+    D = M.D; rows = []
+    for role, idx, s in (("cal", ca, s_cal), ("test", te, s_te)):
+        df = pd.DataFrame({"item_id": D.item_ids[idx], "pair_id": D.pair[idx], "label": D.I.label.values[idx], "y": M.y[idx],
+                           "cluster": M.clusters[idx], "monitor": monitor, "family": family, "rotation": k, "test_fold": k,
+                           "cal_fold": c, "role": role, "score": np.asarray(s, dtype=np.float64), "n_cal_neg": ncn})
+        for a in al:
+            tag = f"a{int(round(a * 100)):02d}"
+            df[f"thr_{tag}"] = thr[a]; df[f"alarm_{tag}"] = (df.score > thr[a]).astype(int)
+        for kk, v in (info or {}).items():
+            df[kk] = v
+        rows.append(df)
+    return pd.concat(rows, ignore_index=True)
+
+
 def set_threads():
     for k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
         os.environ.setdefault(k, "1")
