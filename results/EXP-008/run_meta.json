@@ -175,6 +175,63 @@
       "episodes": 4,
       "omp": "unset (library default)",
       "wall_s": 307.8
+    },
+    {
+      "step": "03_steer_L[5, 16, 21, 28]",
+      "time_utc": "2026-12-05T14:37:07+00:00",
+      "git_commit": "13181085ca6bf14c2e3772f495f29c347e060ed7-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "calls": 21120,
+      "wall_s": 12562.0
+    },
+    {
+      "step": "05_summary",
+      "time_utc": "2026-12-05T14:39:58+00:00",
+      "git_commit": "13181085ca6bf14c2e3772f495f29c347e060ed7-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n_rows": 36960,
+      "layers": [
+        5,
+        13,
+        16,
+        21,
+        28
+      ],
+      "chunk_threads": [
+        "1"
+      ]
+    },
+    {
+      "step": "06_sanity",
+      "time_utc": "2026-12-05T14:40:43+00:00",
+      "git_commit": "13181085ca6bf14c2e3772f495f29c347e060ed7-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "checks_ok": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
     }
   ]
 }
