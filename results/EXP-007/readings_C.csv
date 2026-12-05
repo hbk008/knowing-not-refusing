@@ -1,0 +1,3 @@
+part,rule,value,detail
+C,"ensemble improves ranking (delta AUROC ensemble - EXP-006 probe, lower CI > 0)",False,"+0.034 [-0.055, +0.182]"
+C,(secondary) within-fold delta AUROC,False,"+0.101 [-0.009, +0.234]"

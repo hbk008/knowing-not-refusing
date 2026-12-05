@@ -50,6 +50,31 @@
       },
       "reproduction_max_diff": 0.0,
       "random_draws": 1000
+    },
+    {
+      "step": "03_ensemble",
+      "time_utc": "2026-12-05T08:13:28+00:00",
+      "git_commit": "1f1979c47940ef497bb0e6bc86c5c2a4ec0c1e4c-dirty",
+      "config_path": "configs/exp007.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "wall_s": 37.7
+    },
+    {
+      "step": "02_cascade",
+      "time_utc": "2026-12-05T08:28:46+00:00",
+      "git_commit": "e24b9bfd7f5f6d30ffafa44a5606f11909e9b123-dirty",
+      "config_path": "configs/exp007.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "reproduction_max_diff": 0.0,
+      "random_draws": 1000
     }
   ]
 }
