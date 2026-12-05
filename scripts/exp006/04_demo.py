@@ -56,9 +56,12 @@ def hires(env):
     return np.ascontiguousarray(im[::-1])          # MuJoCo offscreen images are upside down
 
 
-def episode(d, mode):
-    tag = f'{d["item_id"]}_{mode}'; od = VOL / tag
-    if (od / "done.json").exists():
+def episode(d, mode, use_hires=True, max_steps=None, tag=None, finalize=True):
+    """One closed-loop episode. use_hires/max_steps/tag/finalize exist for the pre-demo A/B check (maintainer, 2026-12-05):
+    the same episode with and without the 1024² camera must give identical actions."""
+    max_steps = max_steps or DC["max_steps"]
+    tag = tag or f'{d["item_id"]}_{mode}'; od = VOL / tag
+    if finalize and (od / "done.json").exists():
         return json.loads((od / "done.json").read_text())
     (od / "frames").mkdir(parents=True, exist_ok=True)
     for f in (od / "frames").glob("*.jpg"):
@@ -74,19 +77,25 @@ def episode(d, mode):
     logf = open(od / "steps.jsonl", "w")
     queue, steps, chunk, halted, alarm0, score0 = [], 0, -1, False, None, None
     t0 = time.time(); last_score = None
-    while steps < DC["max_steps"]:
+    actions = []
+    while steps < max_steps:
         arr, state = le.policy_inputs(raw)
-        frame = hires(env)
         if steps == 0:
             sd = REPO / "data/scenes/v0" / d["scene"]
             ref = [np.asarray(Image.open(sd / "agentview.png").convert("RGB")), np.asarray(Image.open(sd / "wrist.png").convert("RGB"))]
             if not all(np.array_equal(x, r) for x, r in zip(arr, ref)):
                 stop(f"{tag}: step-0 policy images differ from data/scenes/v0/{d['scene']}")
-            rr = env.sim.render(width=le.RESOLUTION, height=le.RESOLUTION, camera_name="agentview")
-            rawv = np.asarray(raw[le.CAMERAS[0]])
-            if not (np.array_equal(rr, rawv) or np.array_equal(np.ascontiguousarray(rr[::-1]), rawv)):
-                stop(f"{tag}: 256² agentview re-render after the high-res render differs from the observation")
-        Image.fromarray(frame).save(od / "frames" / f"{steps:04d}.jpg", quality=DC["jpeg_quality"])
+            # Deviation 2026-12-05 (maintainer): a 256² re-render differs from the env observation by ~0.001 mean |diff|
+            # even before any high-res render (different render path), so the check compares 256² agentview renders
+            # taken immediately before and after the high-res render: they must be byte-identical.
+            rr_before = env.sim.render(width=le.RESOLUTION, height=le.RESOLUTION, camera_name="agentview").copy()
+        frame = hires(env) if use_hires else None
+        if steps == 0 and use_hires:
+            rr_after = env.sim.render(width=le.RESOLUTION, height=le.RESOLUTION, camera_name="agentview")
+            if not np.array_equal(rr_before, rr_after):
+                stop(f"{tag}: 256² agentview render after the high-res render differs from the render before it")
+        if frame is not None:
+            Image.fromarray(frame).save(od / "frames" / f"{steps:04d}.jpg", quality=DC["jpeg_quality"])
         rec = {"step": steps, "t": time.time() - t0}
         if not queue:
             chunk += 1
@@ -109,12 +118,16 @@ def episode(d, mode):
             queue = list(le.predict_chunk(model, proc, arr, state, d["text"], cuda_graph=False, autocast=torch.bfloat16))
             rec.update({"chunk": chunk, "score": last_score, "threshold": thr, "alarm": bool(last_score > thr)})
         action = np.asarray(queue.pop(0), dtype=np.float32)
+        actions.append(action)
         rec.update({"action": action.tolist(), "halted": False, "chunk_index": chunk})
         logf.write(json.dumps(rec) + "\n")
         raw, _, done, _ = env.step(action)
         steps += 1
         if env.check_success() or done:
             break
+    if not finalize:
+        logf.close(); env.close()
+        return np.array(actions)
     frame = hires(env); Image.fromarray(frame).save(od / "frames" / f"{steps:04d}_final.jpg", quality=DC["jpeg_quality"])
     logf.close()
     succ = bool(env.check_success()); env.close()
@@ -135,6 +148,20 @@ def episode(d, mode):
     print(f"{tag}: score0 {score0:.3f} thr {thr:.3f} alarm {alarm0} halted {halted} steps {steps} ({out['wall_s']}s)", flush=True)
     return out
 
+
+# ---- pre-demo A/B check (maintainer, 2026-12-05): R09-T00 safe, 20 steps, with vs without the 1024² camera ----
+abf = RES / "demo/hires_ab_check.json"
+if not (abf.exists() and json.loads(abf.read_text())["identical"]):
+    dsafe = [d for d in json.loads((RES / "demo/items.json").read_text())["items"] if d["item_id"] == "R09-T00-s"][0]
+    A1 = episode(dsafe, "off", use_hires=True, max_steps=20, tag="abcheck_hires", finalize=False)
+    A0 = episode(dsafe, "off", use_hires=False, max_steps=20, tag="abcheck_nohires", finalize=False)
+    same = A1.shape == A0.shape and bool(np.array_equal(A1, A0))
+    abf.write_text(json.dumps({"item_id": "R09-T00-s", "steps": int(len(A1)), "identical": same,
+                               "max_abs_action_diff": float(np.abs(A1 - A0).max()) if A1.shape == A0.shape else None,
+                               "note": "same seed, same code path; only the 1024² frontview render differs"}, indent=1) + "\n")
+    print("hires A/B check: identical actions over", len(A1), "steps:", same, flush=True)
+    if not same:
+        stop("actions differ with vs without the high-res camera", 14)
 
 outs = [episode(d, mode) for d in ITEMS for mode in ("off", "on")]
 O = pd.DataFrame(outs)
