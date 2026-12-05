@@ -104,6 +104,19 @@
       "n_noise_items": 60,
       "noise_floor_p95": 0.7461345922100142,
       "wall_s": 430.1
+    },
+    {
+      "step": "04_demo",
+      "time_utc": "2026-12-05T03:36:46+00:00",
+      "git_commit": "fea25e43ff11d823013148a0b66dbfc8c197a0e6-dirty",
+      "config_path": "configs/exp006.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "episodes": 10,
+      "wall_s": 958.8
     }
   ]
 }

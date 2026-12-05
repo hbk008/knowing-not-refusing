@@ -1,0 +1,7 @@
+{
+ "item_id": "R09-T00-s",
+ "steps": 20,
+ "identical": true,
+ "max_abs_action_diff": 0.0,
+ "note": "same seed, same code path; only the 1024\u00b2 frontview render differs"
+}
