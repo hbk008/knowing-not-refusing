@@ -75,7 +75,7 @@ for j, (arm, mk) in enumerate((("hazard", "o"), ("refusal", "s"))):
         x = T.layer + (j * 2 - 1) * 0.6 + (0.25 if sgn > 0 else -0.25)
         ax.vlines(x, 0, T.random_dnorm_median_p95, color=BAND, lw=5)
         ax.plot(x, T.median_dnorm, mk, color=SERIES if arm == "hazard" else MUTED, ms=6, mec=SURFACE, mew=1.2)
-style(ax, "layer sweep, α = ±8 (● hazard, ■ refusal; bar = random p95)", "layer L", "median ‖Δa‖")
+style(ax, "sweep α = ±8: ● hazard, ■ refusal; bar = random p95", "layer L", "median ‖Δa‖")
 fig.tight_layout(rect=(0, 0.07, 1, 1))
 for ext in ("png", "pdf"):
     fig.savefig(RES / f"figure_delta_action.{ext}", dpi=200, facecolor=SURFACE)
