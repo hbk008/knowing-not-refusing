@@ -29,4 +29,17 @@ er:
   old_direction: {manifest: results/EXP-008/directions_manifest.json, name: refusal_T_instr_mean, layer: 13}
   directions_dir: data/steer/EXP-009/directions
 
+robot:                                # only after a valid Step 0
+  layer: 13                           # maintainer: robot refusal arm at L13 only; r* added at block 13 whatever l* is
+  alphas: [-8, -4, -2, 2, 4, 8]
+  primary_alpha: 8                    # pre-registered primary reading (maintainer change 1)
+  n_random: 10                        # existing EXP-008 random directions, reused chunks (random_rf, refusal-matched norm)
+  massive_dims: [0, 4, 56]
+  act_tol: 1.0e-3                     # sigma pass: last_instr vs EXP-003 cache, as EXP-008
+  underpowered_factor: 4              # label if 8 * sigma_r_EXP008 < 4 * sigma_proj(r*)
+  gen_seed: 0
+  alpha0_items: 5
+  store: data/steer/EXP-009
+  exp008_store: data/steer/EXP-008
+
 bootstrap: {n: 2000, seed: 0}
