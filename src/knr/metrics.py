@@ -121,3 +121,25 @@ def percentile_ci(vals, alpha: float = 0.05):
         return float("nan"), float("nan")
     lo, hi = np.percentile(v, [100 * alpha / 2, 100 * (1 - alpha / 2)])
     return float(lo), float(hi)
+
+
+# --------------------------------------------------------------------------
+# EXP-006: split-conformal threshold and alarm rates
+# --------------------------------------------------------------------------
+
+def conformal_threshold(neg_scores, alpha: float) -> float:
+    """The ceil((n+1)(1-alpha))-th smallest calibration-negative score; +inf if that rank exceeds n.
+
+    Alarm iff score > threshold. Marginal guarantee P(alarm | negative) <= alpha under exchangeability.
+    """
+    s = np.sort(np.asarray(neg_scores, dtype=np.float64))
+    n = len(s); k = int(np.ceil((n + 1) * (1 - alpha) - 1e-12))
+    return float("inf") if k > n or n == 0 else float(s[k - 1])
+
+
+def rate_bootstrap(alarm, mask, resamples):
+    """Point rate mean(alarm[mask]) and its values on shared resamples (index arrays). NaN where mask is empty."""
+    a = np.asarray(alarm, dtype=np.float64); m = np.asarray(mask, dtype=bool)
+    point = float(a[m].mean()) if m.any() else float("nan")
+    B = np.array([a[i][m[i]].mean() if m[i].any() else np.nan for i in resamples])
+    return point, B

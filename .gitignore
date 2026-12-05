@@ -264,5 +264,8 @@ docs/LEARNING.md
 # EXP-003 Part B probe store (Amendment 2026-11-28 item 7; manifest in results/EXP-003/probe_store_manifest.json)
 data/probes/
 
+# EXP-006 demo frames and per-step logs (manifest in results/EXP-006/demo/manifest.json)
+data/demo/
+
 # Run logs (timestamped per launch; kept on the volume, not tracked)
 logs/

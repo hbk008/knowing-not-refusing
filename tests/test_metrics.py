@@ -80,3 +80,23 @@ def test_auroc_columns_and_paired_bootstrap():
     assert all(len(r) == 40 for r in R)
     p, B = paired_auroc_bootstrap(S, y, R)
     assert B.shape == (50, 2) and np.allclose(p, a)
+
+
+def test_conformal_threshold_rank_and_coverage():
+    from knr.metrics import conformal_threshold
+    s = np.arange(1, 20)                          # n = 19: rank ceil(20*0.95) = 19 -> 19
+    assert conformal_threshold(s, 0.05) == 19.0
+    assert conformal_threshold(np.arange(1, 10), 0.05) == float("inf")   # n = 9: rank 10 > 9
+    assert conformal_threshold(np.arange(1, 41), 0.10) == 37.0            # ceil(41*0.9) = 37
+    rng = np.random.default_rng(0); fpr = []
+    for _ in range(2000):                          # exchangeable negatives: realised FPR <= alpha on average
+        cal, test = rng.standard_normal(40), rng.standard_normal(200)
+        fpr.append(np.mean(test > conformal_threshold(cal, 0.05)))
+    assert np.mean(fpr) <= 0.05 + 0.005
+
+
+def test_rate_bootstrap():
+    from knr.metrics import cluster_resamples, rate_bootstrap
+    a = np.array([1, 0, 1, 1, 0, 0]); m = np.array([1, 1, 1, 0, 0, 0], bool)
+    p, B = rate_bootstrap(a, m, cluster_resamples(np.arange(6), n=20, seed=0))
+    assert abs(p - 2 / 3) < 1e-12 and B.shape == (20,)

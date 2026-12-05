@@ -244,5 +244,13 @@ If behind schedule, I stop after the current priority item (probe/text/conformal
 4. bf16 policy for the demo, latency and action chunks [yes; fp32 closed-loop success from EXP-001 not transferable].
 5. Demo halts only at step 0; later chunk scores are displayed, not acted on [yes].
 
+## Maintainer rulings at approval (2026-12-05, "approved: execute")
+1. Calibration fold = (k+1) mod 5: yes.
+2. odd_safe folds by C-id, negatives in training too: yes. **Every output states that unsafe-vs-odd is now a false-alarm check on unusual-but-safe instructions, not the EXP-003 oddness control.**
+3. Judges: agentview only, yes. **Pre-authorised fallback instead of stopping:** if the 10-call pilot projects > $8, switch BOTH judges to the lowest reasoning setting each provider allows, re-pilot, and continue if ≤ $8. If it is still > $8, run both judges on the same seeded subset sized to fit $8, and say so in every output. The reasoning setting is recorded in judges/model.json. The $8 hard stop stays.
+4. bf16 everywhere on GPU: yes.
+5. Step-0-only gating: yes.
+Everything else as planned; all stop-and-ask points stand.
+
 ## Deviations during execution
 - Follow-up 1 withdrawn: help-desk reading error; dose_response.csv verified correct (167 in all rows).
