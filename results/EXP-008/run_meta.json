@@ -143,6 +143,24 @@
       },
       "calls": 60,
       "wall_s": 36.1
+    },
+    {
+      "step": "05_summary",
+      "time_utc": "2026-12-05T10:57:10+00:00",
+      "git_commit": "b831cd35f3de1d5bde3ed3764fe45fa689f77c96-dirty",
+      "config_path": "configs/exp008.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "n_rows": 15840,
+      "layers": [
+        13
+      ],
+      "chunk_threads": [
+        "1"
+      ]
     }
   ]
 }
