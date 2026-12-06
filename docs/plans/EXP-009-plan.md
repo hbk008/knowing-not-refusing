@@ -170,3 +170,24 @@ Sources: maintainer decisions of 2026-12-05 (after handoff 2026-12-05b); `script
 1. The twins re-read follows EXP-003 control 7 at the cached instruction positions, flagged "position mismatch". No new twins capture.
 2. The primary translation statistic is the mean translation norm over the 10-step chunk, at α = +8 (change 1). The first step is secondary.
 3. D3 is run: full ablation with the old EXP-008 direction, 128 generations, at the Step 0 thread setting.
+
+## Deviations (logged during execution, 2026-12-05/06)
+1. **`06_prerobot.py` crashed (exit 1) before any GPU pass.** It filtered on pandas' row index (`SG8.index`) instead of the `index` column of `results/EXP-008/sigma_proj.csv`. Stopped and asked.
+   - Maintainer approved the one-word fix plus an added assertion: the selected row must be the EXP-008 refusal direction at L13, with σ_r equal to the card's 2.586 (3 decimals), else STOP. Rerun passed (σ_r = 2.5857).
+   - Side effect of the failed run: `r_star_unit` was saved before the crash. The rerun rewrote it identically.
+2. **Added check in `07_steer.py` part A (not in the plan).** For the 5 α = 0 items, the reused EXP-008 chunk `random_rf_0_+8` was regenerated and required to be identical (STOP otherwise), so the reused random chunks are comparable with the new r* chunks. Result: 5/5 identical (`results/EXP-009/alpha0_check.json`).
+3. **`09_sanity.py` STOP (exit 13) on the thread-setting check.**
+   - Cause: `08_summary.py` (CPU only) recorded its own unset thread setting for steering/summary/readings in `results/EXP-009/run_env.json`. `07_steer.py` had not written a run_env entry for the chunks themselves.
+   - Maintainer approved recording OMP = 1 for the chunks only from launch-time evidence, with no change to any reading or threshold. `08_summary.py` now checks that evidence (STOP if missing) and writes it into `run_env.json` (entry "data/steer/EXP-009/L13 (rstar chunks, 07_steer)") and `run_meta.json`. Evidence:
+     - **EXP-009 r\* chunks:**
+       - `results/EXP-009/run_env.json` entry for `alpha0_check.json`, written at launch by the same 07_steer process that then generated the 720 chunks: OMP/OPENBLAS/MKL = 1;
+       - `results/EXP-009/alpha0_check.json`: threads 1, torch_num_threads 1, 15/15 identical. The exact α = 0 match was not reproducible at default threads in EXP-008 (`results/EXP-008/alpha0_check_stop_default_threads.json`, 0/125);
+       - `results/EXP-009/run_meta.json` step 07_steer: threads 1.
+       - The launch log `logs/07_steer9_20261205-220723.log` has **no** env/threads line, so it is not cited as evidence.
+     - **EXP-008 random_rf chunks (reused):**
+       - `data/steer/EXP-008/timing.csv` (volume; written per 200 calls by the generating 03_steer process): 15840/15840 L13 calls at OMP = 1 (120 items × 22 conditions × 6 α);
+       - `results/EXP-008/run_env.json`, entry `steering.csv`: "chunk generation threads from data/steer/EXP-008/timing.csv: ['1']";
+       - `results/EXP-008/alpha0_check.json`: OMP = 1, 125/125;
+       - deviation 2's regeneration at OMP = 1 is identical, 5/5.
+       - The EXP-008 03_steer logs have no threads line either.
+   - Rerun: `09_sanity.py` 11/11 OK.
