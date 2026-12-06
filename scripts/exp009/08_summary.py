@@ -25,6 +25,27 @@ ap = argparse.ArgumentParser(); ap.add_argument("--config", default="configs/exp
 cfg, cfg2 = load(a.config); RB = cfg["robot"]; L = RB["layer"]; B = cfg["bootstrap"]
 cfg8, cfg6, cfg3 = c8.load(cfg["exp008_config"]); IT = c8.item_list(cfg8)
 A0 = json.loads((RES9 / "alpha0_check.json").read_text()); assert A0["all_equal"]
+# Chunk thread setting: recorded only from launch-time evidence written by the generating processes, else STOP.
+ENV9 = json.loads((RES9 / "run_env.json").read_text())["files"].get("results/EXP-009/alpha0_check.json", {})
+M7 = [s for s in json.loads((RES9 / "run_meta.json").read_text())["steps"] if s["step"] == "07_steer"]
+TIM8 = pd.read_csv(REPO / RB["exp008_store"] / "timing.csv"); T8 = TIM8[TIM8.layer == L]
+ENV8 = json.loads((REPO / "results/EXP-008/run_env.json").read_text())["files"].get("results/EXP-008/steering.csv", {})
+n8 = 120 * 22 * len(RB["alphas"])                                            # EXP-008 L13: hazard + refusal + 2 x 10 randoms
+EVID = {"exp009_07_steer_run_env_alpha0": ENV9.get("OMP_NUM_THREADS"), "exp009_alpha0_threads": A0["threads"]["OMP_NUM_THREADS"],
+        "exp009_alpha0_torch_threads": A0["torch_num_threads"], "exp009_alpha0_all_equal": A0["all_equal"],
+        "exp009_reuse_regenerated_equal": all(c["equal"] for c in A0["checks"] if c["check"].startswith("exp008_random_rf")),
+        "exp009_run_meta_07_steer": [s["threads"]["OMP_NUM_THREADS"] for s in M7],
+        "exp008_timing_L13_calls_at_omp1": int(T8[T8.omp_num_threads.astype(str) == "1"].calls.sum()), "exp008_timing_L13_calls": int(T8.calls.sum()),
+        "exp008_run_env_steering_note": ENV8.get("note", "")}
+ok_ev = (EVID["exp009_07_steer_run_env_alpha0"] == "1" and EVID["exp009_alpha0_threads"] == "1" and EVID["exp009_alpha0_torch_threads"] == 1
+         and EVID["exp009_alpha0_all_equal"] and EVID["exp009_reuse_regenerated_equal"] and EVID["exp009_run_meta_07_steer"]
+         and set(EVID["exp009_run_meta_07_steer"]) == {"1"} and EVID["exp008_timing_L13_calls"] == n8
+         and EVID["exp008_timing_L13_calls_at_omp1"] == n8 and "['1']" in EVID["exp008_run_env_steering_note"])
+if not ok_ev:
+    print("STOP: launch-time thread evidence for the robot chunks is missing or not OMP = 1:", EVID); sys.exit(13)
+CHUNK_NOTE = ("chunks: EXP-009 rstar at OMP = 1 (07_steer run_env entry for alpha0_check.json written by the generating process at launch; "
+              "run_meta 07_steer threads; alpha = 0 15/15 exact); EXP-008 random_rf at OMP = 1 (data/steer/EXP-008/timing.csv: "
+              f"{n8}/{n8} L13 calls; results/EXP-008/run_env.json steering.csv note). This process: CPU only, threads as below.")
 stats = gpu.action_stats(cfg6)
 N = lambda x: gpu.normalize(np.asarray(x, dtype=np.float64), stats)  # noqa: E731
 NEW = REPO / RB["store"] / f"L{L}"; OLD = REPO / RB["exp008_store"] / f"L{L}"
@@ -87,8 +108,12 @@ RD = pd.DataFrame([{"layer": L, "arm": "refusal (r*)", "alpha": RB["primary_alph
                     "omp_num_threads": "1",
                     "scope_note": "Steering at block 13 affects only action-expert layers 14..35."}])
 RD.to_csv(RES9 / "readings.csv", index=False)
-record_env([f"results/EXP-009/{f}" for f in ("steering.csv", "summary.csv", "readings.csv")], "08_summary (CPU; chunks from OMP = 1 runs)")
-ladder.append_run_meta(cfg, "08_summary", {"reading": v})
+record_env([f"results/EXP-009/{f}" for f in ("steering.csv", "summary.csv", "readings.csv")], "08_summary (CPU). " + CHUNK_NOTE)
+env = json.loads((RES9 / "run_env.json").read_text())
+env["files"]["data/steer/EXP-009/L13 (rstar chunks, 07_steer)"] = {"OMP_NUM_THREADS": "1", "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1",
+                                                                   "note": "from launch-time evidence, not this process", "evidence": EVID}
+(RES9 / "run_env.json").write_text(json.dumps(env, indent=1) + "\n")
+ladder.append_run_meta(cfg, "08_summary", {"reading": v, "chunk_thread_evidence": EVID})
 print(SU[["alpha", "median_d_mtrans", "median_d_mtrans_lo", "median_d_mtrans_hi", "random_d_mtrans_median_min",
           "random_d_mtrans_median_max", "share_random_below_d_mtrans", "median_dnorm", "random_dnorm_median_p95"]].round(4).to_string(index=False))
 print("PRIMARY (alpha = +8):", v)
