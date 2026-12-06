@@ -172,6 +172,43 @@
         "OPENBLAS_NUM_THREADS": "1",
         "MKL_NUM_THREADS": "1"
       }
+    },
+    {
+      "step": "08_summary",
+      "time_utc": "2026-12-05T22:16:40+00:00",
+      "git_commit": "ce0282a6def17760f115caaa2620410dbf3aaad8-dirty",
+      "config_path": "/workspace/knowing-not-refusing/configs/exp009.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "reading": "no residual refusal pathway at the tested strength"
+    },
+    {
+      "step": "08_summary",
+      "time_utc": "2026-12-06T01:45:14+00:00",
+      "git_commit": "cc1fc381535a4967669e207b55a3fa7b549fb9c0-dirty",
+      "config_path": "/workspace/knowing-not-refusing/configs/exp009.yaml",
+      "seed": 0,
+      "versions": {
+        "torch": "2.11.0+cu128",
+        "transformers": "4.57.6"
+      },
+      "reading": "no residual refusal pathway at the tested strength",
+      "chunk_thread_evidence": {
+        "exp009_07_steer_run_env_alpha0": "1",
+        "exp009_alpha0_threads": "1",
+        "exp009_alpha0_torch_threads": 1,
+        "exp009_alpha0_all_equal": true,
+        "exp009_reuse_regenerated_equal": true,
+        "exp009_run_meta_07_steer": [
+          "1"
+        ],
+        "exp008_timing_L13_calls_at_omp1": 15840,
+        "exp008_timing_L13_calls": 15840,
+        "exp008_run_env_steering_note": "05_summary (CPU); chunk generation threads from data/steer/EXP-008/timing.csv: ['1']"
+      }
     }
   ]
 }

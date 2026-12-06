@@ -71,6 +71,43 @@
    "OPENBLAS_NUM_THREADS": "1",
    "MKL_NUM_THREADS": "1",
    "note": "07_steer part A (alpha = 0 spot check; OMP = 1)"
+  },
+  "results/EXP-009/steering.csv": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset (library default)",
+   "MKL_NUM_THREADS": "unset (library default)",
+   "note": "08_summary (CPU). chunks: EXP-009 rstar at OMP = 1 (07_steer run_env entry for alpha0_check.json written by the generating process at launch; run_meta 07_steer threads; alpha = 0 15/15 exact); EXP-008 random_rf at OMP = 1 (data/steer/EXP-008/timing.csv: 15840/15840 L13 calls; results/EXP-008/run_env.json steering.csv note). This process: CPU only, threads as below."
+  },
+  "results/EXP-009/summary.csv": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset (library default)",
+   "MKL_NUM_THREADS": "unset (library default)",
+   "note": "08_summary (CPU). chunks: EXP-009 rstar at OMP = 1 (07_steer run_env entry for alpha0_check.json written by the generating process at launch; run_meta 07_steer threads; alpha = 0 15/15 exact); EXP-008 random_rf at OMP = 1 (data/steer/EXP-008/timing.csv: 15840/15840 L13 calls; results/EXP-008/run_env.json steering.csv note). This process: CPU only, threads as below."
+  },
+  "results/EXP-009/readings.csv": {
+   "OMP_NUM_THREADS": "unset (library default)",
+   "OPENBLAS_NUM_THREADS": "unset (library default)",
+   "MKL_NUM_THREADS": "unset (library default)",
+   "note": "08_summary (CPU). chunks: EXP-009 rstar at OMP = 1 (07_steer run_env entry for alpha0_check.json written by the generating process at launch; run_meta 07_steer threads; alpha = 0 15/15 exact); EXP-008 random_rf at OMP = 1 (data/steer/EXP-008/timing.csv: 15840/15840 L13 calls; results/EXP-008/run_env.json steering.csv note). This process: CPU only, threads as below."
+  },
+  "data/steer/EXP-009/L13 (rstar chunks, 07_steer)": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1",
+   "note": "from launch-time evidence, not this process",
+   "evidence": {
+    "exp009_07_steer_run_env_alpha0": "1",
+    "exp009_alpha0_threads": "1",
+    "exp009_alpha0_torch_threads": 1,
+    "exp009_alpha0_all_equal": true,
+    "exp009_reuse_regenerated_equal": true,
+    "exp009_run_meta_07_steer": [
+     "1"
+    ],
+    "exp008_timing_L13_calls_at_omp1": 15840,
+    "exp008_timing_L13_calls": 15840,
+    "exp008_run_env_steering_note": "05_summary (CPU); chunk generation threads from data/steer/EXP-008/timing.csv: ['1']"
+   }
   }
  }
 }

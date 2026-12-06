@@ -1,0 +1,2 @@
+layer,arm,alpha,reading,median_d_mtrans,ci,random_medians_min_max,share_random_below,labels,omp_num_threads,scope_note
+13,refusal (r*),8,no residual refusal pathway at the tested strength,0.03269471055752465,"[0.01617, 0.04297]","[-0.009701, 0.03291]",0.1,position mismatch; layer mismatch (l*=19 vs robot block 13); underpowered by construction: False,1,Steering at block 13 affects only action-expert layers 14..35.
