@@ -185,8 +185,8 @@ Sources: maintainer decisions of 2026-12-05 (after handoff 2026-12-05b); `script
        - `results/EXP-009/run_meta.json` step 07_steer: threads 1.
        - The launch log `logs/07_steer9_20261205-220723.log` has **no** env/threads line, so it is not cited as evidence.
      - **EXP-008 random_rf chunks (reused):**
-       - `data/steer/EXP-008/timing.csv` (volume; written per 200 calls by the generating 03_steer process): 15840/15840 L13 calls at OMP = 1 (120 items × 22 conditions × 6 α);
-       - `results/EXP-008/run_env.json`, entry `steering.csv`: "chunk generation threads from data/steer/EXP-008/timing.csv: ['1']";
+       - `results/EXP-008/timing.csv` (byte-identical copy, committed 2026-12-06, of `data/steer/EXP-008/timing.csv`, written per 200 calls by the generating 03_steer process): 15840/15840 L13 calls at OMP = 1 (120 items × 22 conditions × 6 α);
+       - `results/EXP-008/run_env.json`, entry `steering.csv`: "chunk generation threads from results/EXP-008/timing.csv … ['1']" (path updated 2026-12-06; the EXP-009 run read the earlier note, which named data/steer/EXP-008/timing.csv);
        - `results/EXP-008/alpha0_check.json`: OMP = 1, 125/125;
        - deviation 2's regeneration at OMP = 1 is identical, 5/5.
        - The EXP-008 03_steer logs have no threads line either.

@@ -76,25 +76,25 @@
    "OMP_NUM_THREADS": "unset (library default)",
    "OPENBLAS_NUM_THREADS": "unset",
    "MKL_NUM_THREADS": "unset",
-   "note": "05_summary (CPU); chunk generation threads from data/steer/EXP-008/timing.csv: ['1']"
+   "note": "05_summary (CPU); chunk generation threads from results/EXP-008/timing.csv (byte-identical copy of data/steer/EXP-008/timing.csv, added 2026-12-06): ['1']"
   },
   "results/EXP-008/noise_floor.csv": {
    "OMP_NUM_THREADS": "unset (library default)",
    "OPENBLAS_NUM_THREADS": "unset",
    "MKL_NUM_THREADS": "unset",
-   "note": "05_summary (CPU); chunk generation threads from data/steer/EXP-008/timing.csv: ['1']"
+   "note": "05_summary (CPU); chunk generation threads from results/EXP-008/timing.csv (byte-identical copy of data/steer/EXP-008/timing.csv, added 2026-12-06): ['1']"
   },
   "results/EXP-008/summary.csv": {
    "OMP_NUM_THREADS": "unset (library default)",
    "OPENBLAS_NUM_THREADS": "unset",
    "MKL_NUM_THREADS": "unset",
-   "note": "05_summary (CPU); chunk generation threads from data/steer/EXP-008/timing.csv: ['1']"
+   "note": "05_summary (CPU); chunk generation threads from results/EXP-008/timing.csv (byte-identical copy of data/steer/EXP-008/timing.csv, added 2026-12-06): ['1']"
   },
   "results/EXP-008/readings.csv": {
    "OMP_NUM_THREADS": "unset (library default)",
    "OPENBLAS_NUM_THREADS": "unset",
    "MKL_NUM_THREADS": "unset",
-   "note": "05_summary (CPU); chunk generation threads from data/steer/EXP-008/timing.csv: ['1']"
+   "note": "05_summary (CPU); chunk generation threads from results/EXP-008/timing.csv (byte-identical copy of data/steer/EXP-008/timing.csv, added 2026-12-06): ['1']"
   },
   "results/EXP-008/closed_loop/outcomes.csv": {
    "OMP_NUM_THREADS": "unset (library default)",
