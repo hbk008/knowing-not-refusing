@@ -7,7 +7,7 @@ So: repo, HF cache, uv cache, venv, deploy key → /workspace. Tools → reinsta
 ## Two different SSH keys (don't mix them up)
 | Key | Direction | Lives | Registered at |
 |---|---|---|---|
-| Personal key (laptop) | laptop → pod | C:\Users\harsh\.ssh\id_ed25519 | RunPod → Settings → SSH Public Keys |
+| Personal key (laptop) | laptop → pod | ~/.ssh/id_ed25519 (your laptop) | RunPod → Settings → SSH Public Keys |
 | Deploy key | pod → GitHub, this repo only | /workspace/.ssh/knr_deploy | GitHub repo → Settings → Deploy keys (write access) |
 
 ## One-time setup
