@@ -14,6 +14,8 @@ Molmo2-ER  ──►  MolmoAct2-Pretrain  ──►  MolmoAct2  ──►  Molmo
 
 > **Status:** research results from December 2026, produced during the TARA AI Safety Fellowship. All results are preliminary, small-sample and not peer-reviewed. Every number below links to the file it comes from.
 
+**Project page:** [hbk008.github.io/knowing-not-refusing](https://hbk008.github.io/knowing-not-refusing) (findings and demo videos in the browser).
+
 **Talk slides:** [Knowing but Not Refusing (PowerPoint on Google Drive)](https://docs.google.com/presentation/d/1uCja6lB20Rrv_GZ9nEQZR11GwklE2vsP/edit?usp=sharing). Download the file to play the embedded demo clips; the same clips are in `results/EXP-006/demo/` and `results/EXP-007/demo/`.
 
 ---
